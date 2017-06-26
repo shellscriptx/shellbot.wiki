@@ -1,5 +1,7 @@
 Créditos
 
-Desenvolvido por Juliano Santos (SHAMAN)
+<b>Desenvolvido por:</b> Juliano Santos
 
-Linguagem: Shell Script
+<b>Telegram</b>: [@x_SHAMAN_x](t.me/@x_SHAMAN_X)
+
+<b>Linguagem:</b> shell script
