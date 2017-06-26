@@ -8,7 +8,7 @@
 * [ShellBot.last_name](https://github.com/shellscriptx/ShellBot/wiki/Metodos#ShellBotlast_name)
 * [ShellBot.forwardMessage](https://github.com/shellscriptx/ShellBot/wiki/Metodos#ShellBotforwardMessage)
 * [ShellBot.sendMessage](https://github.com/shellscriptx/ShellBot/wiki/Metodos#ShellBotsendMessage)
-* [ShellBot.sendPhoto](https://github.com/shellscriptx/ShellBot/wiki/Metodos#ShellBotsendPhoto)
+* [ShellBot.sendPhoto](https://github.com/shellscriptx/ShellBot/wiki/Metodos#shellbotsendphoto)
 * [ShellBot.sendAudio](https://github.com/shellscriptx/ShellBot/wiki/Metodos#ShellBotsendAudio)
 * [ShellBot.sendDocument](https://github.com/shellscriptx/ShellBot/wiki/Metodos#ShellBotsendDocument)
 * [ShellBot.sendSticker](https://github.com/shellscriptx/ShellBot/wiki/Metodos#ShellBotsendSticker)
