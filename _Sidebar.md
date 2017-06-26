@@ -1,3 +1,7 @@
+#### Inicio
+
+* [ShellBot](https://github.com/shellscriptx/ShellBot/wiki/home)
+
 #### Métodos
 
 * [ShellBot.init](https://github.com/shellscriptx/ShellBot/wiki/Metodos#shellbotinit)
