@@ -1,1 +1,0 @@
-https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#shellbotinit
