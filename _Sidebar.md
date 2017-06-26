@@ -1,3 +1,5 @@
+#### Métodos
+
 * [ShellBot.init](https://github.com/shellscriptx/ShellBot/wiki/Metodos#shellbotinit)
 * [ShellBot.token](https://github.com/shellscriptx/ShellBot/wiki/Metodos#shellbottoken)
 * [ShellBot.id](https://github.com/shellscriptx/ShellBot/wiki/Metodos#shellbotid)
@@ -35,6 +37,9 @@
 * [ShellBot.InlineKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Metodos#shellbotinlinekeyboardmarkup)
 * [ShellBot.InlineKeyboardButton](https://github.com/shellscriptx/ShellBot/wiki/Metodos#shellbotinlinekeyboardbutton)
 * [ShellBot.answerCallbackQuery](https://github.com/shellscriptx/ShellBot/wiki/Metodos#shellbotanswercallbackquery)
+
+#### Funções
+
 * [ShellBot.regHandleFunction](https://github.com/shellscriptx/ShellBot/wiki/Metodos#shellbotreghandlefunction)
 * [ShellBot.watchHandle](https://github.com/shellscriptx/ShellBot/wiki/Metodos#shellbotwatchhandle)
 * [ShellBot.ListUpdates](https://github.com/shellscriptx/ShellBot/wiki/Metodos#shellbotlistupdates)
