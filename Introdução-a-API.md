@@ -14,10 +14,12 @@ $ source ShellBot.sh
 
 #### Inicializando bot
 
-Após importar a API é altamente necessário a inicialização do bot, que é realizada por meio do método [ShellBot.init](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#shellbotinit), caso contrário uma mensagem de erro será apresentada.
+Após importar a API é necessário a inicialização do bot, que é realizada por meio do método [ShellBot.init](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#shellbotinit), caso contrário uma mensagem de erro será apresentada.
 
 ```
 $ ShellBot.init --token <seu_token>
 ```
 
 Certifique-se que o bot foi criado corretamente consultando suas informações, utilizando [ShellBot.getMe](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#shellbotgetme). 
+
+Se tudo estiver correto será retornado as seguintes informações se
