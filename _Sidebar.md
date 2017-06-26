@@ -1,45 +1,43 @@
-### Métodos
-
-* <a href="#init">ShellBot.init</a>
-* <a href="#token">ShellBot.token</a>
-* <a href="#id">ShellBot.id</a>
-* <a href="#username">ShellBot.username</a>
-* <a href="#first_name">ShellBot.first_name</a>
-* <a href="#last_name">ShellBot.last_name</a>
-* <a href="#forwardMessage">ShellBot.forwardMessage</a>
-* <a href="#sendMessage">ShellBot.sendMessage</a>
-* <a href="#sendPhoto">ShellBot.sendPhoto</a>
-* <a href="#sendAudio">ShellBot.sendAudio</a>
-* <a href="#sendDocument">ShellBot.sendDocument</a>
-* <a href="#sendSticker">ShellBot.sendSticker</a>
-* <a href="#sendVideo">ShellBot.sendVideo</a>
-* <a href="#sendVoice">ShellBot.sendVoice</a>
-* <a href="#sendLocation">ShellBot.sendLocation</a>
-* <a href="#sendVenue">ShellBot.sendVenue</a>
-* <a href="#sendContact">ShellBot.sendContact</a>
-* <a href="#sendChatAction">ShellBot.sendChatAction</a>
-* <a href="#getUserProfilePhotos">ShellBot.getUserProfilePhotos</a>
-* <a href="#getMe">ShellBot.getMe</a>
-* <a href="#getFile">ShellBot.getFile</a>
-* <a href="#getChat">ShellBot.getChat</a>
-* <a href="#getChatAdministrators">ShellBot.getChatAdministrators</a>
-* <a href="#getChatMembersCount">ShellBot.getChatMembersCount</a>
-* <a href="#getChatMember">ShellBot.getChatMember</a>
-* <a href="#getUpdates">ShellBot.getUpdates</a>
-* <a href="#kickChatMember">ShellBot.kickChatMember</a>
-* <a href="#unbanChatMember">ShellBot.unbanChatMember</a>
-* <a href="#leaveChat">ShellBot.leaveChat</a>
-* <a href="#ReplyKeyboardMarkup">ShellBot.ReplyKeyboardMarkup</a>
-* <a href="#editMessageText">ShellBot.editMessageText</a>
-* <a href="#editMessageCaption">ShellBot.editMessageCaption</a>
-* <a href="#editMessageReplyMarkup">ShellBot.editMessageReplyMarkup</a>
-* <a href="#deleteMessage">ShellBot.deleteMessage</a>
-* <a href="#InlineKeyboardMarkup">ShellBot.InlineKeyboardMarkup</a>
-* <a href="#InlineKeyboardButton">ShellBot.InlineKeyboardButton</a>
-* <a href="#answerCallbackQuery">ShellBot.answerCallbackQuery</a>
-* <a href="#regHandleFunction">ShellBot.regHandleFunction</a>
-* <a href="#watchHandle">ShellBot.watchHandle</a>
-* <a href="#ListUpdates">ShellBot.ListUpdates</a>
-* <a href="#TotalUpdates">ShellBot.TotalUpdates</a>
-* <a href="#OffsetEnd">ShellBot.OffsetEnd</a>
-* <a href="#OffsetNext">ShellBot.OffsetNext</a>
+* [ShellBot.init](https://github.com/shellscriptx/ShellBot/wiki/Métodos#ShellBotinit)
+* [ShellBot.token](https://github.com/shellscriptx/ShellBot/wiki/Métodos#ShellBottoken)
+* [ShellBot.id](https://github.com/shellscriptx/ShellBot/wiki/Métodos#ShellBotid)
+* [ShellBot.username](https://github.com/shellscriptx/ShellBot/wiki/Métodos#ShellBotusername)
+* [ShellBot.first_name](https://github.com/shellscriptx/ShellBot/wiki/Métodos#ShellBotfirst_name)
+* [ShellBot.last_name](https://github.com/shellscriptx/ShellBot/wiki/Métodos#ShellBotlast_name)
+* [ShellBot.forwardMessage](https://github.com/shellscriptx/ShellBot/wiki/Métodos#ShellBotforwardMessage)
+* [ShellBot.sendMessage](https://github.com/shellscriptx/ShellBot/wiki/Métodos#ShellBotsendMessage)
+* [ShellBot.sendPhoto](https://github.com/shellscriptx/ShellBot/wiki/Métodos#ShellBotsendPhoto)
+* [ShellBot.sendAudio](https://github.com/shellscriptx/ShellBot/wiki/Métodos#ShellBotsendAudio)
+* [ShellBot.sendDocument](https://github.com/shellscriptx/ShellBot/wiki/Métodos#ShellBotsendDocument)
+* [ShellBot.sendSticker](https://github.com/shellscriptx/ShellBot/wiki/Métodos#ShellBotsendSticker)
+* [ShellBot.sendVideo](https://github.com/shellscriptx/ShellBot/wiki/Métodos#ShellBotsendVideo)
+* [ShellBot.sendVoice](https://github.com/shellscriptx/ShellBot/wiki/Métodos#ShellBotsendVoice)
+* [ShellBot.sendLocation](https://github.com/shellscriptx/ShellBot/wiki/Métodos#ShellBotsendLocation)
+* [ShellBot.sendVenue](https://github.com/shellscriptx/ShellBot/wiki/Métodos#ShellBotsendVenue)
+* [ShellBot.sendContact](https://github.com/shellscriptx/ShellBot/wiki/Métodos#ShellBotsendContact)
+* [ShellBot.sendChatAction](https://github.com/shellscriptx/ShellBot/wiki/Métodos#ShellBotsendChatAction)
+* [ShellBot.getUserProfilePhotos](https://github.com/shellscriptx/ShellBot/wiki/Métodos#ShellBotgetUserProfilePhotos)
+* [ShellBot.getMe](https://github.com/shellscriptx/ShellBot/wiki/Métodos#ShellBotgetMe)
+* [ShellBot.getFile](https://github.com/shellscriptx/ShellBot/wiki/Métodos#ShellBotgetFile)
+* [ShellBot.getChat](https://github.com/shellscriptx/ShellBot/wiki/Métodos#ShellBotgetChat)
+* [ShellBot.getChatAdministrators](https://github.com/shellscriptx/ShellBot/wiki/Métodos#ShellBotgetChatAdministrators)
+* [ShellBot.getChatMembersCount](https://github.com/shellscriptx/ShellBot/wiki/Métodos#ShellBotgetChatMembersCount)
+* [ShellBot.getChatMember](https://github.com/shellscriptx/ShellBot/wiki/Métodos#ShellBotgetChatMember)
+* [ShellBot.getUpdates](https://github.com/shellscriptx/ShellBot/wiki/Métodos#ShellBotgetUpdates)
+* [ShellBot.kickChatMember](https://github.com/shellscriptx/ShellBot/wiki/Métodos#ShellBotkickChatMember)
+* [ShellBot.unbanChatMember](https://github.com/shellscriptx/ShellBot/wiki/Métodos#ShellBotunbanChatMember)
+* [ShellBot.leaveChat](https://github.com/shellscriptx/ShellBot/wiki/Métodos#ShellBotleaveChat)
+* [ShellBot.ReplyKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Métodos#ShellBotReplyKeyboardMarkup)
+* [ShellBot.editMessageText](https://github.com/shellscriptx/ShellBot/wiki/Métodos#ShellBoteditMessageText)
+* [ShellBot.editMessageCaption](https://github.com/shellscriptx/ShellBot/wiki/Métodos#ShellBoteditMessageCaption)
+* [ShellBot.editMessageReplyMarkup](https://github.com/shellscriptx/ShellBot/wiki/Métodos#ShellBoteditMessageReplyMarkup)
+* [ShellBot.deleteMessage](https://github.com/shellscriptx/ShellBot/wiki/Métodos#ShellBotdeleteMessage)
+* [ShellBot.InlineKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Métodos#ShellBotInlineKeyboardMarkup)
+* [ShellBot.InlineKeyboardButton](https://github.com/shellscriptx/ShellBot/wiki/Métodos#ShellBotInlineKeyboardButton)
+* [ShellBot.answerCallbackQuery](https://github.com/shellscriptx/ShellBot/wiki/Métodos#ShellBotanswerCallbackQuery)
+* [ShellBot.regHandleFunction](https://github.com/shellscriptx/ShellBot/wiki/Métodos#ShellBotregHandleFunction)
+* [ShellBot.watchHandle](https://github.com/shellscriptx/ShellBot/wiki/Métodos#ShellBotwatchHandle)
+* [ShellBot.ListUpdates](https://github.com/shellscriptx/ShellBot/wiki/Métodos#ShellBotListUpdates)
+* [ShellBot.TotalUpdates](https://github.com/shellscriptx/ShellBot/wiki/Métodos#ShellBotTotalUpdates)
+* [ShellBot.OffsetEnd](https://github.com/shellscriptx/ShellBot/wiki/Métodos#ShellBotOffsetEnd)
+* [ShellBot.OffsetNext](https://github.com/shellscriptx/ShellBot/wiki/Métodos#ShellBotOffsetNext)
