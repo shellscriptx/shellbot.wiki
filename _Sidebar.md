@@ -6,7 +6,8 @@
 * [ShellBot.username](https://github.com/shellscriptx/ShellBot/wiki/Métodos#ShellBotusername)
 * [ShellBot.first_name](https://github.com/shellscriptx/ShellBot/wiki/Métodos#ShellBotfirst_name)
 * [ShellBot.last_name](https://github.com/shellscriptx/ShellBot/wiki/Métodos#ShellBotlast_name)
-* [ShellBot.forwardMessage](https://github.com/shellscriptx/ShellBot/wiki/Métodos#ShellBotforwardMessage)
+* [ShellBot.forwardMessage](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#shellbotforwardmessage
+)
 * [ShellBot.sendMessage](https://github.com/shellscriptx/ShellBot/wiki/Métodos#ShellBotsendMessage)
 * [ShellBot.sendPhoto](https://github.com/shellscriptx/ShellBot/wiki/Métodos#ShellBotsendPhoto)
 * [ShellBot.sendAudio](https://github.com/shellscriptx/ShellBot/wiki/Métodos#ShellBotsendAudio)
