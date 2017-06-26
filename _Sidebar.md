@@ -37,8 +37,6 @@
 * <a href="#InlineKeyboardMarkup">ShellBot.InlineKeyboardMarkup</a>
 * <a href="#InlineKeyboardButton">ShellBot.InlineKeyboardButton</a>
 * <a href="#answerCallbackQuery">ShellBot.answerCallbackQuery</a>
-
-### Funções
 * <a href="#regHandleFunction">ShellBot.regHandleFunction</a>
 * <a href="#watchHandle">ShellBot.watchHandle</a>
 * <a href="#ListUpdates">ShellBot.ListUpdates</a>
