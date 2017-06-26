@@ -1,3 +1,0 @@
-* juliano
-* jader
-* janice
