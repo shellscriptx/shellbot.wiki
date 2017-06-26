@@ -1,3 +1,5 @@
+### Métodos
+
 * <a href="#init">ShellBot.init</a>
 * <a href="#token">ShellBot.token</a>
 * <a href="#id">ShellBot.id</a>
@@ -35,6 +37,8 @@
 * <a href="#InlineKeyboardMarkup">ShellBot.InlineKeyboardMarkup</a>
 * <a href="#InlineKeyboardButton">ShellBot.InlineKeyboardButton</a>
 * <a href="#answerCallbackQuery">ShellBot.answerCallbackQuery</a>
+
+### Funções
 * <a href="#regHandleFunction">ShellBot.regHandleFunction</a>
 * <a href="#watchHandle">ShellBot.watchHandle</a>
 * <a href="#ListUpdates">ShellBot.ListUpdates</a>
