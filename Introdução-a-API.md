@@ -20,6 +20,25 @@ Após importar a API é necessário a inicialização do bot por meio do método
 $ ShellBot.init --token <seu_token>
 ```
 
-Certifique-se que o bot foi criado corretamente consultando suas informações, utilizando [ShellBot.getMe](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#shellbotgetme). 
+Certifique-se que o bot foi inicializado corretamente consultando suas informações utilizando o método [ShellBot.getMe](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#shellbotgetme). Será retornado as seguinte informaçoes.
 
-Se tudo estiver correto será retornado as seguintes informações se
+```
+id|username|first_name|last_name
+```
+> Nota: Os valores são seprados pelo delimitador '|' PIPE.
+
+#### Delimitador '|'
+
+O ShellBot utiliza o caractere '|' PIPE como delimitador padrão, separando os valores retornados pelos métodos. A ordem dos campos é estática e pré-definida pelo método chamador.
+
+#### Valor: Null
+
+É retornado sempre que o valor de um campo for vazio ou nulo.
+
+Exemplo:
+```
+ShellBot.getMe
+
+retorno
+
+12345678|meubot|meubot|null
