@@ -38,37 +38,50 @@ O ShellBot utiliza o caractere '|' PIPE como delimitador padrão, separando os v
 Exemplo:
 ```
 ShellBot.getMe
+```
 
 retorno
 
 12345678|meubot|meubot|null
 
-## Funções
+#### Métodos
 
-Todas as funções disponíveis no **ShellBot.sh** mantem a mesma nomenclatura dos métodos da *API telegram*, precedendo apenas o nome da *API ShellBot*  antes de cada nome. 
+Todas os métodos disponíveis no ShellBot.sh mantem a mesma nomenclatura dos métodos da API telegram, precedendo apenas o nome da API ShellBot antes de cada nome.
 
-**Exemplo:**
+Exemplo:
 ```
-ShellBot.funcao
+ShellBot.metodo
 ```
 
-Cada função possui seus parâmetros, valores e tipos que devem ser passados juntamente com a função; Mantendo a metodologia de comandos `Unix/Linux`. 
+Cada método possui seus parâmetros, valores e tipos que devem ser passados juntamente com a função; Mantendo a metodologia de comandos Unix/Linux.
 
-**Exemplo:**
-```
-ShellBot.funcao --param1 arg --param2 arg ...
-```
-> O argumento é obrigatório quando o parâmetro é informado  ou quando há parâmetros obrigatórios.
+Exemplo:
 
-As funções suportam parâmetros longos e curtos. Parâmetros longos são precedidos de `--` antes do nome, enquanto os curtos são precedidos de `-` seguido de um caractere único.
+```
+ShellBot.metodo --param1 arg --param2 arg ...
+```
 
-**Exemplos:**
+> Nota: O argumento é obrigatório quando o parâmetro é informado ou quando há parâmetros obrigatórios.
+
+Os métodos suportam parâmetros longos e curtos. Parâmetros longos são precedidos de -- antes do nome, enquanto os curtos são precedidos de - seguido de um caractere único.
+
+Exemplos:
+
 ```
-ShellBot.funcao --param1 arg1 --param2 arg2 ...
+ShellBot.metodo --param1 arg1 --param2 arg2 ...
 ```
+
 ou
+
 ```
-ShellBot.funcao -p arg1 -p arg2 ...
+ShellBot.metodo -p arg1 -p arg2 ...
 ```
 
-> Nota: É possível mesclar ambos os parâmetros na mesma função. 
+É possível mesclar ambos parâmetros no mesmo método.
+
+Exemplo:
+
+```
+ShellBot.metodo -p1 arg1 --param2 arg2
+```
+É possível mesclar ambos os parâmetros na mesma função.
