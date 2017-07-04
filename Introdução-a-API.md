@@ -84,4 +84,3 @@ Exemplo:
 ```
 ShellBot.metodo -p1 arg1 --param2 arg2
 ```
-É possível mesclar ambos os parâmetros na mesma função.
