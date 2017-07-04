@@ -42,3 +42,33 @@ ShellBot.getMe
 retorno
 
 12345678|meubot|meubot|null
+
+## Funções
+
+Todas as funções disponíveis no **ShellBot.sh** mantem a mesma nomenclatura dos métodos da *API telegram*, precedendo apenas o nome da *API ShellBot*  antes de cada nome. 
+
+**Exemplo:**
+```
+ShellBot.funcao
+```
+
+Cada função possui seus parâmetros, valores e tipos que devem ser passados juntamente com a função; Mantendo a metodologia de comandos `Unix/Linux`. 
+
+**Exemplo:**
+```
+ShellBot.funcao --param1 arg --param2 arg ...
+```
+> O argumento é obrigatório quando o parâmetro é informado  ou quando há parâmetros obrigatórios.
+
+As funções suportam parâmetros longos e curtos. Parâmetros longos são precedidos de `--` antes do nome, enquanto os curtos são precedidos de `-` seguido de um caractere único.
+
+**Exemplos:**
+```
+ShellBot.funcao --param1 arg1 --param2 arg2 ...
+```
+ou
+```
+ShellBot.funcao -p arg1 -p arg2 ...
+```
+
+> Nota: É possível mesclar ambos os parâmetros na mesma função. 
