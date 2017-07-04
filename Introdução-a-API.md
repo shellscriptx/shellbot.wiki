@@ -84,3 +84,23 @@ Exemplo:
 ```
 ShellBot.metodo -p1 arg1 --param2 arg2
 ```
+
+#### Retorno
+
+Os métodos retornam um valor de status após a sua execução, que pode ser acessado através da variável $?. Esses valores indicam se um processo teve êxito.
+
+Valores:
+
+Status | Descrição|
+-------|---------|
+0 	|Sucesso
+1 	|Erro
+
+#### Erros
+
+O tratamento de erros é aplicado em dois níveis. Sendo o primeiro pela API interna do ShellBot onde são mapeados erros de sintaxe, parâmetros ou argumentos inválidos. No segundo são tratados os erros gerados pelos servidores do Telegram.
+
+TAG   | Ação |
+------|------|
+API   |Trata-se o erro interno, retornando o status 1 e o script ou thread é finalizado.
+TG    |Trata-se o erro externo, retornando o status 1, porém o script não é finalizado.
