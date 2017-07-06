@@ -23,7 +23,9 @@ ${message_text[2]} = Última mensagem
     Nota: Por padrão somente as variáveis que possuem objetos atualizados são instanciadas. Se getUpdates retornar nulo, todas as variáveis são limpas.
 
 Segue abaixo a lista das variáveis disponíveis separadas por categoria:
-update
+
+```
+### update
 
 ### [$Update]
 
@@ -2068,3 +2070,4 @@ update
 [$callback_query_chat_instance]
 [$callback_query_data]
 [$callback_query_game_short_name]
+```
