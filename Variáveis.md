@@ -17,15 +17,17 @@ As variáveis são dinâmicas e seus valores atualizados sempre que a função [
 
 Exemplo:
 
+```
 ShellBot.getUpdates --limit 3
 
 ${message_text[0]} = 1ª mensagem
 ${message_text[1]} = 2ª mensagem
 ${message_text[2]} = Última mensagem
+```
 
-    Nota: Por padrão somente as variáveis que possuem objetos atualizados são instanciadas. Se getUpdates retornar nulo, todas as variáveis são limpas.
+> Nota: Por padrão somente as variáveis que possuem objetos atualizados são instanciadas.
 
-Segue abaixo a lista das variáveis disponíveis separadas por categoria:
+Segue abaixo a lista das variáveis disponíveis:
 
 ### Update
 ```
