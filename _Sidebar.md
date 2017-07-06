@@ -2,6 +2,7 @@
 
     * [ShellBot](https://github.com/shellscriptx/ShellBot/wiki/home)
     * [Introdução a API](https://github.com/shellscriptx/ShellBot/wiki/Introdu%C3%A7%C3%A3o-a-API)
+    * [Variáveis](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis)
 
 * Mètodos
 
