@@ -1,16 +1,19 @@
 Variáveis/Arrays
 
-Os métodos do Telegram suportam vários tipos de dados passados como argumento, porém o shell suporta apenas variáveis do tipo integer ou string; Para filtrar essas dados e garantir que tipos incompatíveis não sejam enviados aos métodos, foram criadas expressões regulares para validação dos mesmos. O valor é verificado com base no tipo suportado pelo parâmetro ao qual foi passado, caso seja incompatível, a função trata o erro e finaliza a função antes de enviar os dados ao Servidor (Telegram) (Otimizando assim o tempo de resposta).
+A API do Telegram suporta uma gama de tipos e estruturas de dados que são passados na chamada de seus métodos, porém apenas dois tipos de dados são suportados pelo interpretador de comandos BASH. São eles: *integer* e *string*. Para filtrar os dados e garantir que tipos incompatíveis não sejam enviados aos métodos, foram criadas expressões regulares para validação dos mesmos. O valor é verificado com base no tipo suportado pelo parâmetro ao qual foi passado, caso seja incompatível, a função trata o erro de sintaxe e finaliza o script/thread.
 
-O ShellBot possui variáveis com nomes reservados, onde cada nome contém o prefixo da categoria do objeto a qual pertence. São elas:
+O ShellBot possui variáveis com nomes reservados, que são representados por um prefixo de nomenclatura do objeto a qual pertence:
 
-    update
-    message
-    edited_message
-    channel_post
-    edited_channel
+* update
+* message
+* edited_message
+* channel_post
+* edited_channel_post
+* inline_query
+* chosen_inline_result
+* callback_query
 
-As variáveis são dinâmicas e seus valores são atualizados sempre que a função getUpdates é chamada. Se o valor de limit em getUpdates for maior que 1, as variáveis são instanciadas como array. Se uma lista longa é retornada, os itens são armazenados em cada elemento do array, podendo ser acessados por indexação.
+As variáveis são dinâmicas e seus valores atualizados sempre que a função [ShellBot.getUpdates](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#shellbotgetupdates) é chamada. Se o valor de limit for maior que 1, a variável é instanciada como array e os elementos são acessados por indexação.
 
 Exemplo:
 
