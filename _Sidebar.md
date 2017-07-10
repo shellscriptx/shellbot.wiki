@@ -4,7 +4,7 @@
     * [Introdução a API](https://github.com/shellscriptx/ShellBot/wiki/Introdu%C3%A7%C3%A3o-a-API)
     * [Variáveis](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis)
 
-* Mètodos
+* Funções
 
     * [ShellBot.ListUpdates](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#ListUpdates)
     * [ShellBot.TotalUpdates](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#TotalUpdates)
@@ -12,6 +12,9 @@
     * [ShellBot.OffsetNext](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#OffsetNext)
     * [ShellBot.regHandleFunction](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#regHandleFunction)
     * [ShellBot.watchHandle](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#watchHandle)
+
+* Mètodos
+
     * [ShellBot.getWebhookInfo](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#getWebhookInfo)
     * [ShellBot.deleteWebhook](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#deleteWebhook)
     * [ShellBot.setWebhook](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#setWebhook)
