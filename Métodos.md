@@ -274,6 +274,27 @@ Parâmetro|Tipo|Obrigatório|Descrição
 
 > * Indentificador precisa ser  _id_, _@usuario_, _@grupo_ ou _@canal_ válido.
 
+## <a name="sendVideoNote">ShellBot.sendVideoNote</a>
+
+A partir da v.4.0, os clientes do Telegram suportam vídeos do quadrado arredondado mp4 de até 1 minuto de duração. Use este método para enviar mensagens de vídeo. Em caso de sucesso, a mensagem enviada é devolvida.
+
+#### Uso:
+```
+ShellBot.sendVideoNote --chat_id <identificador> --video_note <arquivo> ...
+```
+> São mencionados acima somente os parâmetros obrigatórios da função, tendo o `…` como extensão para os opcionais.
+
+#### Parâmetros:
+Parâmetro|Tipo|Obrigatório|Descrição
+--------------|--------|-------|---------
+-c, --chat_id <_identificador_>|Integer ou String|Sim|Identificador exclusivo para o chat de destino ou nome de usuário do canal de destino (no formato @channelusername)
+-v, --video_note <_video_>|String|Sim|Video pode ser um _file_id_ caso o arquivo já exista nos servidores do Telegram. Para envio de arquivos locais, utilize o caractere `@` seguido do diretório do arquivo. Exemplo: `@/dir/video.mp4`. 
+-t, --duration <_tempo_>|Integer|Não|Duração do vídeo em segundos.
+-l, --length <_dimensao_>|Integer|Nâo|Largura e altura do vídeo
+-n, --disable_notification <_true ou false_>|Boolean|Nâo|Envia a mensagem silenciosamente. Os usuários receberão uma notificação sem som.
+-r, --reply_to_message_id <_identificador_>|Integer|Nâo|Se a mensagem for uma resposta, a ID da mensagem original.
+-m, --reply_markup <_teclado_>|InlineKeyboardMarkup ou ReplyKeyboardMarkup ou ReplyKeyboardRemove ou ForceReply|Não|Opções de interface adicionais. Um objeto serializado em JSON para um teclado inline, teclado de resposta personalizado, instruções para remover o teclado de resposta ou para forçar uma resposta do usuário.
+
 ## <a name="sendVoice">ShellBot.sendVoice</a>
 
 Envia um arquivo de voz para um usuário, grupo ou canal especificado.
