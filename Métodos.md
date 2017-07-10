@@ -917,3 +917,49 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -r, --can_restrict_members <_true ou false_>|Boolean|Não|Passe true, se o administrador pode restringir, proibir ou desbanir membros do bate-papo.
 -f, --can_pin_messages <_true ou false_>|Boolean|Não|Passe true, se o administrador pode inserir mensagens, somente supergrupos.
 -m, --can_promote_members <_true ou false_>|Boolean|Nâo|Passe true, se o administrador pode adicionar novos administradores com um subconjunto de seus próprios privilégios ou rebaixar administradores que ele promoveu, direta ou indiretamente (promovido por administradores que foram nomeados por ele)
+
+## <a name="exportChatInviteLink">ShellBot.exportChatInviteLink</a>
+
+Use esse método para exportar um link de convite para um supergrupo ou um canal. O bot deve ser um administrador no chat para que isso funcione e deve ter os direitos de administrador apropriados. Devolve o link de convite exportado como string no sucesso.
+
+#### Uso:
+```
+ShellBot.exportChatInviteLink --chat_id <id> ...
+```
+> São mencionados acima somente os parâmetros obrigatórios da função, tendo o `…` como extensão para os opcionais.
+
+#### Parâmetros:
+Parâmetro|Tipo|Obrigatório|Descrição
+--------------|--------|-------|---------
+-c, --chat_id <_id_>|String ou Integer|Sim|Identificador exclusivo para o bate-papo de destino ou nome de usuário do supergrupo de destino (no formato @supergroupusername)
+
+## <a name="setChatPhoto">ShellBot.setChatPhoto</a>
+
+Use este método para definir uma nova foto de perfil para o bate-papo. As fotos não podem ser alteradas para bate-papo privado. O bot deve ser um administrador no chat para que isso funcione e deve ter os direitos de administrador apropriados. Retorna Verdadeiro no sucesso.
+
+#### Uso:
+```
+ShellBot.setChatPhoto --chat_id <id> --photo <file>
+```
+> São mencionados acima somente os parâmetros obrigatórios da função, tendo o `…` como extensão para os opcionais.
+
+#### Parâmetros:
+Parâmetro|Tipo|Obrigatório|Descrição
+--------------|--------|-------|---------
+-c, --chat_id <_id_>|String ou Integer|Sim|Identificador exclusivo para o bate-papo de destino ou nome de usuário do supergrupo de destino (no formato @supergroupusername)
+-p, --photo <_file_>|file|Sim|Nova foto de bate-papo, carregada usando multipart/form-data.
+
+## <a name="deleteChatPhoto">ShellBot.deleteChatPhoto</a>
+
+Use este método para excluir uma foto de bate-papo. As fotos não podem ser alteradas para bate-papo privado. O bot deve ser um administrador no chat para que isso funcione e deve ter os direitos de administrador apropriados. Retorna Verdadeiro no sucesso.
+
+#### Uso:
+```
+ShellBot.deleteChatPhoto --chat_id <id>
+```
+> São mencionados acima somente os parâmetros obrigatórios da função, tendo o `…` como extensão para os opcionais.
+
+#### Parâmetros:
+Parâmetro|Tipo|Obrigatório|Descrição
+--------------|--------|-------|---------
+-c, --chat_id <_id_>|String ou Integer|Sim|Identificador exclusivo para o bate-papo de destino ou nome de usuário do supergrupo de destino (no formato @supergroupusername)
