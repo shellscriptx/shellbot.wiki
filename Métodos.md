@@ -963,3 +963,42 @@ ShellBot.deleteChatPhoto --chat_id <id>
 Parâmetro|Tipo|Obrigatório|Descrição
 --------------|--------|-------|---------
 -c, --chat_id <_id_>|String ou Integer|Sim|Identificador exclusivo para o bate-papo de destino ou nome de usuário do supergrupo de destino (no formato @supergroupusername)
+
+## <a name="setChatTitle">ShellBot.setChatTitle</a>
+
+Use este método para alterar o título de um bate-papo. Os títulos não podem ser alterados para bate-papo privado. O bot deve ser um administrador no chat para que isso funcione e deve ter os direitos de administrador apropriados. Retorna Verdadeiro no sucesso.
+
+> Nota: Em grupos regulares (não supergrupos), esse método só funcionará se a configuração 'Todos os membros forem administradores' estiver desativada no grupo-alvo.
+
+#### Uso:
+```
+ShellBot.setChatTitle --chat_id <id> --title <titulo>
+```
+> São mencionados acima somente os parâmetros obrigatórios da função, tendo o `…` como extensão para os opcionais.
+
+#### Parâmetros:
+Parâmetro|Tipo|Obrigatório|Descrição
+--------------|--------|-------|---------
+-c, --chat_id <_id_>|String ou Integer|Sim|Identificador exclusivo para o bate-papo de destino ou nome de usuário do supergrupo de destino (no formato @supergroupusername)
+-t, --title <_titulo_>|String|Sim|Novo título de bate-papo, 1-255 caracteres.
+
+## <a name="setChatDescription">ShellBot.setChatDescription</a>
+
+Use este método para alterar a descrição de um supergrupo ou um canal. O bot deve ser um administrador no chat para que isso funcione e deve ter os direitos de administrador apropriados. Retorna Verdadeiro no sucesso.
+
+#### Uso:
+```
+ShellBot.setChatDescription --chat_id <id> --description <descricao>
+```
+> São mencionados acima somente os parâmetros obrigatórios da função, tendo o `…` como extensão para os opcionais.
+
+#### Parâmetros:
+Parâmetro|Tipo|Obrigatório|Descrição
+--------------|--------|-------|---------
+-c, --chat_id <_id_>|String ou Integer|Sim|Identificador exclusivo para o bate-papo de destino ou nome de usuário do supergrupo de destino (no formato @supergroupusername)
+-d, --description <_descricao_>|String|Sim|Nova descrição do bate-papo, 0-255 caracteres.
+
+
+
+
+
