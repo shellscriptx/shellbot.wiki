@@ -847,7 +847,7 @@ ShellBot.setWebhook --url <url> ...
 Parâmetro|Tipo|Obrigatório|Descrição
 --------------|--------|-------|---------
 -u, --url <_url_>|String|Sim|HTTPS url para enviar atualizações para. Use uma string vazia para remover a integração do webhook.
--c, --certificate <_file_>|File|Não|Carregue seu certificado de chave pública para que o certificado raiz em uso possa ser verificado.
+-c, --certificate <_ceritificado_>|File|Não|Carregue seu certificado de chave pública para que o certificado raiz em uso possa ser verificado.
 -m, --max_connections <_valor_>|Integer|Não|Número máximo permitido de conexões HTTPS simultâneas para o webhook para entrega de atualização, 1-100. Padrão para 40. Use valores mais baixos para limitar a carga no servidor do seu bot e valores mais altos para aumentar a taxa de transferência.
 -a, --allowed_updates <_array_>|Array|Não|Liste os tipos de atualizações que deseja que seu bot receba. Por exemplo, especifique ["mensagem", "edited_channel_post", "callback_query"] para receber apenas atualizações desses tipos. Consulte Atualização para obter uma lista completa dos tipos de atualização disponíveis. Especifique uma lista vazia para receber todas as atualizações, independentemente do tipo (padrão). Se não for especificado, a configuração anterior será usada.
 
@@ -879,15 +879,15 @@ Use este método para restringir um usuário em um supergrupo. O bot deve ser um
 
 #### Uso:
 ```
-ShellBot.restrictChatMember --chat_id <id> --user_id <id> ...
+ShellBot.restrictChatMember --chat_id <identificador> --user_id <identificador> ...
 ```
 > São mencionados acima somente os parâmetros obrigatórios da função, tendo o `…` como extensão para os opcionais.
 
 #### Parâmetros:
 Parâmetro|Tipo|Obrigatório|Descrição
 --------------|--------|-------|---------
--c, --chat_id <_id_>|String ou Integer|Sim|Identificador exclusivo para o bate-papo de destino ou nome de usuário do supergrupo de destino (no formato @supergroupusername)
--u, --user_id <_id_>|Integer|Sim|Identificador exclusivo do usuário alvo.
+-c, --chat_id <_identificador_>|String ou Integer|Sim|Identificador exclusivo para o bate-papo de destino ou nome de usuário do supergrupo de destino (no formato @supergroupusername)
+-u, --user_id <_identificador_>|Integer|Sim|Identificador exclusivo do usuário alvo.
 -d, --until_date <_data_>|Integer|Não|Data em que as restrições serão levantadas para o usuário, tempo unix. Se o usuário estiver restrito por mais de 366 dias ou menos de 30 segundos do tempo atual, eles são considerados restritos para sempre.
 -s, --can_send_messages <_true ou false_>|Boolean|Não|Passe true, se o usuário pode enviar mensagens de texto, contatos, locais e locais.
 -m, --can_send_media_messages <_true ou false_>|Boolean|Não|Passe true, se o usuário pode enviar áudios, documentos, fotos, vídeos, notas de vídeo e notas de voz, implica can_send_messages.
@@ -900,15 +900,15 @@ Use esse método para promover ou rebaixar um usuário em um supergrupo ou em um
 
 #### Uso:
 ```
-ShellBot.promoteChatMember --chat_id <id> --user_id <id> ...
+ShellBot.promoteChatMember --chat_id <identificador> --user_id <identificador> ...
 ```
 > São mencionados acima somente os parâmetros obrigatórios da função, tendo o `…` como extensão para os opcionais.
 
 #### Parâmetros:
 Parâmetro|Tipo|Obrigatório|Descrição
 --------------|--------|-------|---------
--c, --chat_id <_id_>|String ou Integer|Sim|Identificador exclusivo para o bate-papo de destino ou nome de usuário do supergrupo de destino (no formato @supergroupusername)
--u, --user_id <_id_>|Integer|Sim|Identificador exclusivo do usuário alvo.
+-c, --chat_id <_identificador_>|String ou Integer|Sim|Identificador exclusivo para o bate-papo de destino ou nome de usuário do supergrupo de destino (no formato @supergroupusername)
+-u, --user_id <_identificador_>|Integer|Sim|Identificador exclusivo do usuário alvo.
 -i, --can_change_info <_true ou false_>|Boolean|Não|Passe true, se o administrador pode alterar o título do bate-papo, a foto e outras configurações
 -p, --can_post_messages <_true ou false_>|Boolean|Nâo|Passe true, se o administrador pode criar postagens de canal, apenas canais.
 -e, --can_edit_messages <_true ou false_>|Boolean|Não|Passe true, se o administrador pode editar mensagens de outros usuários, apenas canais.
@@ -924,14 +924,14 @@ Use esse método para exportar um link de convite para um supergrupo ou um canal
 
 #### Uso:
 ```
-ShellBot.exportChatInviteLink --chat_id <id> ...
+ShellBot.exportChatInviteLink --chat_id <identificador> ...
 ```
 > São mencionados acima somente os parâmetros obrigatórios da função, tendo o `…` como extensão para os opcionais.
 
 #### Parâmetros:
 Parâmetro|Tipo|Obrigatório|Descrição
 --------------|--------|-------|---------
--c, --chat_id <_id_>|String ou Integer|Sim|Identificador exclusivo para o bate-papo de destino ou nome de usuário do supergrupo de destino (no formato @supergroupusername)
+-c, --chat_id <_identificador_>|String ou Integer|Sim|Identificador exclusivo para o bate-papo de destino ou nome de usuário do supergrupo de destino (no formato @supergroupusername)
 
 ## <a name="setChatPhoto">ShellBot.setChatPhoto</a>
 
@@ -939,15 +939,15 @@ Use este método para definir uma nova foto de perfil para o bate-papo. As fotos
 
 #### Uso:
 ```
-ShellBot.setChatPhoto --chat_id <id> --photo <file>
+ShellBot.setChatPhoto --chat_id <identificador> --photo <arquivo>
 ```
 > São mencionados acima somente os parâmetros obrigatórios da função, tendo o `…` como extensão para os opcionais.
 
 #### Parâmetros:
 Parâmetro|Tipo|Obrigatório|Descrição
 --------------|--------|-------|---------
--c, --chat_id <_id_>|String ou Integer|Sim|Identificador exclusivo para o bate-papo de destino ou nome de usuário do supergrupo de destino (no formato @supergroupusername)
--p, --photo <_file_>|file|Sim|Nova foto de bate-papo, carregada usando multipart/form-data.
+-c, --chat_id <_identificador_>|String ou Integer|Sim|Identificador exclusivo para o bate-papo de destino ou nome de usuário do supergrupo de destino (no formato @supergroupusername)
+-p, --photo <_arquivo_>|file|Sim|Nova foto de bate-papo, carregada usando multipart/form-data.
 
 ## <a name="deleteChatPhoto">ShellBot.deleteChatPhoto</a>
 
@@ -955,14 +955,14 @@ Use este método para excluir uma foto de bate-papo. As fotos não podem ser alt
 
 #### Uso:
 ```
-ShellBot.deleteChatPhoto --chat_id <id>
+ShellBot.deleteChatPhoto --chat_id <identificador>
 ```
 > São mencionados acima somente os parâmetros obrigatórios da função, tendo o `…` como extensão para os opcionais.
 
 #### Parâmetros:
 Parâmetro|Tipo|Obrigatório|Descrição
 --------------|--------|-------|---------
--c, --chat_id <_id_>|String ou Integer|Sim|Identificador exclusivo para o bate-papo de destino ou nome de usuário do supergrupo de destino (no formato @supergroupusername)
+-c, --chat_id <_identificador_>|String ou Integer|Sim|Identificador exclusivo para o bate-papo de destino ou nome de usuário do supergrupo de destino (no formato @supergroupusername)
 
 ## <a name="setChatTitle">ShellBot.setChatTitle</a>
 
@@ -972,14 +972,14 @@ Use este método para alterar o título de um bate-papo. Os títulos não podem 
 
 #### Uso:
 ```
-ShellBot.setChatTitle --chat_id <id> --title <titulo>
+ShellBot.setChatTitle --chat_id <identificador> --title <titulo>
 ```
 > São mencionados acima somente os parâmetros obrigatórios da função, tendo o `…` como extensão para os opcionais.
 
 #### Parâmetros:
 Parâmetro|Tipo|Obrigatório|Descrição
 --------------|--------|-------|---------
--c, --chat_id <_id_>|String ou Integer|Sim|Identificador exclusivo para o bate-papo de destino ou nome de usuário do supergrupo de destino (no formato @supergroupusername)
+-c, --chat_id <_identificador_>|String ou Integer|Sim|Identificador exclusivo para o bate-papo de destino ou nome de usuário do supergrupo de destino (no formato @supergroupusername)
 -t, --title <_titulo_>|String|Sim|Novo título de bate-papo, 1-255 caracteres.
 
 ## <a name="setChatDescription">ShellBot.setChatDescription</a>
@@ -988,14 +988,14 @@ Use este método para alterar a descrição de um supergrupo ou um canal. O bot 
 
 #### Uso:
 ```
-ShellBot.setChatDescription --chat_id <id> --description <descricao>
+ShellBot.setChatDescription --chat_id <identificador> --description <descricao>
 ```
 > São mencionados acima somente os parâmetros obrigatórios da função, tendo o `…` como extensão para os opcionais.
 
 #### Parâmetros:
 Parâmetro|Tipo|Obrigatório|Descrição
 --------------|--------|-------|---------
--c, --chat_id <_id_>|String ou Integer|Sim|Identificador exclusivo para o bate-papo de destino ou nome de usuário do supergrupo de destino (no formato @supergroupusername)
+-c, --chat_id <_identificador_>|String ou Integer|Sim|Identificador exclusivo para o bate-papo de destino ou nome de usuário do supergrupo de destino (no formato @supergroupusername)
 -d, --description <_descricao_>|String|Sim|Nova descrição do bate-papo, 0-255 caracteres.
 
 ## <a name="pinChatMessage">ShellBot.pinChatMessage</a>
