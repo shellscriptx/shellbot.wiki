@@ -888,7 +888,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 --------------|--------|-------|---------
 -c, --chat_id <_id_>|String ou Integer|Sim|Identificador exclusivo para o bate-papo de destino ou nome de usuário do supergrupo de destino (no formato @supergroupusername)
 -u, --user_id <_id_>|Integer|Sim|Identificador exclusivo do usuário alvo.
--d, --until_date <_valor_>|Não|Data em que as restrições serão levantadas para o usuário, tempo unix. Se o usuário estiver restrito por mais de 366 dias ou menos de 30 segundos do tempo atual, eles são considerados restritos para sempre.
+-d, --until_date <_data_>|Integer|Não|Data em que as restrições serão levantadas para o usuário, tempo unix. Se o usuário estiver restrito por mais de 366 dias ou menos de 30 segundos do tempo atual, eles são considerados restritos para sempre.
 -s, --can_send_messages <_true/false_>|Boolean|Não|Pass True, se o usuário pode enviar mensagens de texto, contatos, locais e locais.
 -m, --can_send_media_messages <_true/false_>|Boolean|Não|Pass True, se o usuário pode enviar áudios, documentos, fotos, vídeos, notas de vídeo e notas de voz, implica can_send_messages.
 -o, --can_send_other_messages <_true/false_>|Boolean|Não|Pass True, se o usuário pode enviar animações, jogos, adesivos e usar inline bots, implica can_send_media_messages.
