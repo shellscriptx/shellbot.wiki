@@ -889,7 +889,31 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -c, --chat_id <_id_>|String ou Integer|Sim|Identificador exclusivo para o bate-papo de destino ou nome de usuário do supergrupo de destino (no formato @supergroupusername)
 -u, --user_id <_id_>|Integer|Sim|Identificador exclusivo do usuário alvo.
 -d, --until_date <_data_>|Integer|Não|Data em que as restrições serão levantadas para o usuário, tempo unix. Se o usuário estiver restrito por mais de 366 dias ou menos de 30 segundos do tempo atual, eles são considerados restritos para sempre.
--s, --can_send_messages <_true/false_>|Boolean|Não|Pass True, se o usuário pode enviar mensagens de texto, contatos, locais e locais.
--m, --can_send_media_messages <_true/false_>|Boolean|Não|Pass True, se o usuário pode enviar áudios, documentos, fotos, vídeos, notas de vídeo e notas de voz, implica can_send_messages.
--o, --can_send_other_messages <_true/false_>|Boolean|Não|Pass True, se o usuário pode enviar animações, jogos, adesivos e usar inline bots, implica can_send_media_messages.
--w, --can_add_web_page_previews <_true/false_>|Boolean|Nâo|Pass True, se o usuário pode adicionar visualizações de páginas da web para suas mensagens, implica can_send_media_messages.
+-s, --can_send_messages <_true ou false_>|Boolean|Não|Passe true, se o usuário pode enviar mensagens de texto, contatos, locais e locais.
+-m, --can_send_media_messages <_true ou false_>|Boolean|Não|Passe true, se o usuário pode enviar áudios, documentos, fotos, vídeos, notas de vídeo e notas de voz, implica can_send_messages.
+-o, --can_send_other_messages <_true ou false_>|Boolean|Não|Passe true, se o usuário pode enviar animações, jogos, adesivos e usar inline bots, implica can_send_media_messages.
+-w, --can_add_web_page_previews <_true ou false_>|Boolean|Nâo|Passe true, se o usuário pode adicionar visualizações de páginas da web para suas mensagens, implica can_send_media_messages.
+
+## <a name="promoteChatMember">ShellBot.promoteChatMember</a>
+
+Use esse método para promover ou rebaixar um usuário em um supergrupo ou em um canal. O bot deve ser um administrador no chat para que isso funcione e deve ter os direitos de administrador apropriados. Passe False para todos os parâmetros booleanos para rebaixar um usuário. Retorna Verdadeiro no sucesso.
+
+#### Uso:
+```
+ShellBot.promoteChatMember --chat_id <id> --user_id <id> ...
+```
+> São mencionados acima somente os parâmetros obrigatórios da função, tendo o `…` como extensão para os opcionais.
+
+#### Parâmetros:
+Parâmetro|Tipo|Obrigatório|Descrição
+--------------|--------|-------|---------
+-c, --chat_id <_id_>|String ou Integer|Sim|Identificador exclusivo para o bate-papo de destino ou nome de usuário do supergrupo de destino (no formato @supergroupusername)
+-u, --user_id <_id_>|Integer|Sim|Identificador exclusivo do usuário alvo.
+-i, --can_change_info <_true ou false_>|Boolean|Não|Passe true, se o administrador pode alterar o título do bate-papo, a foto e outras configurações
+-p, --can_post_messages <_true ou false_>|Boolean|Nâo|Passe true, se o administrador pode criar postagens de canal, apenas canais.
+-e, --can_edit_messages <_true ou false_>|Boolean|Não|Passe true, se o administrador pode editar mensagens de outros usuários, apenas canais.
+-d, --can_delete_messages <_true ou false_>|Boolean|Nâo|Passe true, se o administrador pode excluir mensagens de outros usuários.
+-v, --can_invite_users <_true ou false_>|Boolean|Não|Passe true, se o administrador pode convidar novos usuários para o bate-papo.
+-r, --can_restrict_members <_true ou false_>|Boolean|Não|Passe true, se o administrador pode restringir, proibir ou desbanir membros do bate-papo.
+-f, --can_pin_messages <_true ou false_>|Boolean|Não|Passe true, se o administrador pode inserir mensagens, somente supergrupos.
+-m, --can_promote_members <_true ou false_>|Boolean|Nâo|Passe true, se o administrador pode adicionar novos administradores com um subconjunto de seus próprios privilégios ou rebaixar administradores que ele promoveu, direta ou indiretamente (promovido por administradores que foram nomeados por ele)
