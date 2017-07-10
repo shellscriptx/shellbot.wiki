@@ -872,3 +872,24 @@ ShellBot.deleteWebhook
 Use este método para obter o status atual do webhook. Com sucesso, retorna um objeto WebhookInfo. Se o bot estiver usando getUpdates, retornará um objeto com o campo url vazio.
 
 > Não requer parâmetros.
+
+## <a name="restrictChatMember">ShellBot.restrictChatMember</a>
+
+Use este método para restringir um usuário em um supergrupo. O bot deve ser um administrador no supergrupo para que isso funcione e deve ter os direitos de administrador apropriados. Passe True para todos os parâmetros booleanos para levantar restrições de um usuário. Retorna Verdadeiro no sucesso.
+
+#### Uso:
+```
+ShellBot.restrictChatMember --chat_id <id> --user_id <id> ...
+```
+> São mencionados acima somente os parâmetros obrigatórios da função, tendo o `…` como extensão para os opcionais.
+
+#### Parâmetros:
+Parâmetro|Tipo|Obrigatório|Descrição
+--------------|--------|-------|---------
+-c, --chat_id <_id_>|String ou Integer|Sim|Identificador exclusivo para o bate-papo de destino ou nome de usuário do supergrupo de destino (no formato @supergroupusername)
+-u, --user_id <_id_>|Integer|Sim|Identificador exclusivo do usuário alvo.
+-d, --until_date <_valor_>|Não|Data em que as restrições serão levantadas para o usuário, tempo unix. Se o usuário estiver restrito por mais de 366 dias ou menos de 30 segundos do tempo atual, eles são considerados restritos para sempre.
+-s, --can_send_messages <_true/false_>|Boolean|Não|Pass True, se o usuário pode enviar mensagens de texto, contatos, locais e locais.
+-m, --can_send_media_messages <_true/false_>|Boolean|Não|Pass True, se o usuário pode enviar áudios, documentos, fotos, vídeos, notas de vídeo e notas de voz, implica can_send_messages.
+-o, --can_send_other_messages <_true/false_>|Boolean|Não|Pass True, se o usuário pode enviar animações, jogos, adesivos e usar inline bots, implica can_send_media_messages.
+-w, --can_add_web_page_previews <_true/false_>|Boolean|Nâo|Pass True, se o usuário pode adicionar visualizações de páginas da web para suas mensagens, implica can_send_media_messages.
