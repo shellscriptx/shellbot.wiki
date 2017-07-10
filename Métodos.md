@@ -880,10 +880,10 @@ Campo|Descrição
 url|Webhook URL, pode estar vazio se webhook não estiver configurado.
 has_custom_certificate|true, se um certificado personalizado fosse fornecido para verificações de certificados webhook.
 pending_update_count|Número de atualizações aguardando entrega.
-last_error_date|Tempo Unix para o erro mais recente que ocorreu ao tentar entregar uma atualização via webhook.
-last_error_message|Mensagem de erro em formato legível para humanos para o erro mais recente que aconteceu ao tentar enviar uma atualização via webhook.
-max_connections|Número máximo permitido de conexões HTTPS simultâneas para o webhook para atualização de entrega.
-allowed_updates|Uma lista de tipos de atualização em que o bot está inscrito. Predefinições para todos os tipos de atualização.
+last_error_date|Tempo Unix para o erro mais recente que ocorreu ao tentar entregar uma atualização via webhook. Caso contrário retorna null.
+last_error_message|Mensagem de erro em formato legível para humanos para o erro mais recente que aconteceu ao tentar enviar uma atualização via webhook. Caso contrário retorna null.
+max_connections|Número máximo permitido de conexões HTTPS simultâneas para o webhook para atualização de entrega. Caso contrário retorna null.
+allowed_updates|Uma lista de tipos de atualização em que o bot está inscrito. Predefinições para todos os tipos de atualização. Caso contrário retorna null.
 
 > Não requer parâmetros.
 
