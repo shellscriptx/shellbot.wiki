@@ -869,7 +869,21 @@ ShellBot.deleteWebhook
 
 ## <a name="getWebhookInfo">ShellBot.getWebhookInfo</a>
 
-Use este método para obter o status atual do webhook. Com sucesso, retorna um objeto WebhookInfo. Se o bot estiver usando getUpdates, retornará um objeto com o campo url vazio.
+Use este método para obter o status atual do webhook. Com sucesso, retorna um objeto WebhookInfo. Se o bot estiver usando getUpdates, retornará um objeto com o campo url vazio. Os valores são separados pelo delimitador '|' PIPE na seguinte ordem:
+
+```
+url|has_custom_certificate|pending_update_count|last_error_date|last_error_message|max_connections|allowed_updates
+```
+
+Campo|Descrição
+-----|---------
+url|Webhook URL, pode estar vazio se webhook não estiver configurado.
+has_custom_certificate|true, se um certificado personalizado fosse fornecido para verificações de certificados webhook.
+pending_update_count|Número de atualizações aguardando entrega.
+last_error_date|Tempo Unix para o erro mais recente que ocorreu ao tentar entregar uma atualização via webhook.
+last_error_message|Mensagem de erro em formato legível para humanos para o erro mais recente que aconteceu ao tentar enviar uma atualização via webhook.
+max_connections|Número máximo permitido de conexões HTTPS simultâneas para o webhook para atualização de entrega.
+allowed_updates|Uma lista de tipos de atualização em que o bot está inscrito. Predefinições para todos os tipos de atualização.
 
 > Não requer parâmetros.
 
