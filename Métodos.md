@@ -832,3 +832,43 @@ ShellBot.OffsetNext
 ```
 
 > Função não requer parâmetros/argumentos.
+
+## <a name="setWebhook">ShellBot.setWebhook</a>
+
+Use este método para especificar uma url e receber atualizações recebidas através de um webhook de saída. Sempre que houver uma atualização para o bot, enviaremos uma solicitação HTTPS POST ao URL especificado, contendo uma atualização serializada em JSON. Em caso de pedido sem sucesso, desistiremos após uma quantidade razoável de tentativas. Retorna verdadeiro.
+
+#### Uso:
+```
+ShellBot.setWebhook --url <url> ...
+```
+> São mencionados acima somente os parâmetros obrigatórios da função, tendo o `…` como extensão para os opcionais.
+
+#### Parâmetros:
+Parâmetro|Tipo|Obrigatório|Descrição
+--------------|--------|-------|---------
+-u, --url <_url_>|String|Sim|HTTPS url para enviar atualizações para. Use uma string vazia para remover a integração do webhook.
+-c, --certificate <_file_>|File|Não|Carregue seu certificado de chave pública para que o certificado raiz em uso possa ser verificado.
+-m, --max_connections <_valor_>|Integer|Não|Número máximo permitido de conexões HTTPS simultâneas para o webhook para entrega de atualização, 1-100. Padrão para 40. Use valores mais baixos para limitar a carga no servidor do seu bot e valores mais altos para aumentar a taxa de transferência.
+-a, --allowed_updates <_array_>|Array|Não|Liste os tipos de atualizações que deseja que seu bot receba. Por exemplo, especifique ["mensagem", "edited_channel_post", "callback_query"] para receber apenas atualizações desses tipos. Consulte Atualização para obter uma lista completa dos tipos de atualização disponíveis. Especifique uma lista vazia para receber todas as atualizações, independentemente do tipo (padrão). Se não for especificado, a configuração anterior será usada.
+
+> *Notas*
+> 1. Você não poderá receber atualizações usando getUpdates enquanto estiver configurado um webhook de saída.
+> 2. Para usar um certificado auto-assinado, você precisa fazer o upload do certificado de chave pública usando o parâmetro do certificado. Carregue como File, o envio de um String não funcionará.
+> 3. Portas atualmente suportadas para Webhooks: 443, 80, 88, 8443.
+
+## <a name="deleteWebhook">ShellBot.deleteWebhook</a>
+
+Use esse método para remover a integração do webhook se você decidir voltar para getUpdates. Retorna Verdadeiro no sucesso. 
+
+#### Uso:
+```
+ShellBot.deleteWebhook
+```
+
+> Não requer parâmetros.
+
+## <a name="getWebhookInfo">ShellBot.getWebhookInfo</a>
+
+Use este método para obter o status atual do webhook. Com sucesso, retorna um objeto WebhookInfo. Se o bot estiver usando getUpdates, retornará um objeto com o campo url vazio.
+
+> Não requer parâmetros.
