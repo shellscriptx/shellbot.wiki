@@ -998,7 +998,32 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -c, --chat_id <_id_>|String ou Integer|Sim|Identificador exclusivo para o bate-papo de destino ou nome de usuário do supergrupo de destino (no formato @supergroupusername)
 -d, --description <_descricao_>|String|Sim|Nova descrição do bate-papo, 0-255 caracteres.
 
+## <a name="pinChatMessage">ShellBot.pinChatMessage</a>
 
+Use este método para definir uma mensagem em um supergrupo. O bot deve ser um administrador no chat para que isso funcione e deve ter os direitos de administrador apropriados. Retorna true no sucesso.
 
+#### Uso:
+```
+ShellBot.pinChatMessage --chat_id <identificador>
+```
+> São mencionados acima somente os parâmetros obrigatórios da função, tendo o `…` como extensão para os opcionais.
 
+#### Parâmetros:
+Parâmetro|Tipo|Obrigatório|Descrição
+--------------|--------|-------|---------
+-c, --chat_id <_identificador_>|String ou Integer|Sim|Identificador exclusivo para o bate-papo de destino ou nome de usuário do supergrupo de destino (no formato @supergroupusername)
 
+## <a name="unpinChatMessage">ShellBot.unpinChatMessage</a>
+
+Use este método para desativar uma mensagem em um bate-papo de supergrupo. O bot deve ser um administrador no chat para que isso funcione e deve ter os direitos de administrador apropriados. Retorna Verdadeiro no sucesso.
+
+#### Uso:
+```
+ShellBot.unpinChatMessage --chat_id <identificador>
+```
+> São mencionados acima somente os parâmetros obrigatórios da função, tendo o `…` como extensão para os opcionais.
+
+#### Parâmetros:
+Parâmetro|Tipo|Obrigatório|Descrição
+--------------|--------|-------|---------
+-c, --chat_id <_identificador_>|String ou Integer|Sim|Identificador exclusivo para o bate-papo de destino ou nome de usuário do supergrupo de destino (no formato @supergroupusername)
