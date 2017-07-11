@@ -1,6 +1,6 @@
 #### Atualizações recentes
 
-Data:
+Data: 03 de Julho de 2017
 
 #### Versão: 4.2
 
