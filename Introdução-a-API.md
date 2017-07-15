@@ -74,25 +74,7 @@ ShellBot.metodo -p1 arg1 --param2 arg2
 
 #### Retorno
 
-Os métodos retornam um valor de status após a sua execução, que pode ser acessado através da variável $?. Esses valores indicam se um processo teve êxito.
-
-Valores:
-
-Status | Descrição|
--------|---------|
-0 	|Sucesso
-1 	|Erro
-
-#### Erros
-
-O tratamento de erros é aplicado em dois níveis. Sendo o primeiro pela API interna do ShellBot onde são mapeados erros de sintaxe, parâmetros ou argumentos inválidos. No segundo são tratados os erros gerados pela API do Telegram.
-
-TAG   | Ação |
-------|------|
-API   |Trata-se o erro interno, retornando o status 1 e o script ou thread é finalizado.
-TG    |Trata-se o erro externo, retornando o status 1, porém o script não é finalizado.
-
-Quando um método é executado com êxito, o mesmo retorna uma coleção de objetos referentes ao método chamador.
+Os métodos retornam um valor de status após a sua execução, que pode ser acessado através da variável $?. Esses valores indicam se um processo teve êxito. Em caso de êxito, o mesmo retorna uma coleção de objetos referentes ao método chamador.
 
 Exemplo:
 
@@ -109,5 +91,18 @@ message_id|update_id|bot_first_name|bot_username|group_id|group_name|message_dat
 ```
 > Nota: O número de objetos pode variar de acordo com o tipo e parâmetros utilizados na execução do método.
 
+#### Erros
 
+O tratamento de erros é aplicado em dois níveis. Sendo o primeiro pela API interna do ShellBot onde são mapeados erros de sintaxe, parâmetros ou argumentos inválidos. No segundo são tratados os erros gerados pela API do Telegram.
 
+Valores:
+
+Status | Descrição|
+-------|---------|
+0 	|Sucesso
+1 	|Erro
+
+TAG   | Ação |
+------|------|
+API   |Trata-se o erro interno, retornando o status 1 e o script ou thread é finalizado.
+TG    |Trata-se o erro externo, retornando o status 1, porém o script não é finalizado.
