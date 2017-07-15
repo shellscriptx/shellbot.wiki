@@ -14,6 +14,7 @@ ShellBot.init --token token
 Parâmetro|Tipo|Obrigatório|Descrição
 --------------|------|---------|--------
 -t, --token <_token_>|String|Sim|Especificar a  chave única de autenticação (TOKEN)
+-m, --monitor|nenhum|Não|Ativa o modo monitor do bot. Utilize esse parâmetro exibir no prompt os eventos, comandos, mensagens e inicialização de variáveis. Para eventos e mensagens é necessário que o bot seja administrador do chat.
 
 > Cada bot criado recebe sua chave única de autenticação (TOKEN) para obter privilégios no momento de invocar seus métodos.
 
