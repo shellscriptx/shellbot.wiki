@@ -64,7 +64,7 @@ ou
 ShellBot.metodo -p arg1 -p arg2 ...
 ```
 
-É possível mesclar ambos parâmetros no mesmo método.
+É possível mesclar ambos parâmetros.
 
 Exemplo:
 
