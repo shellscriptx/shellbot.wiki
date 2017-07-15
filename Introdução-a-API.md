@@ -114,3 +114,7 @@ TAG   | Ação |
 ------|------|
 API   |Trata-se o erro interno, retornando o status 1 e o script ou thread é finalizado.
 TG    |Trata-se o erro externo, retornando o status 1, porém o script não é finalizado.
+
+#### Thread
+
+Thread que dizer encadeamento de execução, é uma forma que permite um processo dividir a si mesmo em duas ou mais tarefas que podem ser executadas simultaneamente. O ShellBot oferece suporte ao bot a responder mensagens simultâneas a destinatários diferentes, evitando o empilhamento de solicitações e atraso nas respostas; Para isso é necessário a aplicação correta do operador `&` no bloco do script. O `&` faz com que o shell execute uma tarefa em background sem ter que esperar o sinal de termino do mesmo para continuar a execução e assim criando uma nova instancia.
