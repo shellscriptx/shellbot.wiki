@@ -6,7 +6,7 @@ Inicializa o bot apartir de uma chave válida (TOKEN).
 #### Uso:
 
 ```
-ShellBot.init --token token
+ShellBot.init --token token ...
 ```
 
 #### Parâmetros:
