@@ -20,29 +20,16 @@ Após importar a API é necessário a inicialização do bot por meio do método
 $ ShellBot.init --token <seu_token>
 ```
 
-Certifique-se que o bot foi inicializado corretamente consultando suas informações utilizando o método [ShellBot.getMe](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#shellbotgetme). Este método retorna as informações básicas referentes ao bot. São elas: id, username, first_name e last_name.
+Certifique-se que o bot foi inicializado corretamente consultando suas informações utilizando o método [ShellBot.getMe](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#shellbotgetme). Este método retorna as informações básicas referentes ao bot. São elas: id, username e first_name.
 
 ```
-id|username|first_name|last_name
+id|username|first_name
 ```
 > Nota: Os valores são seprados pelo delimitador '|' PIPE.
 
 #### Delimitador '|'
 
 O ShellBot utiliza o caractere '|' PIPE como delimitador padrão, separando os valores retornados pelos métodos. A ordem dos campos é estática e pré-definida pelo método chamador.
-
-#### Valor: Null
-
-É retornado sempre que o valor de um campo for vazio ou nulo.
-
-Exemplo:
-```
-ShellBot.getMe
-```
-
-retorno
-
-12345678|meubot|meubot|null
 
 #### Métodos
 
@@ -104,3 +91,23 @@ TAG   | Ação |
 ------|------|
 API   |Trata-se o erro interno, retornando o status 1 e o script ou thread é finalizado.
 TG    |Trata-se o erro externo, retornando o status 1, porém o script não é finalizado.
+
+Quando um método é executado com êxito, o mesmo retorna uma coleção de objetos referentes ao método chamador.
+
+Exemplo:
+
+Enviando uma mensagem para um determinado usuário.
+
+```
+ShellBot.sendMessage --chat_id 9999 --text 'Mensagem de teste.'
+```
+
+É retornado um objeto do tipo _Message_ com o seguinte formato.
+
+```
+message_id|update_id|bot_first_name|bot_username|group_id|group_name|message_date|message_text
+```
+> Nota: O número de objetos pode variar de acordo com o tipo e parâmetros utilizados na execução do método.
+
+
+
