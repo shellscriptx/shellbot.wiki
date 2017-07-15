@@ -1,5 +1,3 @@
-#### Atualizações recentes
-
 #### 15 de Julho de 2017
 
 ##### Versão: 4.5
