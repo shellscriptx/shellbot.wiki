@@ -91,14 +91,14 @@ message_id|update_id|bot_first_name|bot_username|group_id|group_name|message_dat
 ```
 > Nota: O número de objetos pode variar de acordo com o tipo e parâmetros utilizados na execução do método.
 
-Utilize o redirecionador `1>/dev/null` ao final do método de deseja omitir seu retorno.
+Utilize o redirecionador `1>/dev/null` no final se deseja omitir o retorno.
 
 Exemplo:
 
 ```
 ShellBot.sendMessage --chat_id 9999 --text 'Mensagem de teste.' 1>/dev/null
 ```
- 
+> Nota: O código de status não é omitido. 
 #### Erros
 
 O tratamento de erros é aplicado em dois níveis. Sendo o primeiro pela API interna do ShellBot onde são mapeados erros de sintaxe, parâmetros ou argumentos inválidos. No segundo são tratados os erros gerados pela API do Telegram.
