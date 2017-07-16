@@ -7,7 +7,7 @@
 * Os métodos retornam um coleção de objetos.
 
 
-#### Data: 03 de Julho de 2017
+#### 03 de Julho de 2017
 
 ##### Versão: 4.2
 
