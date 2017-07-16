@@ -117,4 +117,43 @@ TG    |Trata-se o erro externo, retornando o status 1, porém o script não é f
 
 #### Threads
 
-Thread que dizer encadeamento de execução, é uma forma que permite um processo dividir a si mesmo em duas ou mais tarefas que podem ser executadas simultaneamente. O ShellBot permite tratar múltiplas requisições simultaneamente, fazendo com que o bot responda a diversos destinatários, evitando assim o empilhamento de solicitações e atraso nas respostas. Para isso é necessário a aplicação correta do operador `&` no bloco do script. O `&` faz com que o shell execute uma tarefa em background sem ter que esperar o sinal de termino do processo, criando uma nova instancia para continuar a execução.
+Thread que dizer encadeamento de execução, é uma forma que permite um processo dividir a si mesmo em duas ou mais tarefas que podem ser executadas simultaneamente. O ShellBot permite tratar múltiplas requisições, fazendo com que o bot responda a diversos destinatários e assim evitando o empilhamento de solicitações e por consequência o atraso nas respostas. Para isso é necessário a aplicação correta do operador `&` no bloco do script. O `&` faz com que o shell execute uma tarefa em background sem ter que esperar o sinal de termino do processo, criando uma nova instancia para continuar a execução.
+
+###### Criar thread
+
+Para criar uma ou mais thread's é necessário inserir o bloco de instruções a serem executadas entre parenteses `(...)` seguido do operador `&`. 
+
+Exemplo:
+
+```
+(
+comandos1...
+comandos2...
+comandos3...
+) &
+```
+
+> Nota: As instruções são executadas sequencialmente em background até a finalização do processo, retornando ao fluxo do processo pai. Em caso de erro uma mensagem é retornada e a thread é finalizada.
+
+##### Aplicação
+
+Segue abaixo o código modelo de aplicação de thread's no ShellBot.
+
+```
+while :
+do
+    # Obtem as atualizações
+    ShellBot.getUpdates --limit 100 --offset $(ShellBot.OffsetNext) --timeout 30
+
+    # Lista as atualizações.
+    for id in $(ShellBot.ListUpdates)
+    do
+    # bloco de instruções
+    (
+        <COMANDOS AQUI> ...
+    ) &  # Criando thread
+    done
+done
+```
+
+> Nota: Remova o operador `&` se deseja que as requisições sejam tratadas em fila (uma por vez).
