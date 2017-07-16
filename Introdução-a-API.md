@@ -1,6 +1,6 @@
 Todos os métodos descritos na documentação são equivalentes ao métodos publicados na API original do telegram. (veja: [Telegram métodos](https://core.telegram.org/bots/api#available-methods)). As nomenclaturas dos métodos, funções e variáveis são _case sensitive_. Ou seja, havendo diferenciação entre caracteres maiúsculos e minúsculos.
 
-Antes de começar é preciso criar um bot por meio do [@BotFather](https://telegram.me/botfather) seguindo os simples passos. (veja: [Criar bot](https://core.telegram.org/bots#6-botfather)). Após a criação é retorna um id único e exclusivo denominado de _token_ com o qual irá fornecer acesso aos métodos e atualizações do mesmo.
+Antes de começar é preciso criar um bot por meio do [@BotFather](https://telegram.me/botfather) seguindo os simples passos. (veja: [Criar bot](https://core.telegram.org/bots#6-botfather)). Após a criação é retornado um id único e exclusivo denominado de _token_ com o qual irá fornecer acesso aos métodos e atualizações do mesmo.
 
 #### Importando API
 
