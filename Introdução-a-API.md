@@ -74,7 +74,7 @@ ShellBot.metodo -p1 arg1 --param2 arg2
 
 #### Retorno
 
-Os métodos retornam um valor de status após a sua execução, que pode ser acessado através da variável $?. Esses valores indicam se um processo teve êxito. Em caso de êxito, o mesmo retorna uma coleção de objetos referentes ao método chamador.
+Os métodos retornam um valor de status após a sua execução, que pode ser acessado através da variável `$?`. Esses valores indicam se um processo teve êxito. Em caso de êxito, o mesmo retorna uma coleção de objetos referentes ao método chamador.
 
 Exemplo:
 
