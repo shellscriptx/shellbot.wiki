@@ -14,4 +14,4 @@ Infelizmente não havia encontrado nenhum projeto desenvolvido em shell script p
 
 Uma API desenvolvida em [shell script](https://pt.wikipedia.org/wiki/Shell_script) que auxilia a criação de bot's na plataforma [Telegram](https://core.telegram.org). Sua biblioteca é constituída de um conjunto de métodos que mantém a nomenclatura padrão. O fato de ter sido desenvolvido na linguagem nativa do sistema Linux, mantém a compatibilidade nas distribuições que possuem o interpretador de comandos [bash](https://pt.wikipedia.org/wiki/Bash) e com o mínimo de dependências; Faz do ShellBot uma boa alternativa na criação de bot's para auditoria de serviços.
 
-[Próximo](https://github.com/shellscriptx/ShellBot/wiki/Atualiza%C3%A7%C3%B5es-recentes)
+[avançar](https://github.com/shellscriptx/ShellBot/wiki/Atualiza%C3%A7%C3%B5es-recentes)
