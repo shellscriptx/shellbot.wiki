@@ -3,7 +3,7 @@
 ##### Versão: 4.5
 
 * Correção de bugs.
-* Novo parâmetro foi adicionado ao método [ShellBot.init](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#init) *(-m, --monitor)*. Quando ativado exibe no prompt de comando os eventos do bot.
+* Novo parâmetro foi adicionado ao método [ShellBot.init](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#init) *(-m, --monitor)*. Quando ativado exibe no prompt os eventos do bot.
 * Os métodos retornam um coleção de objetos.
 
 
