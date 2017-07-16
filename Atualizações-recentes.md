@@ -31,6 +31,3 @@ Funções para monitoração de eventos, funções, atualizações e criação d
 [ShellBot.OffsetNext](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#OffsetNext), 
 [ShellBot.regHandleFunction](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#regHandleFunction), 
 [ShellBot.watchHandle](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#watchHandle)
-
-[avançar](https://github.com/shellscriptx/ShellBot/wiki/Introdu%C3%A7%C3%A3o-a-API)
-[voltar](https://github.com/shellscriptx/ShellBot/wiki/home) 
