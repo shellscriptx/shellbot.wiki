@@ -74,14 +74,18 @@ ShellBot.metodo -p1 arg1 --param2 arg2
 
 #### Retorno
 
-Os métodos retornam um valor de status após a sua execução, que pode ser acessado através da variável `$?`. Esses valores indicam se um processo teve êxito. Em caso de êxito, o mesmo retorna uma coleção de objetos referentes ao método chamador.
+Os métodos retornam um valor de status após a sua execução, que pode ser acessado através da variável `$?`. Esse valore indica se um processo teve êxito ou não. Em caso de êxito, o mesmo retorna uma coleção de objetos referentes ao método chamador e o valor de $? será igual 0, caso contrário será igual à 1.
 
 Exemplo:
 
-Enviando uma mensagem para um determinado usuário.
+Verificando o envio de uma mensagem para um determinado usuário.
 
 ```
-ShellBot.sendMessage --chat_id 9999 --text 'Mensagem de teste.'
+if ShellBot.sendMessage --chat_id 9999 --text "Mensagem de teste."; then
+    echo 'Mensagem enviada com sucesso.'
+else
+    echo 'Falha ao enviar a mensagem.'
+fi
 ```
 
 É retornado um objeto do tipo _Message_ com o seguinte formato.
