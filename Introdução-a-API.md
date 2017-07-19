@@ -142,8 +142,6 @@ O código abaixo demonstra a criação de thread's e a forma como o bloco de ins
 #!/bin/bash
 
 source ShellBot.sh
-...
-...
 
 while :
 do
