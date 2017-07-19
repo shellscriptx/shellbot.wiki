@@ -137,9 +137,14 @@ comandos3...
 
 ##### Aplicação
 
-Segue abaixo o código modelo de aplicação de thread's no ShellBot.
-
+O código abaixo demonstra a criação de thread's e a forma como o bloco de instruções deve ser inserido em seu projeto. O bloco deverá ser constituído de conjunto instruções para tratamento das mensagens, comandos, chamadas à funções ou métodos do bot.
 ```
+#!/bin/bash
+
+source ShellBot.sh
+...
+...
+
 while :
 do
     # Obtem as atualizações
@@ -155,5 +160,4 @@ do
     done
 done
 ```
-
 > Nota: Remova o operador `&` se deseja que as requisições sejam tratadas em fila (uma por vez).
