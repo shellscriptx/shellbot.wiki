@@ -1,3 +1,12 @@
+#### 22 de Julho de 2017
+
+#### Versão: 4.6
+
+* Tratamento de parâmetros inválidos em chamadas de métodos.
+* Pré verificação de arquivos regulares em parâmetros.
+* Novos métodos: ShellBot.getStickerSet, ShellBot.uploadStickerFile, ShellBot.createNewStickerSet, ShellBot.addStickerToSet, ShellBot.setStickerPositionInSet e ShellBot.deleteStickerFromSet.
+
+
 #### 15 de Julho de 2017
 
 ##### Versão: 4.5
