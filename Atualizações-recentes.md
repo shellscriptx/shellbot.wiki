@@ -4,7 +4,10 @@
 
 * Tratamento de parâmetros inválidos em chamadas de métodos.
 * Pré verificação de arquivos regulares em parâmetros.
-* Novos métodos: ShellBot.getStickerSet, ShellBot.uploadStickerFile, ShellBot.createNewStickerSet, ShellBot.addStickerToSet, ShellBot.setStickerPositionInSet e ShellBot.deleteStickerFromSet.
+* Novos métodos: **ShellBot.StickerMaskPosition, ShellBot.getStickerSet, ShellBot.uploadStickerFile, ShellBot.createNewStickerSet, ShellBot.addStickerToSet, ShellBot.setStickerPositionInSet e ShellBot.deleteStickerFromSet**
+
+(Atualizando documentação).
+
 
 
 #### 15 de Julho de 2017
