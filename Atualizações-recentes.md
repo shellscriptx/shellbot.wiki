@@ -3,7 +3,8 @@
 #### Versão 4.7
 
 * Correção de bugs.
-* Novo método: *ShellBot.downloadFile*
+* Novo método: **ShellBot.downloadFile**
+               Efetua download de arquivos enviados para o bot, grupo ou canal no qual é administrador.
 
 #### 22 de Julho de 2017
 
