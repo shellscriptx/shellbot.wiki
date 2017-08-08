@@ -1,3 +1,10 @@
+#### 8 de Agosto de 2017
+
+#### Versão 4.7
+
+* Correção de bugs.
+* Novo método: *ShellBot.downloadFile*
+
 #### 22 de Julho de 2017
 
 #### Versão: 4.6
