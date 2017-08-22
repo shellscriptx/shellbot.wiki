@@ -1197,7 +1197,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 
 ## <a name="downloadFile">ShellBot.downloadFile</a>
 
-Use este método para baixar um arquivo do diretório remoto no servidor do Telegram. Retorna um objeto file em caso de sucesso. É gerado um hash para a nomenclatura do arquivo criado com o seguinte formato: <_DDMMYYYHHMMSS-xxxxx.ext_>.
+Use este método para baixar um arquivo do diretório remoto no servidor do Telegram. Retorna um objeto file em caso de sucesso. É gerado um hash para a nomenclatura do arquivo criado com o seguinte formato: <_fileDDMMYYYHHMMSS-xxxxx.ext_>.
 
 #### Uso:
 ```
