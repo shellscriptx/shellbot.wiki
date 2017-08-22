@@ -1063,3 +1063,83 @@ ShellBot.unpinChatMessage --chat_id <identificador>
 Parâmetro|Tipo|Obrigatório|Descrição
 --------------|--------|-------|---------
 -c, --chat_id <_identificador_>|String ou Integer|Sim|Identificador exclusivo para o bate-papo de destino ou nome de usuário do supergrupo de destino (no formato @supergroupusername)
+
+## <a name="stickerMaskPosition">ShellBot.stickerMaskPosition</a>
+
+Cria um objeto e define sua posição onde uma máscara deve ser colocada por padrão.
+
+#### Uso:
+```
+ShellBot.ShellBot.stickerMaskPosition --point <face> --x_shift <eixo-x> --y_shift <eixo-y> --scale <escala>
+```
+> São mencionados acima somente os parâmetros obrigatórios da função, tendo o `…` como extensão para os opcionais.
+
+#### Parâmetros:
+Parâmetro|Tipo|Obrigatório|Descrição
+--------------|--------|-------|---------
+-p, --point <_face_>|string|Sim|A parte da face em relação à qual a máscara deve ser colocada. Os valores são: "forehead”, “eyes”, “mouth”, ou “chin”.
+-x, --x_shift <_eixo-x_>|Float|Sim|Deslocar pelo eixo X medido em larguras da máscara dimensionadas para o tamanho do rosto, da esquerda para a direita. Por exemplo, escolher -1.0 colocará a máscara apenas à esquerda da posição de máscara padrão.
+-y, --y_shift <_eixo-y_>|Float|Sim|Deslocar pelo eixo Y medido em alturas da máscara dimensionadas para o tamanho do rosto, de cima para baixo. Por exemplo, 1.0 colocará a máscara logo abaixo da posição de máscara padrão.
+-s, --scale <_escala_>|Float|Sim|Coeficiente de escala de máscara. Por exemplo, 2.0 significa tamanho duplo.
+
+Retorno|
+--------|
+Retorna um objeto do tipo <_MaskPosition_> com suas definições.
+
+## <a name="getStickerSet">ShellBot.getStickerSet</a>
+
+Use este método para obter um conjunto de Stickers. No sucesso, um objeto <_StickerSet_> é retornado.
+
+#### Uso:
+```
+ShellBot.getStickerSet --name <sticker_nome>
+```
+> São mencionados acima somente os parâmetros obrigatórios da função.
+
+#### Parâmetros:
+Parâmetro|Tipo|Obrigatório|Descrição
+--------------|--------|-------|---------
+-n, --name|String|Sim|Nome do conjunto de Stickers
+
+#### Retorno:
+`name|title|contains_masks|Stickers`
+
+## <a name="uploadStickerFile">ShellBot.uploadStickerFile</a>
+
+Use este método para carregar um arquivo .png com uma etiqueta para uso posterior nos métodos createNewStickerSet e addStickerToSet (pode ser usado várias vezes). Retorna o arquivo carregado no sucesso.
+
+#### Uso:
+```
+ShellBot.uploadStickerFile --user_id <identificador> --png_sticker <arquivo>
+```
+> São mencionados acima somente os parâmetros obrigatórios da função.
+
+#### Parâmetros:
+Parâmetro|Tipo|Obrigatório|Descrição
+--------------|--------|-------|---------
+-u, --user_id <_identificador_>|Integer|Sim|Identificador de usuário do proprietário do arquivo de etiqueta.
+-s, --png_sticker <_arquivo_>|File|Sim|A imagem Png com o adesivo deve ter até 512 kilobytes de tamanho, as dimensões não devem exceder 512px, e largura ou altura devem ser exatamente 512px.
+
+#### Retorno:
+`file_id|file_size|file_path`
+
+## <a name="createNewStickerSet">ShellBot.createNewStickerSet</a>
+
+Use este método para criar um novo conjunto de adesivos de propriedade de um usuário. O bot poderá editar o conjunto de adesivos criados. Retorna Verdadeiro no sucesso.
+
+#### Uso:
+```
+ShellBot.createNewStickerSet --user_id <identificador> --name <sticker_nome> --title <titulo> --png_sticker <arquivo> --emojis <emojis> ...
+```
+> São mencionados acima somente os parâmetros obrigatórios da função, tendo o `…` como extensão para os opcionais.
+
+#### Parâmetros:
+Parâmetro|Tipo|Obrigatório|Descrição
+--------------|--------|-------|---------
+-u, --user_id <_identificador_>|Integer|Sim|Identificador de usuário do proprietário do conjunto de etiquetas criadas.
+-n, --name <_sticker_nome_>|String|Sim|Nome breve do conjunto de adesivos, para ser usado em t.me/addstickers/ URLs (por exemplo, animais). Pode conter apenas letras inglesas, dígitos e sublinhados. Deve começar com uma carta, não pode conter sublinhados consecutivos e deve terminar em "_by_ <bot username>". <Bot_username> é insensível a maiúsculas e minúsculas. 1-64 caracteres.
+-t, --title <_titulo_>|String|Sim|Título do conjunto de adesivos, 1-64 caracteres
+-s, --png_sticker <_arquivo_>|File|Sim|A imagem Png com o adesivo deve ter até 512 kilobytes de tamanho, as dimensões não devem exceder 512px, e largura ou altura devem ser exatamente 512px. Passe um file_id como uma String para enviar um arquivo que já existe nos servidores Telegram, passe um URL HTTP como String para Telegram para obter um arquivo da Internet, ou faça o upload de um novo usando multipart/form-data.
+-e, --emojis <_emojis_>|String|Sim|Um ou mais emoji correspondente ao adesivo
+-c, --contains_mask <_true ou false_>|Boolean|Não|Passe true, se um conjunto de adesivos de máscara deve ser criado
+-m, --mask_position <_MaskPosition_>|MaskPosition|Nâo|Objeto <_MaskPosition_> contendo as definições e propriedades do Sticker.
