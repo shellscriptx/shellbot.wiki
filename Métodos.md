@@ -1143,3 +1143,73 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -e, --emojis <_emojis_>|String|Sim|Um ou mais emoji correspondente ao adesivo
 -c, --contains_mask <_true ou false_>|Boolean|Não|Passe true, se um conjunto de adesivos de máscara deve ser criado
 -m, --mask_position <_MaskPosition_>|MaskPosition|Nâo|Objeto <_MaskPosition_> contendo as definições e propriedades do Sticker.
+
+## <a name="addStickerToSet">ShellBot.addStickerToSet</a>
+
+Use este método para adicionar um novo adesivo a um conjunto criado pelo bot. Retorna Verdadeiro no sucesso.
+
+#### Uso:
+
+```
+ShellBot.addStickerToSet --user_id <identificador> --name <sticker_nome> --png_sticker <arquivo> --emojis <emojis> ...
+```
+> São mencionados acima somente os parâmetros obrigatórios da função, tendo o `…` como extensão para os opcionais.
+
+#### Parâmetros:
+Parâmetro|Tipo|Obrigatório|Descrição
+--------------|--------|-------|---------
+-u, --user_id <_identificador_>|Integer|Sim|Identificador de usuário do proprietário do conjunto de etiquetas.
+-n, --name <_sticker_nome_>|String|Sim|Nome do conjunto de adesivos.
+-s, --png_sticker <_arquivo_>|File|Sim|A imagem Png com o adesivo deve ter até 512 kilobytes de tamanho, as dimensões não devem exceder 512px, e largura ou altura devem ser exatamente 512px. Passe um file_id como uma String para enviar um arquivo que já existe nos servidores Telegram, passe um URL HTTP como String para Telegram para obter um arquivo da Internet, ou faça o upload de um novo usando multipart/form-data.
+-e, --emojis <_emojis_>|String|Sim|Um ou mais emoji correspondente ao adesivo.
+-m, --mask_position <_MaskPosition_>|MaskPosition|Não|Objeto <_MaskPosition_> contendo as definições e propriedades do Sticker.
+
+## <a name="setStickerPositionInSet">ShellBot.setStickerPositionInSet</a>
+
+Use este método para mover um adesivo em um conjunto criado pelo bot para uma posição específica. Retorna true no sucesso.
+
+#### Uso:
+```
+Shell.Bot.setStickerPositionInSet --sticker <identificador> --position <posicao>
+```
+> São mencionados acima somente os parâmetros obrigatórios da função.
+
+#### Parâmetros:
+Parâmetro|Tipo|Obrigatório|Descrição
+--------------|--------|-------|---------
+-s, --sticker <_identificador_>|String|Sim|Identificador do arquivo do adesivo.
+-p, --position <_posicao_>|Integer|Sim|Nova posição da etiqueta no conjunto, baseada em zero.
+
+## <a name="deleteStickerFromSet">ShellBot.deleteStickerFromSet</a>
+
+Use este método para excluir um adesivo de um conjunto criado pelo bot. Retorna true no sucesso.
+
+#### Uso:
+```
+ShellBot.deleteStickerFromSet --sticker <identificador>
+```
+> São mencionados acima somente os parâmetros obrigatórios da função.
+
+#### Parâmetros:
+Parâmetro|Tipo|Obrigatório|Descrição
+--------------|--------|-------|---------
+-s, --sticker <_identificador_>|String|Sim|Identificador do arquivo do adesivo.
+
+## <a name="downloadFile">ShellBot.downloadFile</a>
+
+Use este método para baixar um arquivo do diretório remoto no servidor do Telegram. Retorna um objeto file em caso de sucesso. É gerado um hash para a nomenclatura do arquivo criado com o seguinte formato: <_DDMMYYYHHMMSS-xxxxx.ext_>.
+
+#### Uso:
+```
+ShellBot.downloadFile --file_id <identificador> --dir <destino>
+```
+> São mencionados acima somente os parâmetros obrigatórios da função.
+
+#### Parâmetros:
+Parâmetro|Tipo|Obrigatório|Descrição
+--------------|--------|-------|---------
+-f, --file_id <_identificador_>|String|Sim|Identificador exclusivo do arquivo.
+-d, --dir <_destino_>|String|Sim|Diretório destino onde será salvo o arquivo.
+
+#### Retorno:
+`file_id|file_size|dir/file_name`
