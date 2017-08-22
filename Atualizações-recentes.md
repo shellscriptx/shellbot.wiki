@@ -3,7 +3,7 @@
 #### Versão 4.7
 
 * Correção de bugs.
-* Novo método: **ShellBot.downloadFile** (Efetua download de arquivos enviados para o bot, grupo ou canal no qual é administrador.)
+* Novo método: [ShellBot.downloadFile](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#downloadFile) (Efetua download de arquivos enviados para o bot, grupo ou canal no qual é administrador.)
 
 #### 22 de Julho de 2017
 
@@ -11,7 +11,7 @@
 
 * Tratamento de parâmetros inválidos em chamadas de métodos.
 * Pré verificação de arquivos regulares em parâmetros.
-* Novos métodos: **ShellBot.StickerMaskPosition, ShellBot.getStickerSet, ShellBot.uploadStickerFile, ShellBot.createNewStickerSet, ShellBot.addStickerToSet, ShellBot.setStickerPositionInSet e ShellBot.deleteStickerFromSet**
+* Novos métodos: [ShellBot.stickerMaskPosition](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#stickerMaskPosition), [ShellBot.getStickerSet](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#getStickerSet), [ShellBot.uploadStickerFile](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#uploadStickerFile), [ShellBot.createNewStickerSet](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#createNewStickerSet), [ShellBot.addStickerToSet](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#addStickerToSet), [ShellBot.setStickerPositionInSet](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#setStickerPositionInSet) e [ShellBot.deleteStickerFromSet](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#deleteStickerFromSet)
 
 (Atualizando documentação).
 
