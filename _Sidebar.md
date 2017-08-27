@@ -16,6 +16,10 @@
 
 * Mètodos
 
+    * [ShellBot.id](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#id)
+    * [ShellBot.username](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#username)
+    * [ShellBot.first_name](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#first_name)
+    * [ShellBot.token](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#token)
     * [ShellBot.getWebhookInfo](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#getWebhookInfo)
     * [ShellBot.deleteWebhook](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#deleteWebhook)
     * [ShellBot.setWebhook](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#setWebhook)
