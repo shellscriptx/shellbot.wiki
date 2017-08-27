@@ -1,9 +1,18 @@
+#### 27 de Agosto de 2017
+
+#### Versão 4.8
+
+* Novo parâmetro:
+    * Foi adicionado ao método [ShellBot.init](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#init) o parâmetro `-f, --flush` que limpa todos os registros da lista offset durante a sua inicialização.
+    * O método retorna agora uma coleção de objetos: `bot_id|bot_username|bot_first_name|flush_first_id|flush_last_id`
+
 #### 8 de Agosto de 2017
 
 #### Versão 4.7
 
 * Correção de bugs.
-* Novo método: [ShellBot.downloadFile](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#downloadFile) (Efetua download de arquivos enviados para o bot, grupo ou canal no qual é administrador.)
+* Novo método: 
+    * [ShellBot.downloadFile](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#downloadFile) (Efetua download de arquivos enviados para o bot, grupo ou canal no qual é administrador.)
 
 #### 22 de Julho de 2017
 
