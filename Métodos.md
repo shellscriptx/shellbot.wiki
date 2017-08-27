@@ -32,6 +32,9 @@ ShellBot.token
 ```
 > * Função nao requer parametros.
 
+#### Retorno:
+`bot_token`
+
 ## <a name="id">ShellBot.id</a>
 
 Retorna o identificador exclusivo do bot.
@@ -42,6 +45,9 @@ ShellBot.id
 ```
 > * Função nao requer parametros.
 
+#### Retorno:
+`bot_id`
+
 ## <a name="username">ShellBot.username</a>
 
 Retorna o nome de usuario do bot.
@@ -50,6 +56,9 @@ Retorna o nome de usuario do bot.
 ShellBot.username
 ```
 > * Função nao requer parametros.
+
+#### Retorno:
+`bot_username`
 
 ## <a name="first_name">ShellBot.first_name</a>
 
@@ -61,15 +70,8 @@ ShellBot.first_name
 ```
 > * Função nao requer parametros.
 
-## <a name="first_name">ShellBot.last_name</a>
-
-Retorna o sobrenome do bot.
-
-#### Uso:
-```
-ShellBot.last_name
-```
-> * Função nao requer parametros.
+#### Retorno:
+`bot_first_name`
 
 ## <a name="forwardMessage">ShellBot.forwardMessage</a>
 
