@@ -15,7 +15,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 --------------|------|---------|--------
 -t, --token <_token_>|String|Sim|Especificar a  chave única de autenticação (TOKEN)
 -m, --monitor|nenhum|Não|Ativa o modo monitor do bot. Utilize esse parâmetro para exibir no prompt os eventos do chat, tais como: comandos, mensagens e inicialização de variáveis. Para mensagens é necessário que o bot seja administrador do chat.
--f, --flush|nenhum|Nâo|Limpa a lista offset de atualizações do bot. Quaisquer chamadas, eventos e requisições realizadas serão ignoradas durante o processo de inicialização. Os registros poderão ser recuperados se o código de deslocamento negativo for informado. Veja: ShellBot.getUpdates 
+-f, --flush|nenhum|Nâo|Limpa a lista offset de atualizações do bot. Quaisquer chamadas, eventos e requisições realizadas serão ignoradas durante o processo de inicialização. Os registros poderão ser recuperados informando o código de deslocamento negativo. Veja: [ShellBot.getUpdates](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#getUpdates) para mais informações.
 
 #### Retorno
 `bot_id|bot_username|bot_first_name|first_flush_id|last_flush_id`
