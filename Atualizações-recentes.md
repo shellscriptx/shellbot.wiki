@@ -1,3 +1,12 @@
+#### 30 de Agosto de 2017
+
+#### Versão 4.9
+
+* Correção de bugs:
+    * Foi corrido uma falha no método [ShellBot.downloadFile](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#downloadFile) durante o processamento de arquivos na execução de threads.
+* Remoção de arquivos temporários:
+    * Arquivos temporários não são mais utilizados para armazenamento dos objetos JSON. A partir de agora as coleções retornadas pelos métodos são carregadas e tratadas na memória durante a execução.
+
 #### 27 de Agosto de 2017
 
 #### Versão 4.8
