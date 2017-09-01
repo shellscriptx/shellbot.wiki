@@ -6,17 +6,6 @@ O ShellBot possui variáveis com nomes reservados, nas quais são armazenados os
 #### Exemplo:
 `objeto_campo_tipo`
 
-#### Objetos:
-
-* update
-* message
-* edited_message
-* channel_post
-* edited_channel_post
-* inline_query
-* chosen_inline_result
-* callback_query
-
 As variáveis são dinâmicas e seus valores atualizados sempre que a função [ShellBot.getUpdates](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#shellbotgetupdates) é chamada. Se o valor de limit for maior que 1, a variável é instanciada como array e os elementos são acessados por indexação.
 
 Exemplo:
@@ -30,6 +19,38 @@ ${message_text[2]} = Última mensagem
 ```
 
 > Nota: Por padrão somente as variáveis que possuem objetos atualizados são instanciadas.
+
+#### Update
+
+
+Campo|Tipo|Descrição
+-----|----|---------
+update_id|Integer|O identificador exclusivo da atualização. Os identificadores de atualização começam de um certo número positivo e aumentam sequencialmente. Esta identificação torna-se especialmente útil se você estiver usando o Webhooks, pois permite ignorar as atualizações repetidas ou restaurar a sequência de atualização correta, caso elas saem de ordem.
+message|Message|Opcional. Nova mensagem recebida de qualquer tipo - texto, foto, etiqueta, etc.
+edited_message|Message|Opcional. Nova versão de uma mensagem conhecida pelo bot e editada
+channel_post|Message|Opcional. Novo canal de entrada de qualquer tipo - texto, foto, etiqueta, etc.
+edited_channel_post|Message|Opcional. Nova versão de uma publicação de canal conhecida pelo bot e editada
+inline_query|InlineQuery|Opcional. Nova consulta inline recebida.
+chosen_inline_result|ChosenInlineResult|Opcional. O resultado de uma consulta inline que foi escolhida por um usuário e enviada ao parceiro de bate-papo.
+callback_query|CallbackQuery|Opcional. Nova consulta de chamada de retorno.
+
+### Tipos disponíveis
+
+Todos os tipos utilizados nas respostas da API Bot são representados como objetos JSON.
+> Os campos opcionais podem não ser devolvidos quando irrelevantes.
+
+#### User
+
+Este objeto representa um usuário ou bot de Telegram.
+
+Campo|Tipo|Descrição
+-----|----|---------
+id|Integer|Identificador exclusivo para este usuário ou bot
+is_bot|Boolean|True, se esse usuário é um bot
+first_name|String|Nome do usuário ou do bot
+last_name|String|Opcional. Sobrenome do usuário ou do bot
+username|String|Opcional. Nome de usuário ou bot
+language_code|String|Opcional. Tag de idioma IETF do idioma do usuário
 
 Segue abaixo a lista das variáveis disponíveis:
 
