@@ -74,7 +74,46 @@ Este objeto representa um mensagem.
 Campo|Tipo|Descrição
 -----|----|---------
 message_id|Integer|Identificador de mensagem exclusivo dentro deste bate-papo
-from|(User)[
+from|[User](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#User)|Opcional. Remetente, vazio para mensagens enviadas para canais
+date|Integer|Data em que a mensagem foi enviada no tempo do Unix
+chat|[Chat](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#Chat)|Messagem a qual bate-papo pertence
+forward_from|[User](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#User)|Opcional. Para mensagens encaminhadas o remetente da mensagem original
+forward_from_chat|[Chat](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#Chat)|Opcional. Para as mensagens encaminhadas a partir de canais, informações sobre o canal original
+forward_from_message_id|Integer|Opcional. Para mensagens encaminhadas a partir de canais, identificador da mensagem original
+forward_signature|String|Opcional. Para mensagens encaminhadas a partir de canais, assinatura do autor de postagem se presente
+forward_date|Integer|Opcional. Para as mensagens encaminhadas, data em que a mensagem original foi enviada no tempo do Unix
+reply_to_message|[Message](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#Message)|Opcional. Para respostas, a mensagem original. Observe que o objeto Mensagem neste campo não conterá mais campos reply_to_message mesmo se ele próprio for uma resposta.
+edit_date|Integer|Opcional. Data em que a última mensagem foi editada no tempo do Unix.
+author_signature|String|Opcional. Assinatura do autor do post para mensagens nos canais.
+text|String|Opcional. Para mensagens de texto, o texto UTF-8 da mensagem, de 0 a 4096 caracteres.
+entities|Array de MessageEntity|Opcional. Para mensagens de texto, entidades especiais como nomes de usuário, URLs, comandos de bot e etc que aparecem no texto.
+audio|Audio|Opcional. Mensagem é um arquivo de áudio, informações sobre o arquivo.
+document|Document|Opcional. A mensagem é um arquivo geral, informações sobre o arquivo.
+game|Game|Opcional. A mensagem é um jogo.
+photo|Array de PhotoSize|Optional. Message is a photo, available sizes of the photo.
+sticker|Sticker|Opcional. A mensagem é um adesivo, informações sobre o adesivo.
+video|Video|Opcional. Mensagem é um vídeo, informações sobre o vídeo.
+voice|Voice|Opcional. Mensagem é uma mensagem de voz, informações sobre o arquivo.
+video_note|VideoNote|Opcional. A mensagem é uma nota de vídeo, informações sobre a mensagem de vídeo.
+new_chat_members|Array de [User](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#User)|Opcional. Novos membros que foram adicionados ao grupo ou ao supergrupo e informações sobre eles (o próprio bot pode ser um desses membros)
+caption|String|Opcional. Legenda do documento, foto ou vídeo, 0 a 200 caracteres.
+contact|Contact|Opcional. A mensagem é um contato compartilhado.
+location|Location|Opcional. Mensagem é uma localização compartilhada.
+venue|Venue|Opcional. A mensagem é um local.
+new_chat_member|[User](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#User)|Opcional. Um novo membro foi adicionado ao grupo, informações sobre eles (este membro pode ser o próprio bot).
+left_chat_member|[User](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#User)|Opcional. Um membro foi removido do grupo, informações sobre eles (este membro pode ser o próprio bot).
+new_chat_title|String|Opcional. Um título de bate-papo foi alterado para esse valor.
+new_chat_photo|Array de PhotoSize|Opcional. Uma foto de bate-papo foi alterada para esse valor.
+delete_chat_photo|True|Opcional. Mensagem de serviço: a foto do bate-papo foi excluída.
+group_chat_created|True|Opcional. Mensagem de serviço: o grupo foi criado.
+supergroup_chat_created|True|Opcional. Mensagem de serviço: o supergrupo foi criado. Este campo não pode ser recebido em uma mensagem que vem através de atualizações, porque o bot não pode ser um membro de um supergrupo quando ele é criado. Só pode ser encontrado em reply_to_message se alguém responder a uma primeira mensagem em um supergrupo criado diretamente.
+channel_chat_created|True|Opcional. Mensagem de serviço: o canal foi criado. Este campo não pode ser recebido em uma mensagem que vem por meio de atualizações, porque o bot não pode ser um membro de um canal quando ele é criado. Só pode ser encontrado em reply_to_message se alguém responder a uma primeira mensagem em um canal.
+migrate_to_chat_id|Integer|Opcional. O grupo foi migrado para um supergrupo com o identificador especificado. Este número pode ser superior a 32 bits e algumas linguagens de programação podem ter dificuldade / defeitos silenciosos na interpretação. Mas é menor do que 52 bits, então um tipo de flutuador inteiro ou de precisão dupla de 64 bits assinado é seguro para armazenar esse identificador.
+migrate_from_chat_id|Integer|Opcional. O supergrupo foi migrado de um grupo com o identificador especificado. Este número pode ser superior a 32 bits e algumas linguagens de programação podem ter dificuldade / defeitos silenciosos na interpretação. Mas é menor do que 52 bits, então um tipo de flutuador inteiro ou de precisão dupla de 64 bits assinado é seguro para armazenar esse identificador.
+pinned_message|[Message](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#message)
+
+
+
 Segue abaixo a lista das variáveis disponíveis:
 
 ### Update
