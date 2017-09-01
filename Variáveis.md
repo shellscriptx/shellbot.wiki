@@ -1,7 +1,12 @@
 A API do Telegram suporta uma gama de tipos e estruturas de dados que são passados na chamada de seus métodos, porém apenas dois tipos de dados são suportados pelo interpretador de comandos BASH. São eles: *integer* e *string*. 
 Para filtrar os dados e garantir que tipos incompatíveis não sejam enviados aos métodos, foram criadas expressões regulares para validação dos mesmos. O valor é verificado com base no tipo suportado pelo parâmetro ao qual foi passado, caso seja incompatível a função trata o erro de sintaxe e finaliza o script/thread.
 
-O ShellBot possui variáveis com nomes reservados, que são representados por um prefixo de nomenclatura do objeto a qual pertence:
+O ShellBot possui variáveis com nomes reservados, nas quais são armazenados os valores extraídos dos objetos json sempre que o método (ShellBot.getUpdates) é chamado. A nomenclatura de cada variável é composta pelo prefixo do objeto a qual pertence, seguido pelo nome do campo e tipo da estrutura.
+
+#### Exemplo:
+`objeto_campo_tipo`
+
+#### Objetos:
 
 * update
 * message
