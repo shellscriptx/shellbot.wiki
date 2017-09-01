@@ -25,10 +25,10 @@ ${message_text[2]} = Última mensagem
 Campo|Tipo|Descrição
 -----|----|---------
 update_id|Integer|O identificador exclusivo da atualização. Os identificadores de atualização começam de um certo número positivo e aumentam sequencialmente. Esta identificação torna-se especialmente útil se você estiver usando o Webhooks, pois permite ignorar as atualizações repetidas ou restaurar a sequência de atualização correta, caso elas saem de ordem.
-message|Message|Opcional. Nova mensagem recebida de qualquer tipo - texto, foto, etiqueta, etc.
-edited_message|Message|Opcional. Nova versão de uma mensagem conhecida pelo bot e editada
-channel_post|Message|Opcional. Novo canal de entrada de qualquer tipo - texto, foto, etiqueta, etc.
-edited_channel_post|Message|Opcional. Nova versão de uma publicação de canal conhecida pelo bot e editada
+message|[Message](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#Message)|Opcional. Nova mensagem recebida de qualquer tipo - texto, foto, etiqueta, etc.
+edited_message|[Message](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#Message)|Opcional. Nova versão de uma mensagem conhecida pelo bot e editada
+channel_post|[Message](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#Message)|Opcional. Novo canal de entrada de qualquer tipo - texto, foto, etiqueta, etc.
+edited_channel_post|[Message](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#Message)|Opcional. Nova versão de uma publicação de canal conhecida pelo bot e editada
 inline_query|InlineQuery|Opcional. Nova consulta inline recebida.
 chosen_inline_result|ChosenInlineResult|Opcional. O resultado de uma consulta inline que foi escolhida por um usuário e enviada ao parceiro de bate-papo.
 callback_query|CallbackQuery|Opcional. Nova consulta de chamada de retorno.
