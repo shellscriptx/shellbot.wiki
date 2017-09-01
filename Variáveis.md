@@ -1,7 +1,7 @@
 A API do Telegram suporta uma gama de tipos e estruturas de dados que são passados na chamada de seus métodos, porém apenas dois tipos de dados são suportados pelo interpretador de comandos BASH. São eles: *integer* e *string*. 
 Para filtrar os dados e garantir que tipos incompatíveis não sejam enviados aos métodos, foram criadas expressões regulares para validação dos mesmos. O valor é verificado com base no tipo suportado pelo parâmetro ao qual foi passado, caso seja incompatível a função trata o erro de sintaxe e finaliza o script/thread.
 
-O ShellBot possui variáveis com nomes reservados, nas quais são armazenados os valores extraídos dos objetos json sempre que o método (ShellBot.getUpdates) é chamado. A nomenclatura de cada variável é composta pelo prefixo do objeto a qual pertence, seguido pelo nome do campo e tipo da estrutura.
+O ShellBot possui variáveis com nomes reservados, nas quais são armazenados os valores extraídos dos objetos json sempre que o método (ShellBot.getUpdates) é chamado. A nomenclatura de cada variável é composta pelo prefixo do objeto a qual pertence, seguido pelo campo e tipo da estrutura.
 
 #### Exemplo:
 `objeto_campo_tipo`
@@ -20,8 +20,7 @@ ${message_text[2]} = Última mensagem
 
 > Nota: Por padrão somente as variáveis que possuem objetos atualizados são instanciadas.
 
-#### Update
-
+#### <a name="update">Update</a>
 
 Campo|Tipo|Descrição
 -----|----|---------
@@ -39,7 +38,7 @@ callback_query|CallbackQuery|Opcional. Nova consulta de chamada de retorno.
 Todos os tipos utilizados nas respostas da API Bot são representados como objetos JSON.
 > Os campos opcionais podem não ser devolvidos quando irrelevantes.
 
-#### User
+#### <a name="user">User</a>
 
 Este objeto representa um usuário ou bot de Telegram.
 
@@ -51,6 +50,27 @@ first_name|String|Nome do usuário ou do bot
 last_name|String|Opcional. Sobrenome do usuário ou do bot
 username|String|Opcional. Nome de usuário ou bot
 language_code|String|Opcional. Tag de idioma IETF do idioma do usuário
+
+#### <a name="chat">Chat</a>
+Este objeto representa um bate-papo.
+
+Campo|Tipo|Descrição
+-----|----|---------
+id|Integer|Identificador exclusivo para este bate-papo. Este número pode ser superior a 32 bits e algumas linguagens de programação podem ter dificuldade / defeitos silenciosos na interpretação. Mas é menor do que 52 bits, então um tipo de flutuador inteiro ou de precisão dupla de 64 bits assinado é seguro para armazenar esse identificador.
+type|String|Tipo de bate-papo, pode ser "private", "group", "supergroup" ou "channel"
+title|String|Opcional. Título para supergrupos, canais e grupos.
+username|String|Opcional. Nome de usuário para bate-papo privado, supergrupos e canais, se disponível
+first_name|String|Opcional. Primeiro nome da outra parte em um bate-papo privado
+last_name|String|Opcional. Segundo nome da outra parte em um bate-papo privado
+all_members_are_administrators|Boolean|Opcional. True se um grupo tiver 'Todos os membros são administradores' habilitado.
+photo|ChatPhoto|Opcional. Foto de bate-papo. Retorna apenas no ShellBot.getChat.
+description|String|Opcional. Descrição para supergrupos, chats e canais. Retorna apenas no ShellBot.getChat
+invite_link|String|Opcional. Link de convidado de bate-papo para supergrupos e canais. Retorna apenas no ShellBot.getChat
+pinned_message|Message|Opcional. Mensagem fixa para supergrupos. Retorna apenas no ShellBot.getChat
+
+
+
+
 
 Segue abaixo a lista das variáveis disponíveis:
 
