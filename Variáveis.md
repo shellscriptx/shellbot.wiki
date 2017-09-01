@@ -110,11 +110,9 @@ supergroup_chat_created|True|Opcional. Mensagem de serviço: o supergrupo foi cr
 channel_chat_created|True|Opcional. Mensagem de serviço: o canal foi criado. Este campo não pode ser recebido em uma mensagem que vem por meio de atualizações, porque o bot não pode ser um membro de um canal quando ele é criado. Só pode ser encontrado em reply_to_message se alguém responder a uma primeira mensagem em um canal.
 migrate_to_chat_id|Integer|Opcional. O grupo foi migrado para um supergrupo com o identificador especificado. Este número pode ser superior a 32 bits e algumas linguagens de programação podem ter dificuldade / defeitos silenciosos na interpretação. Mas é menor do que 52 bits, então um tipo de flutuador inteiro ou de precisão dupla de 64 bits assinado é seguro para armazenar esse identificador.
 migrate_from_chat_id|Integer|Opcional. O supergrupo foi migrado de um grupo com o identificador especificado. Este número pode ser superior a 32 bits e algumas linguagens de programação podem ter dificuldade / defeitos silenciosos na interpretação. Mas é menor do que 52 bits, então um tipo de flutuador inteiro ou de precisão dupla de 64 bits assinado é seguro para armazenar esse identificador.
-pinned_message|[Message](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#message)
+pinned_message|[Message](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#message)|Opcional. A mensagem especificada foi fixada. Observe que o objeto Mensagem neste campo não conterá mais campos reply_to_message, mesmo que ele seja uma resposta.
 
-
-
-Segue abaixo a lista das variáveis disponíveis:
+### Variáveis
 
 ### Update
 ```
