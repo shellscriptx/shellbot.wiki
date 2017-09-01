@@ -20,7 +20,7 @@ ${message_text[2]} = Última mensagem
 
 > Nota: Por padrão somente as variáveis que possuem objetos atualizados são instanciadas.
 
-#### <a name="update">Update</a>
+#### <a name="Update">Update</a>
 
 Campo|Tipo|Descrição
 -----|----|---------
@@ -38,7 +38,7 @@ callback_query|CallbackQuery|Opcional. Nova consulta de chamada de retorno.
 Todos os tipos utilizados nas respostas da API Bot são representados como objetos JSON.
 > Os campos opcionais podem não ser devolvidos quando irrelevantes.
 
-#### <a name="user">User</a>
+#### <a name="User">User</a>
 
 Este objeto representa um usuário ou bot de Telegram.
 
@@ -51,7 +51,7 @@ last_name|String|Opcional. Sobrenome do usuário ou do bot
 username|String|Opcional. Nome de usuário ou bot
 language_code|String|Opcional. Tag de idioma IETF do idioma do usuário
 
-#### <a name="chat">Chat</a>
+#### <a name="Chat">Chat</a>
 Este objeto representa um bate-papo.
 
 Campo|Tipo|Descrição
@@ -110,7 +110,7 @@ supergroup_chat_created|True|Opcional. Mensagem de serviço: o supergrupo foi cr
 channel_chat_created|True|Opcional. Mensagem de serviço: o canal foi criado. Este campo não pode ser recebido em uma mensagem que vem por meio de atualizações, porque o bot não pode ser um membro de um canal quando ele é criado. Só pode ser encontrado em reply_to_message se alguém responder a uma primeira mensagem em um canal.
 migrate_to_chat_id|Integer|Opcional. O grupo foi migrado para um supergrupo com o identificador especificado. Este número pode ser superior a 32 bits e algumas linguagens de programação podem ter dificuldade / defeitos silenciosos na interpretação. Mas é menor do que 52 bits, então um tipo de flutuador inteiro ou de precisão dupla de 64 bits assinado é seguro para armazenar esse identificador.
 migrate_from_chat_id|Integer|Opcional. O supergrupo foi migrado de um grupo com o identificador especificado. Este número pode ser superior a 32 bits e algumas linguagens de programação podem ter dificuldade / defeitos silenciosos na interpretação. Mas é menor do que 52 bits, então um tipo de flutuador inteiro ou de precisão dupla de 64 bits assinado é seguro para armazenar esse identificador.
-pinned_message|[Message](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#message)|Opcional. A mensagem especificada foi fixada. Observe que o objeto Mensagem neste campo não conterá mais campos reply_to_message, mesmo que ele seja uma resposta.
+pinned_message|[Message](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#Message)|Opcional. A mensagem especificada foi fixada. Observe que o objeto Mensagem neste campo não conterá mais campos reply_to_message, mesmo que ele seja uma resposta.
 
 ### Variáveis
 
