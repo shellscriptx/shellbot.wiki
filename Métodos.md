@@ -75,7 +75,7 @@ ShellBot.first_name
 
 ## <a name="forwardMessage">ShellBot.forwardMessage</a>
 
-Encaminha mensagem para um usuário/grupo/canal especifcado.
+Encaminha mensagem para um usuário/grupo/canal especificado.
 
 #### Uso:
 ```
