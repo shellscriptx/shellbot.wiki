@@ -68,7 +68,7 @@ description|String|Opcional. Descrição para supergrupos, chats e canais. Retor
 invite_link|String|Opcional. Link de convidado de bate-papo para supergrupos e canais. Retorna apenas no ShellBot.getChat
 pinned_message|Message|Opcional. Mensagem fixa para supergrupos. Retorna apenas no ShellBot.getChat
 
-#### <a name="message">Message</a>
+#### <a name="Message">Message</a>
 Este objeto representa um mensagem.
 
 Campo|Tipo|Descrição
