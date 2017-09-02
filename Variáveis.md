@@ -27,7 +27,7 @@ Variável|
 --------|
 message_reply_to_message_text|
 
-Objeto|Campo|Objeto/Campo|
+Objeto|Campo|Campo|
 ------|-----|------------|
 message|reply_to_message|text|
 
