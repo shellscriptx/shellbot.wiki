@@ -5,7 +5,7 @@ O ShellBot possui variáveis com nomes reservados, nas quais são armazenados os
 
 Estrutura|
 ------------|
-campo_objeto|
+objeto_campo|
 
 Considere a variável `message_text` que contém um tipo de dado `string` com o corpo da mensagem enviada por um usuário ou bot.
 
