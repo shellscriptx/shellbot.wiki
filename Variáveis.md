@@ -249,7 +249,7 @@ total_count|Integer|Número total de imagens de perfil que o usuário alvo possu
 photos|Array de Array de [PhotoSize](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#PhotoSize)|Imagens de perfil solicitadas (em até 4 tamanhos cada).
 
 #### <a name="File">File</a>
-Este objeto representa um arquivo pronto para ser baixado. O arquivo pode ser baixado através do link `https://api.telegram.org/file/bot<token>/<file_path>`. É garantido que o link será válido por pelo menos 1 hora. Quando o link expira, um novo pode ser solicitado chamando [ShellBot.getFile](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#shellbotgetfile).
+Este objeto representa um arquivo pronto para ser baixado. O arquivo pode ser baixado através do link `https://api.telegram.org/file/bot<_token_>/<file_path>`. É garantido que o link será válido por pelo menos 1 hora. Quando o link expira, um novo pode ser solicitado chamando [ShellBot.getFile](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#shellbotgetfile).
 
 > O tamanho máximo do arquivo para download é de 20 MB.
 
@@ -257,7 +257,7 @@ Campo|Tipo|Descrição
 -----|----|---------
 file_id|String|Identificador exclusivo para este arquivo.
 file_size|Integer|Opcional. Tamanho do arquivo, se conhecido.
-file_path|String|Opcional. Caminho do arquivo. Use https://api.telegram.org/file/bot<token>/<file_path> para obter o arquivo.
+file_path|String|Opcional. Caminho do arquivo. Use https://api.telegram.org/file/bot<_token_>/<file_path> para obter o arquivo.
 
 #### <a name="ReplyKeyboardMarkup">ReplyKeyboardMarkup</a>
 Este objeto representa um teclado personalizado com opções de resposta.
