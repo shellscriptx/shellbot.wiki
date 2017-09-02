@@ -1,28 +1,49 @@
 A API do Telegram suporta uma gama de tipos e estruturas de dados que são passados na chamada de seus métodos, porém apenas dois tipos de dados são suportados pelo interpretador de comandos BASH. São eles: *integer* e *string*. 
 Para filtrar os dados e garantir que tipos incompatíveis não sejam enviados aos métodos, foram criadas expressões regulares para validação dos mesmos. O valor é verificado com base no tipo suportado pelo parâmetro ao qual foi passado, caso seja incompatível a função trata o erro de sintaxe e finaliza o script/thread.
 
-O ShellBot possui variáveis com nomes reservados, nas quais são armazenados os valores extraídos dos objetos json sempre que o método (ShellBot.getUpdates) é chamado. A nomenclatura de cada variável é composta pelo prefixo do objeto a qual pertence, seguido pelo campo e tipo da estrutura.
+O ShellBot possui variáveis com nomes reservados, nas quais são armazenados os valores extraídos dos objetos json sempre que o método [ShellBot.getUpdates](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#shellbotgetupdates) é chamado. A nomenclatura de cada variável é composta pelo prefixo do objeto a qual pertence, seguido pelo nome do campo. Utiliza-se o caractere `_` (underscore) na composição, expressando de forma sucinta a estrutura dos dados.
+
+Estrutura|
+------------|
+campo_objeto|
+
+Considere a variável `message_text` que contém um tipo de dado `string` com o corpo da mensagem enviada por um usuário ou bot.
+
+Variável|
+--------|
+message_text|
+
+Objeto|Campo|     
+------|-----|     
+message|text|
+
+> Nota: A nomenclatura é única e contém um tipo de dado a ser retornado. Caso tente acessar o seu valor sem a mesma ter sido inicializada, nenhum valor será retornado.
+
+### Array indexado
+
+O valor de uma variável pode ser acessado utilizando apenas o seu identificador (nome). 
+
+#### Exemplo: 
+`echo $variavel` 
+
+Se for especificado o número máximo de atualizações a serem retornadas na chamada do método [ShellBot.getUpdates](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#shellbotgetupdates) através do parâmetro `-l, --limit <valor>` e se `limit` for maior que 1 o valor da variável deverá ser acessado por indexação utilizando a sintaxe de expansão de variável.
 
 #### Exemplo:
-`objeto_campo_tipo`
-
-As variáveis são dinâmicas e seus valores atualizados sempre que a função [ShellBot.getUpdates](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#shellbotgetupdates) é chamada. Se o valor de limit for maior que 1, a variável é instanciada como array e os elementos são acessados por indexação.
-
-Exemplo:
-
-```
 ShellBot.getUpdates --limit 3
 
-${message_text[0]} = 1ª mensagem
-${message_text[1]} = 2ª mensagem
-${message_text[2]} = Última mensagem
+echo ${message_text[0]}    # mensagem 1
+echo ${message_text[1]}    # mensagem 2
+echo ${message_text[2]}    # mensagem 3
 ```
+
+> Use o método [ShellBot.ListUpdates](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#shellbotlistupdates) para obter os índices do array.
+
 
 > Nota: Por padrão somente as variáveis que possuem objetos atualizados são instanciadas.
 
 #### <a name="Update">Update</a>
 
-Campo|Tipo|Descrição
+Objeto|Tipo|Descrição
 -----|----|---------
 update_id|Integer|O identificador exclusivo da atualização. Os identificadores de atualização começam de um certo número positivo e aumentam sequencialmente. Esta identificação torna-se especialmente útil se você estiver usando o Webhooks, pois permite ignorar as atualizações repetidas ou restaurar a sequência de atualização correta, caso elas saem de ordem.
 message|[Message](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#Message)|Opcional. Nova mensagem recebida de qualquer tipo - texto, foto, etiqueta, etc.
