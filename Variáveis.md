@@ -269,6 +269,67 @@ resize_keyboard|Boolean|Opcional. Solicita aos clientes que redimensionem o tecl
 one_time_keyboard|Boolean|Opcional. Solicita aos clientes que escondam o teclado assim que ele foi usado. O teclado ainda estará disponível, mas os clientes exibirão automaticamente o teclado de letras usual no chat - o usuário pode pressionar um botão especial no campo de entrada para ver novamente o teclado personalizado. Por padrão, é falso.
 selective|Boolean|Opcional. Use este parâmetro se desejar mostrar o teclado apenas para usuários específicos. Alvos: 1) usuários que são mencionados no texto do objeto Mensagem; 2) se a mensagem do bot for uma resposta (tenha reply_to_message_id), remetente da mensagem original. Exemplo: um usuário solicita mudar o idioma do bot, o bot responde ao pedido com um teclado para selecionar o novo idioma. Outros usuários do grupo não vêem o teclado.
 
+#### <a name="KeyboardButton">KeyboardButton</a>
+Este objeto representa um botão do teclado de resposta. Para botões de texto simples A seqüência pode ser usada em vez deste objeto para especificar o texto do botão. Os campos opcionais são mutuamente exclusivos.
+
+Campo|Tipo|Descrição
+-----|----|---------
+text|String|Texto do botão. Se nenhum dos campos opcionais forem usados, ele será enviado ao bot como uma mensagem quando o botão for pressionado.
+request_contact|Boolean|Opcional. Se for true, o número de telefone do usuário será enviado como contato quando o botão for pressionado. Disponível apenas em bate-papo privado.
+request_location|Boolean|Opcional. Se for true, a localização atual do usuário será enviada quando o botão for pressionado. Disponível apenas em bate-papo privado.
+
+> Nota: as opções de solicitação de contato e de localização de solicitação só funcionam nas versões Telegram lançadas após 9 de abril de 2016. Os clientes mais velhos as ignorarão.
+
+#### <a name="ReplyKeyboardRemove">ReplyKeyboardRemove</a>
+Ao receber uma mensagem com este objeto, os clientes do Telegram removerão o teclado personalizado atual e exibirão o teclado-letra padrão. Por padrão, os teclados personalizados são exibidos até que um novo teclado seja enviado por um bot. Uma exceção é feita para teclados únicos que estão escondidos imediatamente após o usuário pressionar um botão.
+
+Campo|Tipo|Descrição
+-----|----|---------
+remove_keyboard|True|Solicita aos clientes que removam o teclado personalizado (o usuário não poderá convocar esse teclado, se você quiser esconder o teclado da visão, mas mantê-lo acessível, use one_time_keyboard em [ReplyKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ReplyKeyboardMarkup).
+selective|Boolean|Opcional. Use este parâmetro se desejar remover o teclado apenas para usuários específicos. Alvos: 1) usuários que são mencionados no texto do objeto [Message](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#Message); 2) se a mensagem do bot for uma resposta (tenha reply_to_message_id), remetente da mensagem original. Exemplo: Um usuário vota em uma enquete, o bot retorna a mensagem de confirmação em resposta à votação e remove o teclado para esse usuário, enquanto ainda mostra o teclado com opções de pesquisa para usuários que ainda não votaram.
+
+#### <a name="InlineKeyboardMarkup">InlineKeyboardMarkup</a>
+Este objeto representa um  inline keyboard que aparece ao lado da mensagem a que pertence.
+
+Campo|Tipo|Descrição
+-----|----|---------
+inline_keyboard|Array de Array de [InlineKeyboardButton](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#InlineKeyboardButton)|Array de linhas de botão, cada uma representada por uma matriz de [InlineKeyboardButton](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#InlineKeyboardButton).
+
+> Nota: Isso só funcionará nas versões Telegram lançadas após 9 de abril de 2016. Os clientes mais antigos exibirão uma mensagem não suportada.
+
+#### <a name="InlineKeyboardButton">InlineKeyboardButton</a>
+Este objeto representa um botão de um teclado em linha. Você deve usar exatamente um dos campos opcionais.
+
+Campo|Tipo|Descrição
+-----|----|---------
+text|String|Texto no botão.
+url|String|Opcional. Url HTTP a ser aberto quando o botão é pressionado.
+callback_data|String|Opcional. Dados a serem enviados em um [callback query](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#CallbackQuery) para o bot quando o botão é pressionado, 1-64 bytes.
+switch_inline_query|String|Opcional. Se configurado, pressionar o botão solicitará ao usuário selecionar um dos seus bate-papos, abrir esse bate-papo e inserir o nome de usuário do bot e a consulta inline especificada no campo de entrada. Pode estar vazio, caso em que apenas o nome de usuário do bot será inserido.
+switch_inline_query_current_chat|String|Opcional. Se configurado, pressionar o botão irá inserir o nome de usuário do bot e a consulta inline especificada no campo de entrada do bate-papo atual. Pode estar vazio, caso em que apenas o nome de usuário do bot será inserido. Isso oferece uma maneira rápida para o usuário abrir seu bot no modo inline no mesmo bate-papo - bom para selecionar algo de várias opções.
+
+#### <a name="CallbackQuery">CallbackQuery</a>
+
+Este objeto representa uma consulta de retorno de chamada recebida de um botão de retorno de chamada em um [inline keyboard](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#InlineKeyboard). Se o botão que originou a consulta foi anexado a uma mensagem enviada pelo bot, a mensagem de campo estará presente. Se o botão foi anexado a uma mensagem enviada via o bot (no modo inline), o campo inline_message_id estará presente. Exatamente um dos campos de dados ou game_short_name estará presente.
+
+Campo|Tipo|Descrição
+-----|----|---------
+id|String|Identificador exclusivo para esta consulta.
+from|[User](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#User)|Remetente.
+message|[Message](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#Message)|Opcional. Mensagem com o botão de retorno de chamada que originou a consulta. Observe que o conteúdo da mensagem e a data da mensagem não estarão disponíveis se a mensagem for muito antiga.
+inline_message_id|String|Opcional. Identificador da mensagem enviada via o bot no modo inline, que originou a consulta.
+chat_instance|String|Identificador global, correspondente exclusivamente ao chat para o qual a mensagem com o botão de retorno de chamada foi enviada. Útil para altas pontuações nos jogos.
+data|String|Opcional. Dados associados ao botão de retorno de chamada. Esteja ciente de que um cliente ruim pode enviar dados arbitrários neste campo.
+game_short_name|String|Opcional. Nome abreviado de um jogo a ser devolvido, serve como o identificador exclusivo para o jogo.
+
+
+
+
+
+
+
+
+
 ### Variáveis
 
 ### Update
