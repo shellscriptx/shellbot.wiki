@@ -134,6 +134,27 @@ migrate_to_chat_id|Integer|Opcional. O grupo foi migrado para um supergrupo com 
 migrate_from_chat_id|Integer|Opcional. O supergrupo foi migrado de um grupo com o identificador especificado. Este número pode ser superior a 32 bits e algumas linguagens de programação podem ter dificuldade / defeitos silenciosos na interpretação. Mas é menor do que 52 bits, então um tipo de flutuador inteiro ou de precisão dupla de 64 bits assinado é seguro para armazenar esse identificador.
 pinned_message|[Message](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#Message)|Opcional. A mensagem especificada foi fixada. Observe que o objeto Mensagem neste campo não conterá mais campos reply_to_message, mesmo que ele seja uma resposta.
 
+#### <a name="MessageEntity">MessageEntity</a>
+Este objeto representa uma entidade especial em uma mensagem de texto. Por exemplo, hashtags, nomes de usuários, URLs e etc.
+
+Campo|Tipo|Descrição|
+-----|----|---------|
+type|String|Tipo da entidade. Pode ser mencionado hashtag, bot_command, url, email, bold (bold text), italic (italic text), code (monowidth string), pre (monowidth block), text_link (for clickable text URLs), text_mention (for users without usernames).
+offset|Integer|Offset em unidades de código UTF-16 para o início da entidade.
+length|Integer|Comprimento da entidade em unidades de código UTF-16.
+url|String|Opcional. Somente para "texto_link", url que será aberto após o usuário tocar no texto.
+user|[User](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#User)|Opcional. Apenas para "text_mention". O usuário mencionado.
+
+#### <a name="PhotoSize">PhotoSize</a>
+Este objeto representa um tamanho de uma foto ou uma miniatura de file/Sticker.
+
+Campo|Tipo|Descrição
+-----|----|---------
+file_id|String|Identificador único para o arquivo.
+width|Integer|Largura da foto.
+height|Integer|Altura da foto.
+file_size|Integer|Opcional. Tamanho do arquivo.
+
 ### Variáveis
 
 ### Update
