@@ -130,7 +130,7 @@ Links `tg://user?id=<user_id>` pode ser usado para mencionar um usuário por sua
 
 **Markdown**
 
-Para usar esse modo, passe o `markdown` no parâmetro `-p` ou `--parse_mode` ao usar `ShellBot.sendMessage`. Use a seguinte sintaxe na sua mensagem:
+Utilize o parâmetro `-p, --parse_mode markdown` na chamada do método para ativar a formatação. Use a seguinte sintaxe na sua mensagem:
 
 ```
 *bold text*
@@ -142,7 +142,7 @@ _italic text_
 
 **HTML**
 
-Para usar este modo, passe o `html` no parâmetro `-p` ou `--parse_mode` ao usar ShellBot.sendMessage. As tags a seguir são atualmente suportadas:
+Utilize o parâmetro `-p, --parse_mode html` na chamada do método para ativar a formatação. Use a seguinte sintaxe na sua mensagem:
 
 ```
 <b>bold</b>, <strong>bold</strong>
