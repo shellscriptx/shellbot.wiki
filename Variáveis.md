@@ -248,6 +248,27 @@ Campo|Tipo|Descrição
 total_count|Integer|Número total de imagens de perfil que o usuário alvo possui.
 photos|Array de Array de [PhotoSize](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#PhotoSize)|Imagens de perfil solicitadas (em até 4 tamanhos cada).
 
+#### <a name="File">File</a>
+Este objeto representa um arquivo pronto para ser baixado. O arquivo pode ser baixado através do link `https://api.telegram.org/file/bot<token>/<file_path>`. É garantido que o link será válido por pelo menos 1 hora. Quando o link expira, um novo pode ser solicitado chamando [ShellBot.getFile](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#shellbotgetfile).
+
+> O tamanho máximo do arquivo para download é de 20 MB.
+
+Campo|Tipo|Descrição
+-----|----|---------
+file_id|String|Identificador exclusivo para este arquivo.
+file_size|Integer|Opcional. Tamanho do arquivo, se conhecido.
+file_path|String|Opcional. Caminho do arquivo. Use https://api.telegram.org/file/bot<token>/<file_path> para obter o arquivo.
+
+#### <a name="ReplyKeyboardMarkup">ReplyKeyboardMarkup</a>
+Este objeto representa um teclado personalizado com opções de resposta.
+
+Campo|Tipo|Descrição
+-----|----|---------
+keyboard|Array do Array de KeyboardButton|Array de linhas de botão, cada uma representada por uma matriz de objetos KeyboardButton.
+resize_keyboard|Boolean|Opcional. Solicita aos clientes que redimensionem o teclado verticalmente para um ajuste ótimo (por exemplo, reduz o teclado se houver apenas duas linhas de botões). O padrão é falso, caso em que o teclado personalizado é sempre da mesma altura que o teclado padrão do aplicativo.
+one_time_keyboard|Boolean|Opcional. Solicita aos clientes que escondam o teclado assim que ele foi usado. O teclado ainda estará disponível, mas os clientes exibirão automaticamente o teclado de letras usual no chat - o usuário pode pressionar um botão especial no campo de entrada para ver novamente o teclado personalizado. Por padrão, é falso.
+selective|Boolean|Opcional. Use este parâmetro se desejar mostrar o teclado apenas para usuários específicos. Alvos: 1) usuários que são mencionados no texto do objeto Mensagem; 2) se a mensagem do bot for uma resposta (tenha reply_to_message_id), remetente da mensagem original. Exemplo: um usuário solicita mudar o idioma do bot, o bot responde ao pedido com um teclado para selecionar o novo idioma. Outros usuários do grupo não vêem o teclado.
+
 ### Variáveis
 
 ### Update
