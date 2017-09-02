@@ -116,7 +116,7 @@ all_members_are_administrators|Boolean|Opcional. True se um grupo tiver 'Todos o
 photo|[ChatPhoto](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ChatPhoto)|Opcional. Foto de bate-papo. Retorna apenas no ShellBot.getChat.
 description|String|Opcional. Descrição para supergrupos, chats e canais. Retorna apenas no ShellBot.getChat
 invite_link|String|Opcional. Link de convidado de bate-papo para supergrupos e canais. Retorna apenas no ShellBot.getChat
-pinned_message|Message|Opcional. Mensagem fixa para supergrupos. Retorna apenas no ShellBot.getChat
+pinned_message|[Message](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#Message)|Opcional. Mensagem fixa para supergrupos. Retorna apenas no ShellBot.getChat
 
 #### <a name="Message">Message</a>
 Este objeto representa um mensagem.
