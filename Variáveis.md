@@ -17,6 +17,20 @@ Objeto|Campo|
 ------|-----|     
 message|text|
 
+Mais de um objeto pode compor a nomenclatura da variável e expressar uma sub-estrutura de campos. 
+
+#### Exemplo: 
+
+A variável `message_reply_to_message_text` contém o texto original da mensagem respondida. Onde o objeto `message` contém um campo chamado `reply_to_message` cujo tipo é `message` e que possui um campo `text`.
+
+Variável|
+--------|
+message_reply_to_message_text|
+
+Objeto|Campo|Objeto/Campo|
+------|-----|------------|
+message|reply_to_message|text|
+
 > Nota: A nomenclatura é única e contém um tipo de dado a ser retornado. Caso tente acessar o seu valor sem a mesma ter sido inicializada, nenhum valor será retornado.
 
 ### Array indexado
