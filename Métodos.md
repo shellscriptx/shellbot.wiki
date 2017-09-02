@@ -123,6 +123,11 @@ A API de Bot suporta a formatação básica para mensagens. Você pode usar text
 
 Observe que os clientes do Telegram exibirão um alerta para o usuário antes de abrir um link inline ('Abrir este link?' Juntamente com o URL completo).
 
+Links 'tg://user?id=<user_id>' pode ser usado para mencionar um usuário por sua identificação sem usar um nome de usuário. Observe:
+
+> Esses links funcionarão somente se forem usados dentro de um link in-line.
+> Estas menções só são garantidas para funcionar se o usuário contatou o bot no passado ou é um membro no grupo onde ele foi mencionado.
+
 **Markdown**
 
 Para usar esse modo, passe o `markdown` no parâmetro `-p` ou `--parse_mode` ao usar `ShellBot.sendMessage`. Use a seguinte sintaxe na sua mensagem:
