@@ -55,6 +55,20 @@ inline_query|InlineQuery|Opcional. Nova consulta inline recebida.
 chosen_inline_result|ChosenInlineResult|Opcional. O resultado de uma consulta inline que foi escolhida por um usuário e enviada ao parceiro de bate-papo.
 callback_query|CallbackQuery|Opcional. Nova consulta de chamada de retorno.
 
+
+#### <a name="WebhookInfo">WebhookInfo</a>
+Contém informações sobre o status atual de um webhook.
+
+Campo|Tipo|Descrição
+-----|----|---------
+url|String|Webhook URL, pode estar vazio se webhook não estiver configurado.
+has_custom_certificate|Boolean|True, se um certificado personalizado fosse fornecido para verificações de certificados webhook.
+pending_update_count|Integer|Número de atualizações aguardando entrega.
+last_error_date|Integer|Opcional. Tempo Unix para o erro mais recente que aconteceu ao tentar entregar uma atualização via webhook.
+last_error_message|String|Opcional. Mensagem de erro em formato legível para humanos para o erro mais recente que aconteceu ao tentar enviar uma atualização via webhook.
+max_connections|Integer|Opcional. Número máximo permitido de conexões HTTPS simultâneas para o webhook para atualização de entrega.
+allowed_updates|Array de String|Opcional. Uma lista de tipos de atualização em que o bot está inscrito. Predefinições para todos os tipos de atualização.
+
 ### Tipos disponíveis
 
 Todos os tipos utilizados nas respostas da API Bot são representados como objetos JSON.
