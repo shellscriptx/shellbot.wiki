@@ -30,7 +30,7 @@
         * [ChatPhoto](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ChatPhoto)
         * [ChatMember](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ChatMember)
         * [ResponseParameters](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ResponseParameters)
-
+        * [WebhookInfo](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#WebhookInfo)
 * Funções
 
     * [ShellBot.ListUpdates](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#ListUpdates)
