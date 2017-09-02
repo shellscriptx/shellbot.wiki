@@ -67,7 +67,7 @@ channel_post|[Message](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1v
 edited_channel_post|[Message](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#Message)|Opcional. Nova versão de uma publicação de canal conhecida pelo bot e editada
 inline_query|InlineQuery|Opcional. Nova consulta inline recebida.
 chosen_inline_result|ChosenInlineResult|Opcional. O resultado de uma consulta inline que foi escolhida por um usuário e enviada ao parceiro de bate-papo.
-callback_query|CallbackQuery|Opcional. Nova consulta de chamada de retorno.
+callback_query|[CallbackQuery](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#CallbackQuery)|Opcional. Nova consulta de chamada de retorno.
 
 
 #### <a name="WebhookInfo">WebhookInfo</a>
@@ -113,7 +113,7 @@ username|String|Opcional. Nome de usuário para bate-papo privado, supergrupos e
 first_name|String|Opcional. Primeiro nome da outra parte em um bate-papo privado
 last_name|String|Opcional. Segundo nome da outra parte em um bate-papo privado
 all_members_are_administrators|Boolean|Opcional. True se um grupo tiver 'Todos os membros são administradores' habilitado.
-photo|ChatPhoto|Opcional. Foto de bate-papo. Retorna apenas no ShellBot.getChat.
+photo|[ChatPhoto](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ChatPhoto)|Opcional. Foto de bate-papo. Retorna apenas no ShellBot.getChat.
 description|String|Opcional. Descrição para supergrupos, chats e canais. Retorna apenas no ShellBot.getChat
 invite_link|String|Opcional. Link de convidado de bate-papo para supergrupos e canais. Retorna apenas no ShellBot.getChat
 pinned_message|Message|Opcional. Mensagem fixa para supergrupos. Retorna apenas no ShellBot.getChat
@@ -136,24 +136,24 @@ reply_to_message|[Message](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3
 edit_date|Integer|Opcional. Data em que a última mensagem foi editada no tempo do Unix.
 author_signature|String|Opcional. Assinatura do autor do post para mensagens nos canais.
 text|String|Opcional. Para mensagens de texto, o texto UTF-8 da mensagem, de 0 a 4096 caracteres.
-entities|Array de MessageEntity|Opcional. Para mensagens de texto, entidades especiais como nomes de usuário, URLs, comandos de bot e etc que aparecem no texto.
-audio|Audio|Opcional. Mensagem é um arquivo de áudio, informações sobre o arquivo.
-document|Document|Opcional. A mensagem é um arquivo geral, informações sobre o arquivo.
+entities|Array de [MessageEntity](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#MessageEntity)|Opcional. Para mensagens de texto, entidades especiais como nomes de usuário, URLs, comandos de bot e etc que aparecem no texto.
+audio|[Audio](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#Audio)|Opcional. Mensagem é um arquivo de áudio, informações sobre o arquivo.
+document|[Document](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#Document)|Opcional. A mensagem é um arquivo geral, informações sobre o arquivo.
 game|Game|Opcional. A mensagem é um jogo.
-photo|Array de PhotoSize|Optional. Message is a photo, available sizes of the photo.
-sticker|Sticker|Opcional. A mensagem é um adesivo, informações sobre o adesivo.
-video|Video|Opcional. Mensagem é um vídeo, informações sobre o vídeo.
-voice|Voice|Opcional. Mensagem é uma mensagem de voz, informações sobre o arquivo.
-video_note|VideoNote|Opcional. A mensagem é uma nota de vídeo, informações sobre a mensagem de vídeo.
+photo|Array de [PhotoSize](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#PhotoSize)|Optional. Message is a photo, available sizes of the photo.
+sticker|[Sticker](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#Sticker)|Opcional. A mensagem é um adesivo, informações sobre o adesivo.
+video|[Video](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#Video)|Opcional. Mensagem é um vídeo, informações sobre o vídeo.
+voice|[Voice](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#Voice)|Opcional. Mensagem é uma mensagem de voz, informações sobre o arquivo.
+video_note|[VideoNote](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#VideNote)|Opcional. A mensagem é uma nota de vídeo, informações sobre a mensagem de vídeo.
 new_chat_members|Array de [User](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#User)|Opcional. Novos membros que foram adicionados ao grupo ou ao supergrupo e informações sobre eles (o próprio bot pode ser um desses membros)
 caption|String|Opcional. Legenda do documento, foto ou vídeo, 0 a 200 caracteres.
-contact|Contact|Opcional. A mensagem é um contato compartilhado.
-location|Location|Opcional. Mensagem é uma localização compartilhada.
-venue|Venue|Opcional. A mensagem é um local.
+contact|[Contact](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#Contact)|Opcional. A mensagem é um contato compartilhado.
+location|[Location](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#Location)|Opcional. Mensagem é uma localização compartilhada.
+venue|[Venue](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#Venue)|Opcional. A mensagem é um local.
 new_chat_member|[User](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#User)|Opcional. Um novo membro foi adicionado ao grupo, informações sobre eles (este membro pode ser o próprio bot).
 left_chat_member|[User](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#User)|Opcional. Um membro foi removido do grupo, informações sobre eles (este membro pode ser o próprio bot).
 new_chat_title|String|Opcional. Um título de bate-papo foi alterado para esse valor.
-new_chat_photo|Array de PhotoSize|Opcional. Uma foto de bate-papo foi alterada para esse valor.
+new_chat_photo|Array de [PhotoSize](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#PhotoSize)|Opcional. Uma foto de bate-papo foi alterada para esse valor.
 delete_chat_photo|True|Opcional. Mensagem de serviço: a foto do bate-papo foi excluída.
 group_chat_created|True|Opcional. Mensagem de serviço: o grupo foi criado.
 supergroup_chat_created|True|Opcional. Mensagem de serviço: o supergrupo foi criado. Este campo não pode ser recebido em uma mensagem que vem através de atualizações, porque o bot não pode ser um membro de um supergrupo quando ele é criado. Só pode ser encontrado em reply_to_message se alguém responder a uma primeira mensagem em um supergrupo criado diretamente.
