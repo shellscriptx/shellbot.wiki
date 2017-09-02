@@ -322,15 +322,62 @@ chat_instance|String|Identificador global, correspondente exclusivamente ao chat
 data|String|Opcional. Dados associados ao botão de retorno de chamada. Esteja ciente de que um cliente ruim pode enviar dados arbitrários neste campo.
 game_short_name|String|Opcional. Nome abreviado de um jogo a ser devolvido, serve como o identificador exclusivo para o jogo.
 
+> NOTA: Depois que o usuário pressionar um botão de retorno de chamada, os clientes do Telegram exibirão uma barra de progresso até você chamar [ShellBot.answerCallbackQuery](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#answerCallbackQuery). Portanto, é necessário reagir ao chamar [ShellBot.answerCallbackQuery](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#answerCallbackQuery), mesmo que não seja necessária notificação ao usuário (por exemplo, sem especificar nenhum dos parâmetros opcionais).
 
+#### <a name="ForceReply">ForceReply</a>
+Ao receber uma mensagem com este objeto, os clientes do Telegram exibirão uma interface de resposta para o usuário (atue como se o usuário selecionasse a mensagem do bot e tocasse 'Responder'). Isso pode ser extremamente útil se você quiser criar interfaces passo-a-passo fáceis de usar sem ter que sacrificar o modo de privacidade.
 
+Campo|Tipo|Descrição
+-----|----|---------
+force_reply|True|Mostra a interface de resposta para o usuário, como se eles selecionassem manualmente a mensagem do bot e tocassem 'Responder'.
+selective|Boolean|Opcional. Use este parâmetro se desejar forçar a resposta apenas de usuários específicos. Alvos: 1) usuários que são mencionados no texto do objeto [Message](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#User); 2) se a mensagem do bot for uma resposta (tenha reply_to_message_id), remetente da mensagem original.
 
+> Exemplo: Um motor de pesquisa para grupos é executado no modo de privacidade (apenas recebe comandos, respostas a suas mensagens e menções). Poderia haver duas maneiras de criar uma nova pesquisa:
 
+* Explique ao usuário como enviar um comando com parâmetros (por exemplo: /NovaPesquisa resposta1 respota2 resposta3). Pode ser atraente para os usuários incondicionais, mas falta o polonês moderno.
+* Guie o usuário através de um processo passo a passo. "Por favor, envie-me sua pergunta", "Legal, agora vamos adicionar a primeira opção de resposta", "Ótimo". Continue adicionando opções de resposta, depois envie /termine quando estiver pronto'.
 
+A última opção é definitivamente mais atraente. E se você usa [ForceReply](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ForceReply) nas perguntas do seu bot, receberá as respostas do usuário, mesmo que apenas receba respostas, comandos e menções - sem qualquer trabalho extra para o usuário.
 
+#### <a name="ChatPhoto">ChatPhoto</a>
+Este objeto representa uma foto de bate-papo.
 
+Campo|Tipo|Descrição
+-----|----|---------
+small_file_id|String|Identificador de arquivo exclusivo da foto de bate-papo pequena (160x160). Este arquivo_id pode ser usado apenas para download de fotos.
+big_file_id|String|Identificador de arquivo exclusivo de grande (640x640) foto de bate-papo. Este arquivo_id pode ser usado apenas para download de fotos.
 
-### Variáveis
+#### <a name="ChatPhoto">ChatPhoto</a>
+Este objeto contém informações sobre um membro de um bate-papo.
+
+Campo|Tipo|Descrição
+-----|----|---------
+user|[User](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#User)|Informações sobre o usuário.
+status|String|O status do membro no bate-papo. Pode ser “creator”, “administrator”, “member”, “restricted”, “left” ou “kicked”.
+until_date|Integer|Opcional. Restictred e chutado apenas. Data em que as restrições serão levantadas para este usuário, tempo unix.
+can_be_edited|Boolean|Opcional. Administradores apenas. É true, se o bot pode editar os privilégios de administrador desse usuário.
+can_change_info|Boolean|Opcional. Administradores apenas. É true, se o administrador pode alterar o título do bate-papo, a foto e outras configurações.
+can_post_messages|Boolean|Opcional. Administradores apenas. É true, se o administrador pode postar no canal, apenas canais.
+can_edit_messages|Boolean|Opcional. Administradores apenas. É true, se o administrador pode editar mensagens de outros usuários, apenas canais.
+can_delete_messages|Boolean|Opcional. Administradores apenas. É true, se o administrador pode excluir mensagens de outros usuários.
+can_invite_users|Boolean|Opcional. Administradores apenas. É true, se o administrador pode convidar novos usuários para o bate-papo.
+can_restrict_members|Boolean|Opcional. Administradores apenas. É true, se o administrador pode restringir, proibir ou cancelar os membros do bate-papo.
+can_pin_messages|Boolean|Opcional. Administradores apenas. É true, se o administrador pode inserir mensagens, somente supergrupos
+can_promote_members|Boolean|Opcional. Administradores apenas. É true, se o administrador pode adicionar novos administradores com um subconjunto de seus próprios privilégios ou administradores de rejeições que promoveu, direta ou indiretamente (promovido por administradores que foram nomeados pelo usuário).
+can_send_messages|Boolean|Opcional. Somente restrito. É true, se o usuário pode enviar mensagens de texto, contatos, locais e locais.
+can_send_media_messages|Boolean|Opcional. Somente restrito. É true, se o usuário pode enviar áudios, documentos, fotos, vídeos, notas de vídeo e notas de voz, implica can_send_messages.
+can_send_other_messages|Boolean|Opcional. Somente restrito. É true, se o usuário pode enviar animações, jogos, adesivos e usar bots inline, implica can_send_media_messages.
+can_add_web_page_previews|Boolean|Opcional. Somente restrito. É true que, se o usuário puder adicionar visualizações de páginas web às suas mensagens, implica can_send_media_messages
+
+#### <a name="ResponseParameters">ResponseParameters</a>
+Contém informações sobre por que um pedido não teve êxito.
+
+Campo|Tipo|Descrição
+-----|----|---------
+migrate_to_chat_id|Integer|Opcional. O grupo foi migrado para um supergrupo com o identificador especificado. Este número pode ser superior a 32 bits e algumas linguagens de programação podem ter dificuldade / defeitos silenciosos na interpretação. Mas é menor do que 52 bits, então um tipo de flutuador inteiro ou de precisão dupla de 64 bits assinado é seguro para armazenar esse identificador.
+retry_after|Integer|Opcional. Em caso de excesso de controle de inundação, o número de segundos restantes para aguardar antes da solicitação pode ser repetido.
+
+### Variáveis (nomenclaturas)
 
 ### Update
 ```
