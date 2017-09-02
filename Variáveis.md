@@ -29,6 +29,7 @@ O valor de uma variável pode ser acessado utilizando apenas o seu identificador
 Se for especificado o número máximo de atualizações a serem retornadas na chamada do método [ShellBot.getUpdates](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#shellbotgetupdates) através do parâmetro `-l, --limit <valor>` e se `limit` for maior que 1 o valor da variável deverá ser acessado por indexação utilizando a sintaxe de expansão de variável.
 
 #### Exemplo:
+```
 ShellBot.getUpdates --limit 3
 
 echo ${message_text[0]}    # mensagem 1
