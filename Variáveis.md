@@ -155,6 +155,42 @@ width|Integer|Largura da foto.
 height|Integer|Altura da foto.
 file_size|Integer|Opcional. Tamanho do arquivo.
 
+#### <a name="Audio">Audio</a>
+Este objeto representa um arquivo de áudio a ser tratado como música pelos clientes Telegram.
+
+Campo|Tipo|Descrição
+-----|----|---------|
+file_id|String|Identificador único para o arquivo.
+duration|Integer|Duração do áudio em segundos conforme definido pelo remetente.
+performer|String|Opcional. Performer do áudio conforme definido pelo remetente ou por tags de áudio.
+title|String|Opcional. Título do áudio conforme definido pelo remetente ou por tags de áudio.
+mime_type|String|Opcional. Tipo MIME do arquivo conforme definido pelo remetente.
+file_size|Integer|Opcional. Tamanho do arquivo.
+
+#### <a name="Document">Document</a>
+Este objeto representa um arquivo geral (em oposição a fotos, mensagens de voz e arquivos de áudio).
+
+Campo|Tipo|Descrição
+-----|----|---------
+file_id|String|Identificador único para o arquivo.
+thumb|[PhotoSize](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#PhotoSize)|Opcional. Miniatura do documento conforme definido pelo remetente.
+file_name|String|Opcional. Nome do arquivo original conforme definido pelo remetente.
+mime_type|String|Opcional. Tipo MIME do arquivo conforme definido pelo remetente.
+file_size|Integer|Opcional. Tamanho do arquivo.
+
+#### <a name="Video">Video</a>
+Este objeto representa um arquivo de vídeo.
+
+Campo|Tipo|Descrição
+-----|----|---------
+file_id|String|Identificador único para o arquivo.
+width|Integer|Largura da video.
+height|Integer|Altura da video.
+duration|Integer|Duração do vídeo em segundos conforme definido pelo remetente.
+thumb|[PhotoSize](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#PhotoSize)|Opcional. Miniatura do vídeo
+mime_type|String|Opcional. Tipo MIME do arquivo conforme definido pelo remetente.
+file_size|Integer|Opcional. Tamanho do arquivo.
+
 ### Variáveis
 
 ### Update
