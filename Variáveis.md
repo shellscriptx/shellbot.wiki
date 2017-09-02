@@ -191,6 +191,63 @@ thumb|[PhotoSize](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#P
 mime_type|String|Opcional. Tipo MIME do arquivo conforme definido pelo remetente.
 file_size|Integer|Opcional. Tamanho do arquivo.
 
+#### <a name="Voice">Voice</a>
+Este objeto representa uma nota de voz.
+
+Campo|Tipo|Descrição
+-----|----|---------
+file_id|String|Identificador único para o arquivo.
+duration|Integer|Duração do audio em segundos conforme definido pelo remetente.
+mime_type|String|Opcional. Tipo MIME do arquivo conforme definido pelo remetente.
+file_size|Integer|Opcional. Tamanho do arquivo.
+
+#### <a name="VideoNote">VideoNote</a>
+Este objeto representa uma mensagem de vídeo (disponível nos aplicativos Telegram como v.4.0).
+
+Campo|Tipo|Descrição
+-----|----|---------
+file_id|String|Identificador único para o arquivo.
+length|Integer|Largura e altura do vídeo, conforme definido pelo remetente.
+duration|Integer|Duração do video em segundos conforme definido pelo remetente.
+thumb|[PhotoSize](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#PhotoSize)|Opcional. Miniatura do vídeo
+file_size|Integer|Opcional. Tamanho do arquivo.
+
+#### <a name="Contact">Contact</a>
+Este objeto representa um contato de telefone.
+
+Campo|Tipo|Descrição
+-----|----|---------
+phone_number|String|Número de telefone do contato.
+first_name|String|Primeiro nome do contato.
+last_name|String|Opcional. Segundo nome do contato.
+user_id|Integer|Opcional. Identificador de usuário do contato no Telegram.
+
+#### <a name="Location">Location</a>
+Este objeto representa um ponto no mapa.
+
+Campo|Tipo|Descrição
+-----|----|---------
+longitude|Float|Longitude conforme definido pelo remetente.
+latitude|Float|Latitude conforme definida pelo remetente.
+
+#### <a name="Venue">Venue</a>
+Este objeto representa um local.
+
+Campo|Tipo|Descrição
+-----|----|---------
+location|[Location](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#Location)|Localização do local.
+title|String|Nome do local.
+address|String|Endereço do local.
+foursquare_id|String|Opcional. Identificador do quadrante do local.
+
+#### <a name="UserProfilePhotos">UserProfilePhotos</a>
+Este objeto representa as imagens de perfil de um usuário.
+
+Campo|Tipo|Descrição
+-----|----|---------
+total_count|Integer|Número total de imagens de perfil que o usuário alvo possui.
+photos|Array de Array de [PhotoSize](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#PhotoSize)|Imagens de perfil solicitadas (em até 4 tamanhos cada).
+
 ### Variáveis
 
 ### Update
