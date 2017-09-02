@@ -26,7 +26,7 @@ O valor de uma variável pode ser acessado utilizando apenas o seu identificador
 #### Exemplo: 
 `echo $message_text` 
 
-Se for especificado o número máximo de atualizações a serem retornadas na chamada do método [ShellBot.getUpdates](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#shellbotgetupdates) através do parâmetro `-l, --limit <valor>`. Se `limit` for maior que 1 o valor da variável deverá ser acessado por indexação utilizando a expansão de variável.
+Se for especificado o número máximo de atualizações a serem retornadas na chamada do método [ShellBot.getUpdates](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#shellbotgetupdates) através do parâmetro `-l, --limit <valor>`. Se `limit` e se `limit` for maior que 1, o valor da variável deverá ser acessado por indexação utilizando a expansão de variável.
 
 #### Exemplo:
 ```
