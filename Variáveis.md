@@ -264,7 +264,7 @@ Este objeto representa um teclado personalizado com opções de resposta.
 
 Campo|Tipo|Descrição
 -----|----|---------
-keyboard|Array do Array de KeyboardButton|Array de linhas de botão, cada uma representada por uma matriz de objetos KeyboardButton.
+keyboard|Array do Array de [KeyboardButton](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#KeyboardButton)|Array de linhas de botão, cada uma representada por uma matriz de objetos KeyboardButton.
 resize_keyboard|Boolean|Opcional. Solicita aos clientes que redimensionem o teclado verticalmente para um ajuste ótimo (por exemplo, reduz o teclado se houver apenas duas linhas de botões). O padrão é falso, caso em que o teclado personalizado é sempre da mesma altura que o teclado padrão do aplicativo.
 one_time_keyboard|Boolean|Opcional. Solicita aos clientes que escondam o teclado assim que ele foi usado. O teclado ainda estará disponível, mas os clientes exibirão automaticamente o teclado de letras usual no chat - o usuário pode pressionar um botão especial no campo de entrada para ver novamente o teclado personalizado. Por padrão, é falso.
 selective|Boolean|Opcional. Use este parâmetro se desejar mostrar o teclado apenas para usuários específicos. Alvos: 1) usuários que são mencionados no texto do objeto Mensagem; 2) se a mensagem do bot for uma resposta (tenha reply_to_message_id), remetente da mensagem original. Exemplo: um usuário solicita mudar o idioma do bot, o bot responde ao pedido com um teclado para selecionar o novo idioma. Outros usuários do grupo não vêem o teclado.
