@@ -347,7 +347,7 @@ Campo|Tipo|Descrição
 small_file_id|String|Identificador de arquivo exclusivo da foto de bate-papo pequena (160x160). Este arquivo_id pode ser usado apenas para download de fotos.
 big_file_id|String|Identificador de arquivo exclusivo de grande (640x640) foto de bate-papo. Este arquivo_id pode ser usado apenas para download de fotos.
 
-#### <a name="ChatPhoto">ChatPhoto</a>
+#### <a name="ChatMember">ChatMember</a>
 Este objeto contém informações sobre um membro de um bate-papo.
 
 Campo|Tipo|Descrição
@@ -377,7 +377,7 @@ Campo|Tipo|Descrição
 migrate_to_chat_id|Integer|Opcional. O grupo foi migrado para um supergrupo com o identificador especificado. Este número pode ser superior a 32 bits e algumas linguagens de programação podem ter dificuldade / defeitos silenciosos na interpretação. Mas é menor do que 52 bits, então um tipo de flutuador inteiro ou de precisão dupla de 64 bits assinado é seguro para armazenar esse identificador.
 retry_after|Integer|Opcional. Em caso de excesso de controle de inundação, o número de segundos restantes para aguardar antes da solicitação pode ser repetido.
 
-### Variáveis (nomenclaturas)
+### Nomenclaturas 
 
 ### Update
 ```
