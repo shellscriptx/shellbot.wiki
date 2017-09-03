@@ -29,6 +29,9 @@
         * [ForceReply](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ForceReply)
         * [ChatPhoto](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ChatPhoto)
         * [ChatMember](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ChatMember)
+        * [Sticker](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#Sticker)
+        * [StickerSet](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#StickerSet)
+        * [MaskPosition](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#MaskPosition)
         * [ResponseParameters](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ResponseParameters)
         * [WebhookInfo](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#WebhookInfo)
 * Funções
