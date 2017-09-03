@@ -397,10 +397,44 @@ can_send_media_messages|Boolean|Opcional. Somente restrito. É true, se o usuár
 can_send_other_messages|Boolean|Opcional. Somente restrito. É true, se o usuário pode enviar animações, jogos, adesivos e usar bots inline, implica can_send_media_messages.
 can_add_web_page_previews|Boolean|Opcional. Somente restrito. É true que, se o usuário puder adicionar visualizações de páginas web às suas mensagens, implica can_send_media_messages
 
+#### <a name="Sticker">Sticker</a>
+Este objeto representa um adesivo.
+
+Campo|Tipo|Descrição
+-----|----|---------
+file_id|String|Identificador exclusivo para este arquivo.
+width|Integer|Largura da etiqueta.
+height|Integer|Altura da etiqueta.
+thumb|[PhotoSize](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#PhotoSize)|Opcional. Miniatura do adesivo no formato .webp ou .jpg.
+emoji|String|Opcional. Emoji associado com o adesivo.
+set_name|String|Opcional. Nome do conjunto de adesivos a que a etiqueta pertence.
+mask_position|[MaskPosition](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#MaskPosition)|Opcional. Para adesivos de máscara, a posição onde a máscara deve ser colocada.
+file_size|Integer|Opcional. Tamanho do arquivo.
+
+#### <a name="StickerSet">StickerSet</a>
+Este objeto representa um conjunto de adesivos.
+
+Campo|Tipo|Descrição
+-----|----|---------
+name|String|Nome do conjunto de adesivos.
+title|String|Título do conjunto de adesivos.
+contains_masks|Boolean|É true, se o conjunto de adesivos contém máscaras.
+stickers|Array de [Sticker](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#Sticker)|Lista de todas as etiquetas definidas.
+
+#### <a name="MaskPosition">MaskPosition</a>
+Este objeto descreve a posição em faces onde uma máscara deve ser colocada por padrão.
+
+Campo|Tipo|Descrição
+-----|----|---------
+point|String|A parte do rosto em relação à qual a máscara deve ser colocada. Um de “forehead”, “eyes”, “mouth”, or “chin”.
+x_shift|Float|Deslocar pelo eixo X medido em larguras da máscara dimensionadas para o tamanho do rosto, da esquerda para a direita. Por exemplo, escolher -1.0 colocará a máscara apenas à esquerda da posição de máscara padrão.
+y_shift|Float|Deslocar pelo eixo Y medido em alturas da máscara dimensionadas para o tamanho do rosto, de cima para baixo. Por exemplo, 1.0 colocará a máscara logo abaixo da posição de máscara padrão.
+scale|Float|Coeficiente de escala de máscara. Por exemplo, 2.0 significa tamanho duplo.
+
 #### <a name="ResponseParameters">ResponseParameters</a>
 Contém informações sobre por que um pedido não teve êxito.
 
 Campo|Tipo|Descrição
 -----|----|---------
-migrate_to_chat_id|Integer|Opcional. O grupo foi migrado para um supergrupo com o identificador especificado. Este número pode ser superior a 32 bits e algumas linguagens de programação podem ter dificuldade / defeitos silenciosos na interpretação. Mas é menor do que 52 bits, então um tipo de flutuador inteiro ou de precisão dupla de 64 bits assinado é seguro para armazenar esse identificador.
+migrate_to_chat_id|Integer|Opcional. O grupo foi migrado para um supergrupo com o identificador especificado. Este número pode ser superior a 32 bits e algumas linguagens de programação podem ter dificuldade/defeitos silenciosos na interpretação. Mas é menor do que 52 bits, então um tipo de flutuador inteiro ou de precisão dupla de 64 bits assinado é seguro para armazenar esse identificador.
 retry_after|Integer|Opcional. Em caso de excesso de controle de inundação, o número de segundos restantes para aguardar antes da solicitação pode ser repetido.
