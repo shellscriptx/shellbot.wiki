@@ -33,7 +33,7 @@ O ShellBot utiliza o caractere '|' PIPE como delimitador padrão, separando os v
 
 #### Métodos
 
-Todas os métodos disponíveis no ShellBot.sh mantem a mesma nomenclatura dos métodos da API telegram, precedendo apenas o nome da API antes de cada nome.
+Todas os métodos disponíveis mantem a mesma nomenclatura dos métodos da API telegram, precedendo apenas o nome da API antes de cada nome.
 
 Exemplo:
 ```
