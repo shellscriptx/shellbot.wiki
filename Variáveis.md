@@ -33,6 +33,47 @@ message|reply_to_message|text|
 
 > Nota: A nomenclatura é única e contém um tipo de dado a ser retornado. Caso tente acessar o seu valor sem a mesma ter sido inicializada, nenhum valor será retornado.
 
+### Monitor
+
+Após a chamada do método [ShellBot.getUpdates](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#shellbotgetupdates) as atualizações disponíveis são lidas, os objetos da mensagem são tratados e as variáveis são carregadas na memória; Porém todo o processo ocorre em modo silencioso (não verboso). O modo **monitor** quando ativado exibe na saída padrão as variáveis inicializadas por mensagem e seus respectivos valores. Para ativar use o parâmetro `-m` ou `--monitor` no método [ShellBot.init](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#shellbotgetupdates).
+
+#### Exemplo: 
+`ShellBot.init --token <seu_token> --monitor`
+
+> Nota: Por padrão o bot só tem acesso as mensagens enviadas em grupos/canais se as mesmas contiverem comandos. Os comandos são precedidos pelo caractere `/` (barra). Exemplo: `/comando1`. Para ter acesso irrestrito a todas as mensagens é necessário que o bot seja administrador. 
+
+Saída padrão (modo monitor) após o envio de uma mensagem em um grupo do qual o bot é membro.
+
+```
+=================== MONITOR ===================
+Data: sáb set 16 09:06:31 -03 2017
+Script: meu_bot.sh
+Bot (nome): ▪️❌▫️
+Bot (usuario): beta_bot
+Bot (id): 123456789
+-----------------------------------------------
+Mensagem: 1
+-----------------------------------------------
+update_id = '870716554'
+message_date = '1505563591'
+message_message_id = '29159'
+message_text = '/comando_teste'
+message_chat_all_members_are_administrators = 'false'
+message_chat_id = '-1122334455'
+message_chat_title = 'grupoteste'
+message_chat_type = 'group'
+message_entities_length = '14'
+message_entities_offset = '0'
+message_entities_type = 'bot_command'
+message_from_first_name = 'SHAMAN'
+message_from_id = '11443322'
+message_from_is_bot = 'false'
+message_from_language_code = 'pt-BR'
+message_from_username = 'x_SHAMAN_x'
+```
+
+Esse recurso oferece ao programador uma forma de monitorar eventos, visualizar as variáveis utilizadas pela API e facilitar o desenvolvimento do bot em um cenário de teste.
+
 ### Array indexado
 
 O valor de uma variável pode ser acessado utilizando apenas o seu identificador (nome). 
