@@ -63,11 +63,38 @@ Um **Array de Array** ou **Matriz multidimensional** é um array com duas ou mai
 #### Exemplo:
 `variavel[indice]='item1 item2 item3 item4'`
 
+Nas variáveis a seguir estão armazenados um conjunto de elementos que representam as propriedades de um arquivo de imagem, são elas: `id file_size height width`. 
 ```
-message_photo_file_id = 'AgADAQAD4KcxG0_l6UU3aWyr8ym5KhcT9y8ABLF5dSD8IsvVgMgAAgI AgADAQAD4KcxG0_l6UU3aWyr8ym5KhcT9y8ABIQ7q5EOmrnYgcgAAgI AgADAQAD4KcxG0_l6UU3aWyr8ym5KhcT9y8ABE86mx5aXfQwgsgAAgI AgADAQAD4KcxG0_l6UU3aWyr8ym5KhcT9y8ABPte4YhC8Fzwf8gAAgI'
+# Os ID's das imagens disponíveis
+message_photo_file_id = 'AgADAQAD4KcxG0_l6UU3aWyr8yZ5KhcT9y8ABLF5dSD8IsvVgMgAAgI AgADAQAD4KcxG0_l6UU3aZyr8ym5KhcT9y8ABIQ7q5EOmrnYgcgAAgI AgADAQAD4KcxG0_l6UU3aWyr8ym5KhcT9y8ABE86mx5aXfQwgsgAAgI AgADAQAD4KcxG0_l6UU3aUyr8ym5KhcT9y8ABPte4YhC8Fzwf8gAAgI'
+
+# Os Tamanhos dos arquivos
 message_photo_file_size = '1478 21417 100945 222230'
+
+# Dimensões
 message_photo_height = '51 180 450 720'
 message_photo_width = '90 320 800 1280'
+```
+
+> Nota: A posição do elemento determina a qual item pertence.
+
+#### Exemplo:
+
+Obtendo as propriedades da imagem com menor dimensão.
+
+```
+echo ${message_photo_file_id[indice]} | cut -d' ' -f1     
+echo ${message_photo_file_size[indice]} | cut -d' ' -f1   
+echo ${message_photo_height[indice]} | cut -d' ' -f1      
+echo ${message_photo_width[indice]} | cut -d' ' -f1       
+```
+saida:
+```
+AgADAQAD4KcxG0_l6UU3aWyr8yZ5KhcT9y8ABLF5dSD8IsvVgMgAAgI      # id
+1478                                                         # tamanho
+51                                                           # altura
+90                                                           # largura
+```
 ### Monitor
 
 Após a chamada do método [ShellBot.getUpdates](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#shellbotgetupdates) as atualizações disponíveis são lidas, os objetos da mensagem são tratados e as variáveis são carregadas na memória; Porém todo o processo ocorre em modo silencioso (não verboso). O modo **monitor** quando ativado exibe na saída padrão as variáveis inicializadas por mensagem e seus respectivos valores. Para ativar use o parâmetro `-m` ou `--monitor` no método [ShellBot.init](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#shellbotgetupdates).
