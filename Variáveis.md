@@ -65,7 +65,7 @@ Após a chamada do método [ShellBot.getUpdates](https://github.com/shellscriptx
 
 > Nota: Por padrão o bot só tem acesso as mensagens enviadas em grupos/canais se as mesmas contiverem comandos. Os comandos são precedidos pelo caractere `/` (barra). Exemplo: `/comando1`. Para ter acesso irrestrito a todas as mensagens é necessário que o bot seja administrador. 
 
-Saída padrão (modo monitor) após o envio de uma mensagem em um grupo do qual o bot é membro. As informações são listadas no formato `variavel = 'valor'`.
+Saída padrão (modo monitor) após o envio de uma mensagem em um grupo no qual o bot é membro. As informações são listadas no formato `variavel = 'valor'`.
 ```
 =================== MONITOR ===================
 Data: sáb set 16 09:06:31 -03 2017
