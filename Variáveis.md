@@ -33,6 +33,29 @@ message|reply_to_message|text|
 
 > Nota: A nomenclatura é única e contém um tipo de dado a ser retornado. Caso tente acessar o seu valor sem a mesma ter sido inicializada, nenhum valor será retornado.
 
+### Array indexado
+
+O valor de uma variável pode ser acessado utilizando apenas o seu identificador (nome). 
+
+#### Exemplo: 
+`echo $message_text` 
+
+Se for especificado o número máximo de atualizações a serem retornadas na chamada do método [ShellBot.getUpdates](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#shellbotgetupdates) através do parâmetro `-l, --limit <valor>` e se `limit` for maior que 1, o valor da variável deverá ser acessado por indexação utilizando a expansão de variável.
+
+#### Exemplo:
+```
+ShellBot.getUpdates --limit 3
+
+echo ${message_text[0]}    # mensagem 1
+echo ${message_text[1]}    # mensagem 2
+echo ${message_text[2]}    # mensagem 3
+```
+
+> Use o método [ShellBot.ListUpdates](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#shellbotlistupdates) para obter os índices do array.
+
+
+> Nota: Por padrão somente as variáveis que possuem objetos atualizados são instanciadas.
+
 ### Monitor
 
 Após a chamada do método [ShellBot.getUpdates](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#shellbotgetupdates) as atualizações disponíveis são lidas, os objetos da mensagem são tratados e as variáveis são carregadas na memória; Porém todo o processo ocorre em modo silencioso (não verboso). O modo **monitor** quando ativado exibe na saída padrão as variáveis inicializadas por mensagem e seus respectivos valores. Para ativar use o parâmetro `-m` ou `--monitor` no método [ShellBot.init](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#shellbotgetupdates).
@@ -42,8 +65,7 @@ Após a chamada do método [ShellBot.getUpdates](https://github.com/shellscriptx
 
 > Nota: Por padrão o bot só tem acesso as mensagens enviadas em grupos/canais se as mesmas contiverem comandos. Os comandos são precedidos pelo caractere `/` (barra). Exemplo: `/comando1`. Para ter acesso irrestrito a todas as mensagens é necessário que o bot seja administrador. 
 
-Saída padrão (modo monitor) após o envio de uma mensagem em um grupo do qual o bot é membro.
-
+Saída padrão (modo monitor) após o envio de uma mensagem em um grupo do qual o bot é membro. As informações são listadas no formato `variavel = 'valor'`.
 ```
 =================== MONITOR ===================
 Data: sáb set 16 09:06:31 -03 2017
@@ -72,30 +94,7 @@ message_from_language_code = 'pt-BR'
 message_from_username = 'x_SHAMAN_x'
 ```
 
-Esse recurso oferece ao programador uma forma de monitorar eventos, visualizar as variáveis utilizadas pela API e facilitar o desenvolvimento do bot em um cenário de teste.
-
-### Array indexado
-
-O valor de uma variável pode ser acessado utilizando apenas o seu identificador (nome). 
-
-#### Exemplo: 
-`echo $message_text` 
-
-Se for especificado o número máximo de atualizações a serem retornadas na chamada do método [ShellBot.getUpdates](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#shellbotgetupdates) através do parâmetro `-l, --limit <valor>` e se `limit` for maior que 1, o valor da variável deverá ser acessado por indexação utilizando a expansão de variável.
-
-#### Exemplo:
-```
-ShellBot.getUpdates --limit 3
-
-echo ${message_text[0]}    # mensagem 1
-echo ${message_text[1]}    # mensagem 2
-echo ${message_text[2]}    # mensagem 3
-```
-
-> Use o método [ShellBot.ListUpdates](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#shellbotlistupdates) para obter os índices do array.
-
-
-> Nota: Por padrão somente as variáveis que possuem objetos atualizados são instanciadas.
+> Nota: Use essa opção para monitorar eventos, visualizar as variáveis utilizadas pela API e facilitar o desenvolvimento do bot em um cenário de teste.
 
 #### <a name="Update">Update</a>
 
