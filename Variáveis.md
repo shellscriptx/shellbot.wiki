@@ -80,13 +80,13 @@ message_photo_width = '90 320 800 1280'
 
 #### Exemplo:
 
-Obtendo as propriedades da imagem com menor dimensão.
+Obtendo as propriedades da imagem com a menor dimensão.
 
 ```
-echo ${message_photo_file_id[indice]} | cut -d' ' -f1     
-echo ${message_photo_file_size[indice]} | cut -d' ' -f1   
-echo ${message_photo_height[indice]} | cut -d' ' -f1      
-echo ${message_photo_width[indice]} | cut -d' ' -f1       
+echo $message_photo_file_id | cut -d' ' -f1     
+echo $message_photo_file_size | cut -d' ' -f1   
+echo $message_photo_height | cut -d' ' -f1      
+echo $message_photo_width | cut -d' ' -f1       
 ```
 saida:
 ```
