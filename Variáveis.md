@@ -56,6 +56,13 @@ echo ${message_text[2]}    # mensagem 3
 
 > Nota: Por padrão somente as variáveis que possuem objetos atualizados são instanciadas.
 
+### Array de Array
+
+Um **Array de Array** ou **Matriz multidimensional** é um array com duas ou mais dimensões contendo um conjunto de elementos. O Bash não oferece suporte a esse tipo de array, por essa razão os elementos são agrupados no mesmo índice da variável e separados pelo delimitador `' '` (espaço).
+
+#### Exemplo:
+`variavel[indice]='item1 item2 item3 item4'`
+
 ### Monitor
 
 Após a chamada do método [ShellBot.getUpdates](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#shellbotgetupdates) as atualizações disponíveis são lidas, os objetos da mensagem são tratados e as variáveis são carregadas na memória; Porém todo o processo ocorre em modo silencioso (não verboso). O modo **monitor** quando ativado exibe na saída padrão as variáveis inicializadas por mensagem e seus respectivos valores. Para ativar use o parâmetro `-m` ou `--monitor` no método [ShellBot.init](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#shellbotgetupdates).
