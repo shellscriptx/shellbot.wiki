@@ -61,7 +61,7 @@ echo ${message_text[2]}    # mensagem 3
 Um **Array de Array** ou **Matriz multidimensional** é um array com duas ou mais dimensões contendo um conjunto de elementos. O Bash não oferece suporte a esse tipo de array, por essa razão os elementos são agrupados no mesmo índice da variável e separados pelo delimitador `' '` (espaço).
 
 #### Exemplo:
-`variavel[indice]='item1 item2 item3 item4'`
+`variavel = 'item1 item2 item3 item4'`
 
 Nas variáveis a seguir estão armazenados um conjunto de elementos que representam as propriedades de um arquivo de imagem, são elas: `id file_size height width`. 
 ```
