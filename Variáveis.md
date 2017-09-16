@@ -63,6 +63,11 @@ Um **Array de Array** ou **Matriz multidimensional** é um array com duas ou mai
 #### Exemplo:
 `variavel[indice]='item1 item2 item3 item4'`
 
+```
+message_photo_file_id = 'AgADAQAD4KcxG0_l6UU3aWyr8ym5KhcT9y8ABLF5dSD8IsvVgMgAAgI AgADAQAD4KcxG0_l6UU3aWyr8ym5KhcT9y8ABIQ7q5EOmrnYgcgAAgI AgADAQAD4KcxG0_l6UU3aWyr8ym5KhcT9y8ABE86mx5aXfQwgsgAAgI AgADAQAD4KcxG0_l6UU3aWyr8ym5KhcT9y8ABPte4YhC8Fzwf8gAAgI'
+message_photo_file_size = '1478 21417 100945 222230'
+message_photo_height = '51 180 450 720'
+message_photo_width = '90 320 800 1280'
 ### Monitor
 
 Após a chamada do método [ShellBot.getUpdates](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#shellbotgetupdates) as atualizações disponíveis são lidas, os objetos da mensagem são tratados e as variáveis são carregadas na memória; Porém todo o processo ocorre em modo silencioso (não verboso). O modo **monitor** quando ativado exibe na saída padrão as variáveis inicializadas por mensagem e seus respectivos valores. Para ativar use o parâmetro `-m` ou `--monitor` no método [ShellBot.init](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#shellbotgetupdates).
