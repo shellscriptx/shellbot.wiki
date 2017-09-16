@@ -145,7 +145,14 @@ O código abaixo demonstra a criação de thread's e a forma como o bloco de ins
 ```
 #!/bin/bash
 
+# Importando API
 source ShellBot.sh
+
+# Token do bot
+bot_token='<TOKEN_AQUI>'
+
+# Inicializando o bot
+ShellBot.init --token "$bot_token"
 
 while :
 do
