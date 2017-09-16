@@ -133,7 +133,7 @@ message_from_language_code = 'pt-BR'
 message_from_username = 'x_SHAMAN_x'
 ```
 
-> Nota: Use essa opção para monitorar eventos, visualizar as variáveis utilizadas pela API e facilitar o desenvolvimento do bot em um cenário de teste.
+> Nota: Use essa opção para monitorar eventos, visualizar as variáveis inicializadas pela API e para facilitar o desenvolvimento do bot em um cenário de teste.
 
 #### <a name="Update">Update</a>
 
