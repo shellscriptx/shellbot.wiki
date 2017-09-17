@@ -1,1 +1,0 @@
-![ShellBot](https://github.com/shellscriptx/ShellBot/blob/master/ShellBot.png)
