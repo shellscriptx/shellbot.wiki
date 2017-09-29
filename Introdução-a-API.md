@@ -191,13 +191,15 @@ ShellBot.init --token <TOKEN_AQUI> --service --user <usuario>
 > Parâmetro `--user` é opcional.
 
 
-Salve as alterações e execute o script como root. O processo de criação e linkagem requer privilégios administrativos.
+Salve as alterações e execute o script como root. O processo de criação e linkagem requer privilégios administrativos. 
 ```
 $ sudo ./bot_script
 ```
+> Nota: Este procedimento deve ser realizado uma única vez.
+
 > Atenção: Certifique-se que o script não esteja em execução, caso contrário finalize o processo antes de continuar.  
 
-Se o procedimento tiver êxito, será exibida a seguinte saída:
+Se o processo tiver êxito será exibido as informações abaixo, caso contrário uma mensagem de erro é retornada.
 
 ```
 $ sudo ./bot_script.sh
