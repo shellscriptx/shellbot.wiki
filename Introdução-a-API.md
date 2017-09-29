@@ -170,3 +170,65 @@ do
 done
 ```
 > Nota: Remova o operador `&` se deseja que as requisições sejam tratadas em fila (uma por vez).
+
+#### Bot Unit Service (systemd)
+
+systemd é um sistema de init usado em distribuições Linux para inicializar o espaço do usuário e gerenciar todos os processos. Utilizando o parâmetro `-s, --service` na chamada do método [ShellBot.init](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#init), permite ao usuário criar um Bot Unit Service para gerenciamento posterior do processo via `systemd`, por meio de uma interface simples (CLI) e com inúmeros recursos.
+
+##### Criando serviço.
+
+O procedimento de criação é relativamente simples e rápido. Primeiro é necessário acrescentar o parâmetro `-s` ou `--service` ao método [ShellBot.init](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#init) declarado em seu script. Veja o exemplo abaixo:
+
+```
+#!/bin/bash
+# bot_script
+...
+
+ShellBot.init --token <TOKEN_AQUI> --service
+
+...
+```
+> O parâmetro não requer argumentos.
+
+Salve as alterações e execute o script como root. O processo de criação e linkagem do serviço requer privilégios administrativos.
+```
+$ sudo ./bot_script
+```
+
+Se o procedimento tiver êxito, será exibida a seguinte saída:
+
+```
+$ sudo ./bot_script.sh
+bot_script.service foi criado com sucesso !!
+Habilitando...[OK]
+Iniciando...[OK]
+● bot_script.service - bot_script.sh - (SHELLBOT)
+   Loaded: loaded (/lib/systemd/system/bot_script.service; enabled; vendor preset: enabled)
+   Active: active (running) since Thu 2017-09-28 23:53:17 -03; 21ms ago
+ Main PID: 8816 (bash)
+    Tasks: 7 (limit: 4915)
+   CGroup: /system.slice/bot_script.service
+           ├─8816 /bin/bash bot_script.sh
+           └─8827 curl --silent --request GET https://api.telegram.org/bot123456789:XXXXXXXXXXXX-XXXXXXXXXXXXXXXXXXXXXXX
+
+set 28 23:53:17 doom systemd[1]: Started bot_script.sh - (SHELLBOT).
+
+Uso: sudo systemctl bot_script.service {start|stop|restart|reload|status}
+```
+
+A partir de agora o Bot possui um Unit Service que está rodando em background e qualquer chamada ao mesmo deverá ser realizada via `systemd` com a seguinte sintaxe: 
+
+```
+$ sudo systemctl <comando> <nome.service>
+```
+
+Comando|Descrição
+-------|---------
+status|Exibe o status do serviço.
+stop|Interrompe a execução do serviço.
+start|Inicia o serviço.
+restart|Reinicia o serviço.
+enable|Habilita serviço na inicialização.
+disable|Desativa serviço.
+
+Para mais informações consulte a documentação do comando.
