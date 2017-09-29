@@ -190,7 +190,7 @@ ShellBot.init --token <TOKEN_AQUI> --service
 ```
 > O parâmetro não requer argumentos.
 
-Salve as alterações e execute o script como root. O processo de criação e linkagem do serviço requer privilégios administrativos.
+Salve as alterações e execute o script como root. O processo de criação e linkagem requer privilégios administrativos.
 ```
 $ sudo ./bot_script
 ```
@@ -215,8 +215,9 @@ set 28 23:53:17 doom systemd[1]: Started bot_script.sh - (SHELLBOT).
 
 Uso: sudo systemctl bot_script.service {start|stop|restart|reload|status}
 ```
-
-A partir de agora o Bot possui um Unit Service que está rodando em background e qualquer chamada ao mesmo deverá ser realizada via `systemd` com a seguinte sintaxe: 
+> Nota: Após a criação o parâmetro `[-s, --service]` e `[-u, --user]` são removidos automaticamente do script.
+ 
+A partir de agora o Bot possui um Unit Service rodando em background e qualquer chamada ao mesmo deverá ser realizada via `systemd` com a seguinte sintaxe: 
 
 ```
 $ sudo systemctl <comando> <nome.service>
@@ -228,7 +229,7 @@ status|Exibe o status do serviço.
 stop|Interrompe a execução do serviço.
 start|Inicia o serviço.
 restart|Reinicia o serviço.
-enable|Habilita serviço na inicialização.
-disable|Desativa serviço.
+enable|Habilita o serviço na inicialização.
+disable|Desativa o serviço.
 
 Para mais informações consulte a documentação do comando.
