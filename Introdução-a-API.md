@@ -233,4 +233,4 @@ restart|Reinicia o serviço.
 enable|Habilita o serviço na inicialização.
 disable|Desativa o serviço.
 
-Para mais informações consulte a documentação do comando.
+Para mais informações consulte a documentação do comando `man systemctl`.
