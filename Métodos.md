@@ -16,11 +16,14 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -t, --token <_token_>|String|Sim|Especificar a  chave única de autenticação (TOKEN)
 -m, --monitor|nenhum|Não|Ativa o modo monitor do bot. Utilize esse parâmetro para exibir no prompt os eventos do chat, tais como: comandos, mensagens e inicialização de variáveis. Para mensagens é necessário que o bot seja administrador do chat.
 -f, --flush|nenhum|Nâo|Limpa a lista offset de atualizações do bot. Se houver registros é retornado o `flush_first_id` e `flush_last_id` da lista. Caso contrário seus valores serão iguais a 0 (zero). Quaisquer chamadas, eventos e requisições realizadas serão ignoradas durante o processo de inicialização. Os registros poderão ser recuperados informando o código de deslocamento negativo. Veja: [ShellBot.getUpdates](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#getUpdates) para mais informações.
+-s, --service|nenhum|Nâo|Cria um **Bot Unit Service** no sistema de gerenciamento de processos `systemd` (Nota: requer privilégios de root). Realiza uma chamada em background e habilita o bot na inicialização do sistema. O parâmetro é obrigatório somente se opção `-u, --user` for informada.
+-u, --user <_usuario_>|string|Não|Define o usuário sob o qual a instância do serviço irá executar. Se o parâmetro for omitido, o usuário atual do sistema será utilizado.
 
 #### Retorno
 `bot_id|bot_username|bot_first_name|flush_first_id|flush_last_id`
 
 > Cada bot criado recebe sua chave única de autenticação (TOKEN) para obter privilégios no momento de invocar seus métodos.
+> systemd é um sistema de init usado em distribuições Linux para inicializar o espaço do usuário e gerenciar todos os processos.
 
 ## <a name="token">ShellBot.token</a>
 
