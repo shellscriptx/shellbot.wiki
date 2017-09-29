@@ -195,6 +195,7 @@ Salve as alterações e execute o script como root. O processo de criação e li
 ```
 $ sudo ./bot_script
 ```
+> Atenção: Certifique-se que o script não esteja em execução, caso contrário finalize o processo antes de continuar.  
 
 Se o procedimento tiver êxito, será exibida a seguinte saída:
 
