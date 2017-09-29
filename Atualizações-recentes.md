@@ -3,7 +3,7 @@
 #### Versão 5.0
 
 * Novo parâmetro:
-    * Foi adicionado ao método [ShellBot.init](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#init) os parâmetros `[-s, --service]` e `[-u, --user]`, permitindo ao usuário criar um **Bot Unit Service** para gerenciamento do processo via systemd.
+    * Foi adicionado ao método [ShellBot.init](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#init) os parâmetros `[-s, --service]` e `[-u, --user]`, que permite o usuário criar um **Bot Unit Service** para gerenciamento do processo via systemd.
 
 #### 30 de Agosto de 2017
 
