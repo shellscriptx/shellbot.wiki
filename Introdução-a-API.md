@@ -184,11 +184,12 @@ O procedimento de criação é relativamente simples e rápido. Primeiro é nece
 # bot_script
 ...
 
-ShellBot.init --token <TOKEN_AQUI> --service
+ShellBot.init --token <TOKEN_AQUI> --service --user <usuario>
 
 ...
 ```
-> O parâmetro não requer argumentos.
+> Parâmetro `--user` é opcional.
+
 
 Salve as alterações e execute o script como root. O processo de criação e linkagem requer privilégios administrativos.
 ```
