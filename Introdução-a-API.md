@@ -173,7 +173,7 @@ done
 
 #### Bot Unit Service (systemd)
 
-systemd é um sistema de init usado em distribuições Linux para inicializar o espaço do usuário e gerenciar todos os processos. Utilizando o parâmetro `-s, --service` na chamada do método [ShellBot.init](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#init), permite ao usuário criar um Bot Unit Service para gerenciamento posterior do processo via `systemd`, por meio de uma interface simples (CLI) e com inúmeros recursos.
+systemd é um sistema de init usado em distribuições Linux para inicializar o espaço do usuário e gerenciar todos os processos. Utilizando o parâmetro `-s, --service` na chamada do método [ShellBot.init](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#init), permite ao usuário criar um Bot Unit Service para gerenciamento posterior do processo via `systemd`.
 
 ##### Criando serviço.
 
