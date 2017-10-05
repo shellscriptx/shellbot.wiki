@@ -419,7 +419,7 @@ ShellBot.sendChatAction --chat_id identificador --action acao
 Parâmetro|Tipo|Obrigatório|Descrição
 --------------|--------|-------|---------
 -c, --chat_id <_identificador_>|Integer ou String|Sim|Identificador exclusivo para o chat de destino ou nome de usuário do canal de destino (no formato @channelusername)
--a, --action <_acao_>|String|Sim|Tipo da ação para retorno. Escolha uma, dependendo sobre qual tipo de ação será enviada ao usuário. **Mensagens**: _typing_, **Fotos**: _upload_photos_, **Videos**: _record_video_ ou _upload_video_, **Audio**: _record_audio_ ou _upload_audio_, **Documentos**: _upload_document_, **Localização**: _find_location_
+-a, --action <_acao_>|String|Sim|Tipo da ação para retorno. Escolha uma, dependendo sobre qual tipo de ação será enviada ao usuário: `typing`, `upload_photo`, `record_video`, `upload_video`, `record_audio`, `upload_audio`, `upload_document`, `find_location`, `record_video_note` ou `upload_video_note`.
 
 > * Indentificador precisa ser  _id_,  _@usuario_, _@grupo_ ou _@canal_ válido.
 
