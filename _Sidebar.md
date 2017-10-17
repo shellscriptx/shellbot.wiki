@@ -102,4 +102,8 @@
     * [ShellBot.setStickerPositionInSet](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#setStickerPositionInSet)
     * [ShellBot.deleteStickerFromSet](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#deleteStickerFromSet)
     * [ShellBot.downloadFile](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#downloadFile)
+    * [ShellBot.editMessageLiveLocation](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#editMessageLiveLocation)
+    * [ShellBot.stopMessageLiveLocation](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#stopMessageLiveLocation)
+    * [ShellBot.setChatStickerSet](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#setChatStickerSet)
+    * [ShellBot.deleteChatStickerSet](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#deleteChatStickerSet)
     * [ShellBot.getUpdates](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#getUpdates)
