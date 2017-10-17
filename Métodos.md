@@ -1225,5 +1225,79 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -f, --file_id <_identificador_>|String|Sim|Identificador exclusivo do arquivo.
 -d, --dir <_destino_>|String|Sim|Diretório destino onde será salvo o arquivo.
 
-#### Retorno:
-`file_id|file_size|dir/file_name`
+**Retorno:** `file_id|file_size|dir/file_name`
+
+## <a name="editMessageLiveLocation">ShellBot.editMessageLiveLocation</a>
+
+Use este método para editar mensagens de localização ao vivo enviadas pelo bot ou através do bot. Uma localização pode ser editada até o seu período de vida expirar ou a edição é explicitamente desabilitada por uma chamada ao método stopMessageLiveLocation. Se a mensagem foi enviada pelo bot, com sucesso a Mensagem enviada é retornada, caso contrário true é retornado.
+
+#### Uso:
+```
+ShellBot.editMessageLiveLocation --chat_id <identificador> --message_id <identificador> --latitude <coordenada> --longitude <coordenada> ...
+```
+> São mencionados acima somente os parâmetros obrigatórios da função.
+
+#### Parâmetros:
+Parâmetro|Tipo|Obrigatório|Descrição
+--------------|--------|-------|---------
+-c, --chat_id <_identificador_>|integer ou string|Não|Obrigatório se inline_message_id não for especificado. Identificador exclusivo para o bate-papo de destino ou nome de usuário do canal de destino (no formato @channelusername)
+-m, --message_id <_identificador_>|integer|Não|Obrigatório se inline_message_id não for especificado. Identificador da mensagem enviada.
+-i, --inline_message_id <_identificador_>|string|Não|Obrigatório se chat_id e message_id não forem especificados. Identificador da mensagem em linha.
+-l, --latitude <_coordenada_>|float|Sim|Latitude da nova localização.
+-g, --longitude <_coordenada_>|float|Sim|Longitude da nova localização.
+-k, --reply_markup <_teclado_>|[InlineKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#InlineKeyboardMarkup)|Não|Um objeto serializado em JSON para um novo teclado em linha.
+
+**Retorno:** [Message](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#Message)
+
+## <a name="stopMessageLiveLocation">ShellBot.stopMessageLiveLocation</a>
+
+Use este método para parar de atualizar uma mensagem de localização ao vivo enviada pelo bot ou pelo bot antes que expire o live_period. Se a mensagem foi enviada pelo bot, com sucesso a Mensagem enviada é retornada, caso contrário true é retornado.
+
+#### Uso:
+```
+ShellBot.stopMessageLiveLocation --chat_id <identificador> --message_id <identificador> ...
+```
+> São mencionados acima somente os parâmetros obrigatórios da função.
+
+#### Parâmetros:
+Parâmetro|Tipo|Obrigatório|Descrição
+--------------|--------|-------|---------
+-c, --chat_id <_identificador_>|integer ou string|Não|Obrigatório se inline_message_id não for especificado. Identificador exclusivo para o bate-papo de destino ou nome de usuário do canal de destino (no formato @channelusername)
+-m, --message_id <_identificador_>|integer|Não|Obrigatório se inline_message_id não for especificado. Identificador da mensagem enviada.
+-i, --inline_message_id <_identificador_>|string|Não|Obrigatório se chat_id e message_id não forem especificados. Identificador da mensagem em linha.
+-k, --reply_markup <_teclado_>|[InlineKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#InlineKeyboardMarkup)|Não|Um objeto serializado em JSON para um novo teclado em linha.
+
+**Retorno:** [Message](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#Message)
+
+## <a name="setChatStickerSet">ShellBot.setChatStickerSet</a>
+
+Use este método para definir um novo grupo de etiqueta definido para um supergrupo. O bot deve ser um administrador no chat para que isso funcione e deve ter os direitos de administrador apropriados. Use o campo can_set_sticker_set opcionalmente devolvido em pedidos de getChat para verificar se o bot pode usar esse método. Retorna true no sucesso.
+
+#### Uso:
+```
+ShellBot.setChatStickerSet --chat_id <identificador> --sticker_set_name <indentificador> 
+```
+
+#### Parâmetros:
+Parâmetro|Tipo|Obrigatório|Descrição
+--------------|--------|-------|---------
+-c, --chat_id <_identificador_>|integer ou string|Sim|Obrigatório se inline_message_id não for especificado. Identificador exclusivo para o bate-papo de destino ou nome de usuário do canal de destino (no formato @channelusername)
+-s, --sticker_set_name <_identificador_>|string|Sim|Nome do conjunto de adesivos a ser configurado como conjunto de adesivos de grupo.
+
+**Retorno:** `true ou false`
+
+## <a name="deleteChatStickerSet">ShellBot.deleteChatStickerSet</a>
+
+Use este método para excluir um conjunto de adesivos de grupo de um supergrupo. O bot deve ser um administrador no chat para que isso funcione e deve ter os direitos de administrador apropriados. Use o campo can_set_sticker_set opcionalmente devolvido em pedidos de getChat para verificar se o bot pode usar esse método. Retorna true no sucesso.
+
+#### Uso:
+```
+ShellBot.deleteChatStickerSet --chat_id <identificador>
+```
+
+#### Parâmetros:
+Parâmetro|Tipo|Obrigatório|Descrição
+--------------|--------|-------|---------
+-c, --chat_id <_identificador_>|integer ou string|Sim|Obrigatório se inline_message_id não for especificado. Identificador exclusivo para o bate-papo de destino ou nome de usuário do canal de destino (no formato @channelusername)
+
+**Retorno:** `true ou false`
