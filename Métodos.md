@@ -352,6 +352,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -c, --chat_id <_identificador_>|Integer ou String|Sim|Identificador exclusivo para o chat de destino ou nome de usuário do canal de destino (no formato @channelusername)
 -l, --latitude <_latitude_>|Float|Sim|Latitude da localização (_float_).
 -g, --longitude <_longitude_>|Float|Sim|Longitude da localização (_float_).
+-p, --live_period <_tempo_>|Integer|Não|Período em segundos para o qual a localização será atualizada. Localizações ao vivo deve estar entre 60 e 86400.
 -n, --disable_notification <_status_>|Boolean|Não|Envia a mensagem silenciosamente. Os usuários do iOS não receberão uma notificação, os usuários do Android receberão uma notificação sem som (_true_ ou _false_).
 -r, --reply_to_message_id <_identificador_>|Integer|Não|Se a mensagem for uma resposta, informar o _identificador_ da mensagem original.
 -k, --reply_markup <_teclado_>|ReplyKeyboardMarkup|Nâo|Interface do teclado personalizada. (Veja: <a href="#ReplyKeyboardMarkup">ShellBot.ReplyKeyboardMarkup</a>)
