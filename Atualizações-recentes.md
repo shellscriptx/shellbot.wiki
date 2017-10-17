@@ -1,3 +1,15 @@
+#### 17 de Outubro de 2017
+
+#### Versão 5.1
+* Os bots podem enviar e receber localizações ao vivo e um novo campo `live_period` foi adicionado ao método [ShellBot.sendLocation](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#sendLocation).
+* Foi adicionados dois métodos para gerenciamento de localizações enviadas.
+    * [ShellBot.editMessageLiveLocation](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#editMessageLiveLocation) 
+    * [ShellBot.stopMessageLiveLocation](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#stopMessageLiveLocation)
+* A solicitação [ShellBot.getChat](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#getChat) agora retorna o conjunto de adesivos do grupo para supergrupos, se disponível. Os Bots agora recebem entidades de legendas de mídia no novo campo `caption_entities` no objeto [Message](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#Message).
+* Novos métodos para gerenciar conjuntos de adesivos em super grupos, bem como objetos necessários para bots inline.
+    * [ShellBot.setChatStickerSet](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#setChatStickerSet)
+    * [ShellBot.deleteChatStickerSet](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#deleteChatStickerSet)
+
 #### 28 de Setembro de 2017
 
 #### Versão 5.0
