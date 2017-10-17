@@ -1245,7 +1245,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -i, --inline_message_id <_identificador_>|string|Não|Obrigatório se chat_id e message_id não forem especificados. Identificador da mensagem em linha.
 -l, --latitude <_coordenada_>|float|Sim|Latitude da nova localização.
 -g, --longitude <_coordenada_>|float|Sim|Longitude da nova localização.
--k, --reply_markup <_teclado_>|[InlineKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#InlineKeyboardMarkup)|Não|Um objeto serializado em JSON para um novo teclado em linha.
+-r, --reply_markup <_teclado_>|[InlineKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#InlineKeyboardMarkup)|Não|Um objeto serializado em JSON para um novo teclado em linha.
 
 **Retorno:** [Message](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#Message)
 
@@ -1265,7 +1265,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -c, --chat_id <_identificador_>|integer ou string|Não|Obrigatório se inline_message_id não for especificado. Identificador exclusivo para o bate-papo de destino ou nome de usuário do canal de destino (no formato @channelusername)
 -m, --message_id <_identificador_>|integer|Não|Obrigatório se inline_message_id não for especificado. Identificador da mensagem enviada.
 -i, --inline_message_id <_identificador_>|string|Não|Obrigatório se chat_id e message_id não forem especificados. Identificador da mensagem em linha.
--k, --reply_markup <_teclado_>|[InlineKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#InlineKeyboardMarkup)|Não|Um objeto serializado em JSON para um novo teclado em linha.
+-r, --reply_markup <_teclado_>|[InlineKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#InlineKeyboardMarkup)|Não|Um objeto serializado em JSON para um novo teclado em linha.
 
 **Retorno:** [Message](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#Message)
 
