@@ -1,7 +1,7 @@
 #### 10 de Novembro de 2017
 
 #### Versão 5.2
-* Correção do método [ShellBot.downloadFile](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#downloadFile) para baixar arquivos sem extensão nos servidores do Telegram.
+* Correção do método [ShellBot.downloadFile](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#downloadFile) para baixar arquivos sem extensão dos servidores do Telegram.
 
 #### 17 de Outubro de 2017
 
