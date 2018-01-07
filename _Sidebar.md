@@ -106,4 +106,7 @@
     * [ShellBot.stopMessageLiveLocation](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#stopMessageLiveLocation)
     * [ShellBot.setChatStickerSet](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#setChatStickerSet)
     * [ShellBot.deleteChatStickerSet](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#deleteChatStickerSet)
+    * [ShellBot.sendMediaGroup](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#sendMediaGroup)
+    * [ShellBot.inputMediaPhoto](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#inputMediaPhoto)
+    * [ShellBot.inputMediaVideo](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#inputMediaVideo)
     * [ShellBot.getUpdates](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#getUpdates)
