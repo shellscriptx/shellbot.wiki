@@ -1316,13 +1316,45 @@ ShellBot.sendMediaGroup --chat_id <identificador> --media <midias> ...
 Parâmetro|Tipo|Obrigatório|Descrição
 --------------|--------|-------|---------
 -c, --chat_id <_identificador_>|integer ou string|Sim|Identificador exclusivo para o bate-papo de destino ou nome de usuário do canal de destino (no formato @channelusername)
--m, --media <_midias_>|Array de InputMedia|Sim|Uma matriz serializada em JSON descrevendo fotos e vídeos a serem enviados deve incluir 2-10 itens.
--n, --disable_notification <_true ou false_>|Boolean|Não|Envia as mensagens silenciosamente. Os usuários receberão uma notificação sem som.
--r, --reply_to_message_id <_identificador_>|Integer|Nâo|Se as mensagens forem uma resposta, ID da mensagem original.
+-m, --media <_midias_>|Array InputMedia|Sim|Uma matriz serializada em JSON descrevendo fotos e vídeos a serem enviados deve incluir 2-10 itens.
+-n, --disable_notification <_true ou false_>|boolean|Não|Envia as mensagens silenciosamente. Os usuários receberão uma notificação sem som.
+-r, --reply_to_message_id <_identificador_>|integer|Nâo|Se as mensagens forem uma resposta, ID da mensagem original.
 
-**Retorno:** `Array message`
+**Retorno:** Array [Message](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#Message)
 
+## <a name="inputMediaPhoto">ShellBot.inputMediaPhoto</a>
 
+Use este método para criar um Array InputMedia com a estrutura de informações da foto a ser anexada. 
 
+#### Uso:
+```
+ShellBot.inputMediaPhoto --album <identificador> --media <midia> ...
+```
+
+#### Parâmetros:
+Parâmetro|Tipo|Obrigatório|Descrição
+--------------|--------|-------|---------
+-a, --album <_identificador_>|variável|Sim|Nome de uma variável válida previamente inicializada. A estrutura contendo as informações dos elementos são anexados na variável especificada.
+-m, --media <_midia_>|string|Sim|Arquivo para enviar. Passe um file_id para enviar um arquivo que existe nos servidores Telegram (recomendado), passe um URL HTTP para Telegram para obter um arquivo da Internet ou passe "attach://<file_attach_name>" para carregar um novo usando multipart/form-data em <file_attach_name>.
+-c, --caption <_legenda_>|string|Não|Legenda da foto a enviar, 0 a 200 caracteres.
+
+## <a name="inputMediaVideo">ShellBot.inputMediaVideo</a>
+
+Use este método para criar um Array InputMedia com a estrutura de informações do vídeo a ser anexado. 
+
+#### Uso:
+```
+ShellBot.inputMediaVideo --album <identificador> --media <midia> ...
+```
+
+#### Parâmetros:
+Parâmetro|Tipo|Obrigatório|Descrição
+--------------|--------|-------|---------
+-a, --album <_identificador_>|variável|Sim|Nome de uma variável válida previamente inicializada. A estrutura contendo as informações dos elementos são anexados na variável especificada.
+-m, --media <_midia_>|string|Sim|Arquivo para enviar. Passe um file_id para enviar um arquivo que existe nos servidores Telegram (recomendado), passe um URL HTTP para Telegram para obter um arquivo da Internet ou passe "attach://<file_attach_name>" para carregar um novo usando multipart/form-data em <file_attach_name>.
+-c, --caption <_legenda_>|string|Não|Legenda do vídeo a enviar, 0 a 200 caracteres.
+-w, --width <_largura_>|integer|Nâo|Largura do vídeo.
+-h, --height <_altura_>|integer|Não|Altura do vídeo.
+-d, --duration <_tempo_>|integer|Não|Duração do vídeo.
 
 
