@@ -1,3 +1,11 @@
+#### 7 de Janeiro de 2018
+
+#### Versão 5.3
+* Novo método adicionado [ShellBot.sendMediaGroup](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#sendMediaGroup) para envio de fotos e vídeos com suporte a álbum.
+* Novo objeto Array InputMedia para suportar o novo recurso de álbum e dois métodos para criação do mesmo: [ShellBot.inputMediaPhoto](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#inputMediaPhoto) e [ShellBot.inputMediaVideo](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#inputMediaVideo).
+* Correção do método [ShellBot.first_name](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#first_name).
+    * O método agora retorna 'null' se o primeiro nome do bot não estiver definido.
+
 #### 10 de Novembro de 2017
 
 #### Versão 5.2
