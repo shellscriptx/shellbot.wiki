@@ -1302,3 +1302,27 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -c, --chat_id <_identificador_>|integer ou string|Sim|Obrigatório se inline_message_id não for especificado. Identificador exclusivo para o bate-papo de destino ou nome de usuário do canal de destino (no formato @channelusername)
 
 **Retorno:** `true ou false`
+
+## <a name="sendMediaGroup">ShellBot.sendMediaGroup</a>
+
+Use este método para enviar um grupo de fotos ou vídeos como um álbum. No sucesso uma matriz das Mensagens enviadas é retornada.
+
+#### Uso:
+```
+ShellBot.sendMediaGroup --chat_id <identificador> --media <midias> ...
+```
+
+#### Parâmetros:
+Parâmetro|Tipo|Obrigatório|Descrição
+--------------|--------|-------|---------
+-c, --chat_id <_identificador_>|integer ou string|Sim|Identificador exclusivo para o bate-papo de destino ou nome de usuário do canal de destino (no formato @channelusername)
+-m, --media <_midias_>|Array de InputMedia|Sim|Uma matriz serializada em JSON descrevendo fotos e vídeos a serem enviados deve incluir 2-10 itens.
+-n, --disable_notification <_true ou false_>|Boolean|Não|Envia as mensagens silenciosamente. Os usuários receberão uma notificação sem som.
+-r, --reply_to_message_id <_identificador_>|Integer|Nâo|Se as mensagens forem uma resposta, ID da mensagem original.
+
+**Retorno:** `Array message`
+
+
+
+
+
