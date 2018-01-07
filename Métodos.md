@@ -1305,7 +1305,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 
 ## <a name="sendMediaGroup">ShellBot.sendMediaGroup</a>
 
-Use este método para enviar um grupo de fotos ou vídeos como um álbum. No sucesso uma matriz das Mensagens enviadas é retornada.
+Use este método para enviar um grupo de fotos ou vídeos como um álbum. No sucesso uma matriz [Message](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#Message) enviadas é retornada.
 
 #### Uso:
 ```
