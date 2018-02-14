@@ -1,3 +1,10 @@
+#### 8 de Fevereiro de 2018
+
+#### Versão 5.3.1
+
+* Atualização de correção
+    * Corrigido o erro na atualização dos elementos da lista `offset` que gerava requisições ininterruptas.
+
 #### 7 de Janeiro de 2018
 
 #### Versão 5.3
