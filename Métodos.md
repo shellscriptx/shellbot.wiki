@@ -283,6 +283,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -w, --width|Integer|Não|Largura do video.
 -h, --height|Integer|Não|Altura do video.
 -t, --caption <_texto_>|String|Não|Insere texto abaixo do video enviado (Máx: 200 caracteres).
+-s, --supports_streaming|Boolean|Não|Se o video tem suporte a streaming.|
 -n, --disable_notification <_status_>|Boolean|Não|Envia a mensagem silenciosamente. Os usuários do iOS não receberão uma notificação, os usuários do Android receberão uma notificação sem som (_true_ ou _false_).
 -r, --reply_to_message_id <_identificador_>|Integer|Não|Se a mensagem for uma resposta, informar o _identificador_ da mensagem original.
 -k, --reply_markup <_teclado_>|ReplyKeyboardMarkup|Nâo|Interface do teclado personalizada. (Veja: <a href="#ReplyKeyboardMarkup">ShellBot.ReplyKeyboardMarkup</a>)
@@ -1356,5 +1357,6 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -w, --width <_largura_>|integer|Nâo|Largura do vídeo.
 -h, --height <_altura_>|integer|Não|Altura do vídeo.
 -d, --duration <_tempo_>|integer|Não|Duração do vídeo.
+-s, --supports_streaming|Boolean|Não|Se o vídeo tem suporte a streaming.|
 
 
