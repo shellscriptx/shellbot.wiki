@@ -1,3 +1,10 @@
+#### 4 de Março de 2018
+
+#### Versão 5.4
+
+* Novo parâmetro
+    * Adicionado novo parâmetro `-s, --supports_streaming` nos métodos [ShellBot.sendVideo](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#sendVideo) e [ShellBot.inputMediaVideo](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#inputMediaVideo).
+
 #### 8 de Fevereiro de 2018
 
 #### Versão 5.3.1
