@@ -476,7 +476,7 @@ Edita somente mensagem enviada do tipo teclado (ReplyKeyboardMarkup).
 
 #### Uso:
 ```
-ShellBot.editMessageKeyboardMarkup --chat_id identificador --message_id identificador --reply_markup teclado ...
+ShellBot.editMessageReplyMarkup --chat_id identificador --message_id identificador --reply_markup teclado ...
 ```
 
 #### Parâmetros:
