@@ -25,7 +25,7 @@ Certifique-se que o bot foi inicializado corretamente consultando suas informaç
 ```
 status|id|username|first_name
 ```
-> Nota: Os valores são seprados pelo delimitador '|' PIPE.
+> Nota: Os valores são separados pelo delimitador especificado.
 
 #### Delimitador 
 
@@ -100,7 +100,8 @@ Enviando mensagem.
 source ShellBot.sh
 
 # Inicializando
-ShellBot.init --token <TOKEN> --return <TIPOS>
+# TIPO: json, value ou map
+ShellBot.init --token <TOKEN> --return <TIPO>
 
 # Enviando mensagem
 ShellBot.sendMessage --chat_id 999999 --text 'mensagem de teste'
