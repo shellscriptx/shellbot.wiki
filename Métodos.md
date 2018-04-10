@@ -1268,7 +1268,7 @@ ShellBot.downloadFile --path_remote <caminho> --dir <destino>
 #### Parâmetros:
 Parâmetro|Tipo|Obrigatório|Descrição
 --------------|--------|-------|---------
--f, --path_remote <_caminho_>|String|Sim|Caminho do arquivo contido nos servidores do Telegram. Veja: [ShellBot.getFile](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#getFile)|
+-f, --file_path <_caminho_>|String|Sim|Caminho do arquivo contido nos servidores do Telegram. Veja: [ShellBot.getFile](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#getFile)|
 -d, --dir <_destino_>|String|Sim|Diretório destino onde será salvo o arquivo.|
 
 ## <a name="editMessageLiveLocation">ShellBot.editMessageLiveLocation</a>
