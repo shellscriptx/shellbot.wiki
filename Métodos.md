@@ -23,6 +23,9 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -o, --log_format <_formato_>|String|Não|Formato padrão de saída do log. Veja: [flags de expansão](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#flags-de-expans%C3%A3o)|
 -d, --delimiter <_delimitador_>|String|Nâo|Define o delimitador padrão utilizado pela API para intercalação dos valores. (padrão: '|')|
 
+
+> Cada bot criado recebe sua chave única de autenticação (TOKEN) para obter privilégios no momento de invocar seus métodos.
+
 > Se o arquivo de log for especificado e o formato de saída for omitido, assume o padrão: `%(%d/%m/%Y %H:%M:%S)T: {BASENAME}: {BOT_USERNAME}: {UPDATE_ID}: {METHOD}: {FROM_USERNAME}: {MESSAGE_TEXT}`
 
 #### Tipos de retorno
@@ -65,12 +68,6 @@ A flag de expansão é um identificador único cujo valor dinâmico referente é
 |{RETURN}|Retorno do método.|
 |{BASENAME}|Nome base do script.|
 |%(FMT)T|Gera a string de data e hora resultante do uso do **FMT** como um formato string para **strftime**. ( "Hora atual: %(%H:%M)T"  =>  "Hora atual: 12:30" )|
-
-#### Retorno
-`status|bot_id|bot_username|bot_first_name|flush_first_id|flush_last_id`
-
-> Cada bot criado recebe sua chave única de autenticação (TOKEN) para obter privilégios no momento de invocar seus métodos.
-> systemd é um sistema de init usado em distribuições Linux para inicializar o espaço do usuário e gerenciar todos os processos.
 
 ## <a name="token">ShellBot.token</a>
 
