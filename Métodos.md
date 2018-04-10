@@ -22,7 +22,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -o, --log_format <_formato_>|String|Não|Formato padrão de saída do log. Suporta flags de expansão. veja: flags 
 -d, --delimiter <_delimitador_>|String|Nâo|Define o delimitador padrão utilizado pela API para intercalação dos valores. (padrão: '|')|
 
-> Se o arquivo de log for especificado e o formato de saída for omitido, assume o formato padrão: `%(%d/%m/%Y %H:%M:%S)T: {BASENAME}: {BOT_USERNAME}: {UPDATE_ID}: {METHOD}: {FROM_USERNAME}: {MESSAGE_TEXT}`
+> Se o arquivo de log for especificado e o formato de saída for omitido, assume o padrão: `%(%d/%m/%Y %H:%M:%S)T: {BASENAME}: {BOT_USERNAME}: {UPDATE_ID}: {METHOD}: {FROM_USERNAME}: {MESSAGE_TEXT}`
 
 #### Flags de expansão
 
