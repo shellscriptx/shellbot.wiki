@@ -41,7 +41,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 |{CHAT_TYPE}|Tipo do chat. (private, group, supergroup or channel)|
 |{MESSAGE_DATE}|Data em que a mensagem foi enviada no horário do Unix.|
 |{ENTITIES_TYPE}|Tipo da entidade. (mention, hashtag, bot_command, url, email, bold (bold text), italic (italic text), code, pre, text_link, text_mention)|
-|{BOT_TOKEN}|Hash exclusivo do bot.|
+|{BOT_TOKEN}|Chave única de autenticação.|
 |{BOT_ID}|Identificador exclusivo do bot.|
 |{BOT_FIRST_NAME}|Primeiro nome do bot.|
 |{BOT_USERNAME}|Nome do usuário do bot.|
