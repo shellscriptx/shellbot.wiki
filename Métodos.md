@@ -20,7 +20,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -u, --user <_usuario_>|string|Não|Define o usuário sob o qual a instância do serviço irá executar. Se o parâmetro for omitido, o usuário atual do sistema será utilizado.|
 -r, --return <_tipo_>|String|Nâo|Tipo do dado retornado pelos métodos exceto `ShellBot.getUpdates`. Tipos: (`json`, `map` ou `value`). Veja: Tipos de retorno|
 -l, --log_file <_arquivo_>|string|Nâo|Caminho completo do arquivo de log a ser gerado.|
--o, --log_format <_formato_>|String|Não|Formato padrão de saída do log. Suporta flags de expansão. veja: flags|
+-o, --log_format <_formato_>|String|Não|Formato padrão de saída do log. Suporta flags de expansão. veja: [flags](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#flags-de-expans%C3%A3o)|
 -d, --delimiter <_delimitador_>|String|Nâo|Define o delimitador padrão utilizado pela API para intercalação dos valores. (padrão: '|')|
 
 > Se o arquivo de log for especificado e o formato de saída for omitido, assume o padrão: `%(%d/%m/%Y %H:%M:%S)T: {BASENAME}: {BOT_USERNAME}: {UPDATE_ID}: {METHOD}: {FROM_USERNAME}: {MESSAGE_TEXT}`
