@@ -238,7 +238,7 @@ systemd é um sistema de init usado em distribuições Linux para inicializar o 
 
 O procedimento de criação é relativamente simples e rápido. Primeiro é necessário acrescentar o parâmetro `-s` ou `--service` ao método [ShellBot.init](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#init) declarado em seu script. Veja o exemplo abaixo:
 
-```
+```bash
 #!/bin/bash
 # bot_script
 ...
@@ -251,7 +251,7 @@ ShellBot.init --token <TOKEN_AQUI> --service --user <usuario>
 
 
 Salve as alterações e execute o script como root. O processo de criação e linkagem requer privilégios administrativos. 
-```
+```bash
 $ sudo ./bot_script
 ```
 > Nota: Este procedimento deve ser realizado uma única vez.
@@ -260,7 +260,7 @@ $ sudo ./bot_script
 
 Se o processo tiver êxito será exibido as informações abaixo, caso contrário uma mensagem de erro é retornada.
 
-```
+```bash
 $ sudo ./bot_script.sh
 bot_script.service foi criado com sucesso !!
 Habilitando...[OK]
