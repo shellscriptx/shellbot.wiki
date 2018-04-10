@@ -17,12 +17,22 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -m, --monitor|nenhum|Não|Ativa o modo monitor do bot. Utilize esse parâmetro para exibir no prompt os eventos do chat, tais como: comandos, mensagens e inicialização de variáveis. Para mensagens é necessário que o bot seja administrador do chat.
 -f, --flush|nenhum|Nâo|Limpa a lista offset de atualizações do bot. Se houver registros é retornado o `flush_first_id` e `flush_last_id` da lista. Caso contrário seus valores serão iguais a 0 (zero). Quaisquer chamadas, eventos e requisições realizadas serão ignoradas durante o processo de inicialização. Os registros poderão ser recuperados informando o código de deslocamento negativo. Veja: [ShellBot.getUpdates](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#getUpdates) para mais informações.
 -s, --service|nenhum|Nâo|Cria um **Bot Unit Service** no sistema de gerenciamento de processos `systemd` (Nota: requer privilégios de root). Realiza uma chamada em background e habilita o bot na inicialização do sistema. O parâmetro é obrigatório somente se opção `-u, --user` for informada.
--u, --user <_usuario_>|string|Não|Define o usuário sob o qual a instância do serviço irá executar. Se o parâmetro for omitido, o usuário atual do sistema será utilizado.
--l, --log_file <_arquivo_>|string|Nâo|Caminho completo do arquivo de log a ser gerado.
--o, --log_format <_formato_>|String|Não|Formato padrão de saída do log. Suporta flags de expansão. veja: flags 
+-u, --user <_usuario_>|string|Não|Define o usuário sob o qual a instância do serviço irá executar. Se o parâmetro for omitido, o usuário atual do sistema será utilizado.|
+-r, --return <_tipo_>|String|Nâo|Tipo do dado retornado pelos métodos exceto `ShellBot.getUpdates`. Tipos: (`json`, `map` ou `value`). Veja: Tipos de retorno|
+-l, --log_file <_arquivo_>|string|Nâo|Caminho completo do arquivo de log a ser gerado.|
+-o, --log_format <_formato_>|String|Não|Formato padrão de saída do log. Suporta flags de expansão. veja: flags|
 -d, --delimiter <_delimitador_>|String|Nâo|Define o delimitador padrão utilizado pela API para intercalação dos valores. (padrão: '|')|
 
 > Se o arquivo de log for especificado e o formato de saída for omitido, assume o padrão: `%(%d/%m/%Y %H:%M:%S)T: {BASENAME}: {BOT_USERNAME}: {UPDATE_ID}: {METHOD}: {FROM_USERNAME}: {MESSAGE_TEXT}`
+
+#### Tipos de retorno
+
+|Tipo|Descrição|
+|-|-|
+|json|Retorna um objeto json.|
+|value|Retorna somente os valores separados pelo delimitador padrão.|
+|map|Inicializa o array associativo `return` mapeando as chaves e valores retornados atribuindo os valores em suas respectivas chaves/vetores. (Não verboso; Somente no modo `monitor`)|
+> O array `return` é instanciado sempre que um método é chamado (exceto: ShellBot.getUpdates).
 
 #### Flags de expansão
 
@@ -40,7 +50,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 |{CHAT_TITLE}|Título do supergrupo, canal ou grupo.|
 |{CHAT_TYPE}|Tipo do chat. (private, group, supergroup or channel)|
 |{MESSAGE_DATE}|Data em que a mensagem foi enviada no horário do Unix.|
-|{ENTITIES_TYPE}|Tipo da entidade. (mention, hashtag, bot_command, url, email, bold (bold text), italic (italic text), code, pre, text_link, text_mention)|
+|{ENTITIES_TYPE}|Tipo da entidade. (`mention`, `hashtag`, `bot_command`, `url`, `email`, `bold`, `italic`, `code`, `pre`, `text_link`, `text_mention`)|
 |{BOT_TOKEN}|Chave única de autenticação.|
 |{BOT_ID}|Identificador exclusivo do bot.|
 |{BOT_FIRST_NAME}|Primeiro nome do bot.|
