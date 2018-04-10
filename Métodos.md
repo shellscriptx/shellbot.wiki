@@ -33,7 +33,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 |-|-|
 |json|Retorna um objeto json.|
 |value|Retorna somente os valores separados pelo delimitador padrão.|
-|map|Inicializa o array associativo `return` mapeando as chaves e valores retornados, atribuindo os valores em suas respectivas chaves/vetores. (Não verboso; Somente no modo `monitor`)|
+|map|Inicializa o array associativo `return` mapeando as chaves e valores retornados. (Não verboso. Somente no modo `monitor`)|
 > O array `return` é instanciado sempre que um método é chamado (exceto: ShellBot.getUpdates).
 
 #### Flags de expansão
