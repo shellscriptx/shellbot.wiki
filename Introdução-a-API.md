@@ -90,7 +90,7 @@ fi
 ```
 
 É possível especificar o tipo de retorno de cada método (exceto: `ShellBot.getUpdates`) através do parâmetro `-r, --return` no método [ShellBot.init](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#init) (versão 5.5 ou superior) cujo tipo pode ser: `json`, `map` ou `value`.
-Para mais informações: [tipos de retorno](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#tipos-de-retorno)
+Veja: [tipos de retorno](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#tipos-de-retorno)
 
 #### Exemplo:
 
@@ -107,21 +107,21 @@ ShellBot.init --token <TOKEN> --return <TIPO>
 ShellBot.sendMessage --chat_id 999999 --text 'mensagem de teste'
 ```
 
-### Tipos:
+#### Retornos:
 
-*    Json
+*    json
 
 ```json
 {"ok":true,"result":{"message_id":36050,"from":{"id":111111111,"is_bot":true,"first_name":"BotExemplo","username":"botex_bot"},"chat":{"id":999999999,"first_name":"SHAMAN","username":"x_SHAMAN_x","type":"private"},"date":1523386608,"text":"Mensagem de teste"}}
 ```
 
-*    Value (padrão)
+*    value (padrão)
 
 ```
 true|36052|111111111|true|BotExemplo|botext_bot|999999999|SHAMAN|x_SHAMAN_x|private|1523386825|Mensagem de teste
 ```
 
-*    Map
+*    map
 
 ```bash
 # /* Nâo verboso */
