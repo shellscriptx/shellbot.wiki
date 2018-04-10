@@ -77,7 +77,7 @@ ShellBot.metodo -p1 arg1 --param2 arg2
 
 Os métodos retornam um valor de status após a sua execução, que pode ser acessado através da variável `$?`. Esse valor indica se um processo teve êxito ou não. Em caso de êxito o mesmo retorna uma coleção de objetos referentes ao método chamador e o valor de $? será igual 0, caso contrário será igual à 1.
 
-Exemplo:
+#### Exemplo:
 
 Verificando se a mensagem foi enviada com sucesso para um determinado usuário.
 
@@ -89,7 +89,7 @@ else
 fi
 ```
 
-É possível (versão 5.5 ou superior) especificar o tipo de retorno de cada método (exceto: `ShellBot.getUpdates`) através do parâmetro `-r, --return` no método [ShellBot.init](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#init) cujo tipo pode ser: `json`, `map` ou `value`.
+É possível especificar o tipo de retorno de cada método (exceto: `ShellBot.getUpdates`) através do parâmetro `-r, --return` no método [ShellBot.init](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#init) (versão 5.5 ou superior) cujo tipo pode ser: `json`, `map` ou `value`.
 Para mais informações: [tipos de retorno](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#tipos-de-retorno)
 
 #### Exemplo:
