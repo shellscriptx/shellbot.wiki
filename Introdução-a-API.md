@@ -2,7 +2,7 @@ Todos os métodos descritos na documentação são equivalentes ao métodos publ
 
 Antes de começar é preciso criar um bot por meio do [@BotFather](https://telegram.me/botfather) seguindo os simples passos. (veja: [Criar bot](https://core.telegram.org/bots#6-botfather)). Após a criação é retornado um id único e exclusivo denominado de _token_ com o qual irá fornecer acesso aos métodos e atualizações do mesmo.
 
-#### Importando API
+### Importando API
 
 Para a utilização dos recursos é necessário importar a API em seu script por meio do comando _source_ ou _._
 
@@ -12,7 +12,7 @@ $ source ShellBot.sh
 
 > Nota: Caso o arquivo esteja em um diretório diferente do seu projeto, será preciso informar o caminho completo do arquivo. Nâo é necessário aplicar permissão de execução a API.
 
-#### Inicializando bot
+### Inicializando bot
 
 Após importar a API é necessário a inicialização do bot por meio do método [ShellBot.init](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#shellbotinit). A inicialização faz com que todos os demais métodos sejam declarados e atrelados ao TOKEN informado, caso contrário uma mensagem de erro será apresentada.
 
@@ -27,12 +27,12 @@ status|id|username|first_name
 ```
 > Nota: Os valores são separados pelo delimitador especificado.
 
-#### Delimitador 
+### Delimitador 
 
 O ShellBot utiliza o caractere '|' PIPE como delimitador padrão para intercalação dos valores atribuídos e retornados pelos métodos. É possível alterá-lo utilizando o parâmetro `-d, --delimiter` no método [ShellBot.init](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#init) (versão 5.5 ou superior). 
 > A ordem dos campos é estática e pré-definida pelo método chamador.
 
-#### Métodos
+### Métodos
 
 Todas os métodos disponíveis mantém a mesma nomenclatura dos métodos da API Telegram, precedendo apenas o nome da API antes de cada nome.
 
@@ -43,7 +43,7 @@ ShellBot.metodo
 
 Cada método possui seus parâmetros, valores e tipos que devem ser passados juntamente com o método; Mantendo a metodologia de comandos Unix/Linux.
 
-Exemplo:
+#### Exemplo:
 
 ```
 ShellBot.metodo --param1 arg --param2 arg ...
@@ -53,7 +53,7 @@ ShellBot.metodo --param1 arg --param2 arg ...
 
 Os métodos suportam parâmetros longos e curtos. Parâmetros longos são precedidos de -- antes do nome, enquanto os curtos são precedidos de - seguido de um caractere único.
 
-Exemplos:
+#### Exemplos:
 
 ```
 ShellBot.metodo --param1 arg1 --param2 arg2 ...
@@ -67,13 +67,13 @@ ShellBot.metodo -p arg1 -p arg2 ...
 
 É possível mesclar ambos parâmetros.
 
-Exemplo:
+#### Exemplo:
 
 ```
 ShellBot.metodo -p1 arg1 --param2 arg2
 ```
 
-#### Retorno
+### Retorno
 
 Os métodos retornam um valor de status após a sua execução, que pode ser acessado através da variável `$?`. Esse valor indica se um processo teve êxito ou não. Em caso de êxito o mesmo retorna uma coleção de objetos referentes ao método chamador e o valor de $? será igual 0, caso contrário será igual à 1.
 
@@ -107,7 +107,7 @@ ShellBot.init --token <TOKEN> --return <TIPO>
 ShellBot.sendMessage --chat_id 999999 --text 'mensagem de teste'
 ```
 
-#### Tipos:
+### Tipos:
 
 *    Json
 
@@ -162,7 +162,7 @@ ShellBot.sendMessage --chat_id 9999 --text 'Mensagem de teste.' 1>/dev/null
 ```
 > Nota: O código de status não é omitido. 
 
-#### Erros
+### Erros
 
 O tratamento de erros é aplicado em dois níveis. Sendo o primeiro pela API interna do ShellBot onde são mapeados erros de sintaxe, parâmetros ou argumentos inválidos. No segundo são tratados os erros gerados pela API do Telegram.
 
@@ -178,7 +178,7 @@ TAG   | Ação |
 API   |Trata-se o erro interno, retornando o status 1 e o script ou thread é finalizado.
 TG    |Trata-se o erro externo, retornando o status 1, porém o script não é finalizado.
 
-#### Threads
+### Threads
 
 Thread que dizer encadeamento de execução, é uma forma que permite um processo dividir a si mesmo em duas ou mais tarefas que podem ser executadas simultaneamente. O ShellBot permite tratar múltiplas requisições, fazendo com que o bot responda a diversos destinatários e assim evitando o empilhamento de solicitações e por consequência o atraso nas respostas. Para isso é necessário a aplicação correta do operador `&` no bloco do script. O `&` faz com que o shell execute uma tarefa em background sem ter que esperar o sinal de termino do processo, criando uma nova instancia para continuar a execução.
 
@@ -198,10 +198,10 @@ comandos3...
 
 > Nota: As instruções são executadas sequencialmente em background até a finalização do processo, retornando ao fluxo do processo pai. Em caso de erro uma mensagem é retornada e a thread é finalizada.
 
-#### Aplicação
+### Aplicação
 
 O código abaixo demonstra a criação de thread's e a forma como o bloco de instruções deve ser inserido em seu projeto. O bloco deverá ser constituído de conjunto instruções para tratamento das mensagens, comandos, chamadas à funções ou métodos do bot.
-```
+```bash
 #!/bin/bash
 
 # Importando API
