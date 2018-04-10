@@ -1261,17 +1261,15 @@ Use este método para baixar um arquivo do diretório remoto no servidor do Tele
 
 #### Uso:
 ```
-ShellBot.downloadFile --file_id <identificador> --dir <destino>
+ShellBot.downloadFile --path_remote <caminho> --dir <destino>
 ```
 > São mencionados acima somente os parâmetros obrigatórios da função.
 
 #### Parâmetros:
 Parâmetro|Tipo|Obrigatório|Descrição
 --------------|--------|-------|---------
--f, --file_id <_identificador_>|String|Sim|Identificador exclusivo do arquivo.
--d, --dir <_destino_>|String|Sim|Diretório destino onde será salvo o arquivo.
-
-**Retorno:** `file_id|file_size|dir/file_name`
+-f, --path_remote <_caminho_>|String|Sim|Caminho do arquivo contido nos servidores do Telegram. Veja: [ShellBot.getFile](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#getFile)|
+-d, --dir <_destino_>|String|Sim|Diretório destino onde será salvo o arquivo.|
 
 ## <a name="editMessageLiveLocation">ShellBot.editMessageLiveLocation</a>
 
