@@ -1261,7 +1261,7 @@ Use este método para baixar um arquivo do diretório remoto no servidor do Tele
 
 #### Uso:
 ```
-ShellBot.downloadFile --path_remote <caminho> --dir <destino>
+ShellBot.downloadFile --file_path <caminho> --dir <destino>
 ```
 > São mencionados acima somente os parâmetros obrigatórios da função.
 
