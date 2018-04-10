@@ -23,24 +23,25 @@ $ ShellBot.init --token <seu_token>
 Certifique-se que o bot foi inicializado corretamente consultando suas informações utilizando o método [ShellBot.getMe](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#shellbotgetme). Este método retorna as informações básicas referentes ao bot. São elas: id, username e first_name.
 
 ```
-id|username|first_name
+status|id|username|first_name
 ```
 > Nota: Os valores são seprados pelo delimitador '|' PIPE.
 
-#### Delimitador '|'
+#### Delimitador 
 
-O ShellBot utiliza o caractere '|' PIPE como delimitador padrão, separando os valores retornados pelos métodos. A ordem dos campos é estática e pré-definida pelo método chamador.
+O ShellBot utiliza o caractere '|' PIPE como delimitador padrão para intercalação dos valores atribuídos e retornados pelos métodos. É possível alterá-lo utilizando o parâmetro `-d, --delimiter` no método [ShellBot.init](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#init) (versão 5.5 ou superior). 
+> A ordem dos campos é estática e pré-definida pelo método chamador.
 
 #### Métodos
 
-Todas os métodos disponíveis mantem a mesma nomenclatura dos métodos da API telegram, precedendo apenas o nome da API antes de cada nome.
+Todas os métodos disponíveis mantém a mesma nomenclatura dos métodos da API Telegram, precedendo apenas o nome da API antes de cada nome.
 
 Exemplo:
 ```
 ShellBot.metodo
 ```
 
-Cada método possui seus parâmetros, valores e tipos que devem ser passados juntamente com a função; Mantendo a metodologia de comandos Unix/Linux.
+Cada método possui seus parâmetros, valores e tipos que devem ser passados juntamente com o método; Mantendo a metodologia de comandos Unix/Linux.
 
 Exemplo:
 
@@ -80,7 +81,7 @@ Exemplo:
 
 Verificando se a mensagem foi enviada com sucesso para um determinado usuário.
 
-```
+```bash
 if ShellBot.sendMessage --chat_id 9999 --text "Mensagem de teste."; then
     echo 'Mensagem enviada com sucesso.'
 else
@@ -88,21 +89,78 @@ else
 fi
 ```
 
-É retornado um objeto do tipo _Message_ com o seguinte formato.
+É possível (versão 5.5 ou superior) especificar o tipo de retorno de cada método (exceto: `ShellBot.getUpdates`) através do parâmetro `-r, --return` no método [ShellBot.init](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#init) cujo tipo pode ser: `json`, `map` ou `value`.
+Para mais informações: [tipos de retorno](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#tipos-de-retorno)
+
+#### Exemplo:
+
+Enviando mensagem.
+
+```bash
+source ShellBot.sh
+
+# Inicializando
+ShellBot.init --token <TOKEN> --return <TIPOS>
+
+# Enviando mensagem
+ShellBot.sendMessage --chat_id 999999 --text 'mensagem de teste'
+```
+
+#### Tipos:
+
+*    Json
+
+```json
+{"ok":true,"result":{"message_id":36050,"from":{"id":111111111,"is_bot":true,"first_name":"BotExemplo","username":"botex_bot"},"chat":{"id":999999999,"first_name":"SHAMAN","username":"x_SHAMAN_x","type":"private"},"date":1523386608,"text":"Mensagem de teste"}}
+```
+
+*    Value (padrão)
 
 ```
-message_id|update_id|bot_first_name|bot_username|group_id|group_name|message_date|message_text
+true|36052|111111111|true|BotExemplo|botext_bot|999999999|SHAMAN|x_SHAMAN_x|private|1523386825|Mensagem de teste
 ```
-> Nota: O número de objetos pode variar de acordo com o tipo e parâmetros utilizados na execução do método.
 
-Utilize o redirecionador `1>/dev/null` no final se deseja omitir o retorno.
+*    Map
 
-Exemplo:
+```bash
+# /* Nâo verboso */
+return[ok]='true'
+return[message_id]='36054'
+return[from_id]='111111111'
+return[from_is_bot]='true'
+return[from_first_name]='GrupoBMBot'
+return[from_username]='grupox_bot'
+return[chat_id]='999999999'
+return[chat_first_name]='SHAMAN'
+return[chat_username]='x_SHAMAN_x'
+return[chat_type]='private'
+return[date]='1523386927'
+return[text]='Mensagem de teste'
+```
+> O modo **map** não retorna dados na saída padrão. (somente modo `monitor`)
+
+Para acessar o valor retornado é necessário especificar o nome da chave desejada.
+
+#### Exemplo:
+
+```bash
+echo ${return[chat_first_name]}
+```
+
+#### Saída:
+
+```bash
+SHAMAN
+```
+Utilize o redirecionador `1>/dev/null` no final se deseja omitir o retorno (modo verboso).
+
+#### Exemplo:
 
 ```
 ShellBot.sendMessage --chat_id 9999 --text 'Mensagem de teste.' 1>/dev/null
 ```
 > Nota: O código de status não é omitido. 
+
 #### Erros
 
 O tratamento de erros é aplicado em dois níveis. Sendo o primeiro pela API interna do ShellBot onde são mapeados erros de sintaxe, parâmetros ou argumentos inválidos. No segundo são tratados os erros gerados pela API do Telegram.
