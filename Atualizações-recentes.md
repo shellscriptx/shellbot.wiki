@@ -7,7 +7,7 @@
 * Novos parâmetros
     * Adicionado ao método [ShellBot.init](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#init) os parâmetros `-l, --log_file`, `-o, --log_format`, `-r, --return` e `-d, --delimiter`.
 * Modificações **(ATENÇÃO)**
-     * Foi inserido o campo `ok` ao retorno de todos os métodos no qual está o código de status (true ou false) do método e que precede todos os demais campos, modificando o retorno de `campo1|campo2|campo3|...` para `status|campo1|campo2|campo3|...` (Somente para `--return value`)
+     * Foi inserido o campo `ok` ao retorno de todos os métodos no qual está o código de status (true ou false) do método e que precede todos os demais campos, modificando o retorno de `campo1|campo2|campo3|...` para `ok|campo1|campo2|campo3|...` (Somente para `--return value`)
     * Alteração do parâmetro `--file_id` para `--file_path` no método [ShellBot.downloadFile](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#downloadFile).
 
 **Nota: As alterações realizadas foram absolutamente necessárias para suportar os novos recursos e adequar o tratamento dos dados de retorno e atribuição.**
