@@ -1099,7 +1099,7 @@ Use este método para definir uma mensagem em um supergrupo. O bot deve ser um a
 
 #### Uso:
 ```
-ShellBot.pinChatMessage --chat_id <identificador>
+ShellBot.pinChatMessage --chat_id <identificador> --message_id <identificador> ...
 ```
 > São mencionados acima somente os parâmetros obrigatórios da função, tendo o `…` como extensão para os opcionais.
 
