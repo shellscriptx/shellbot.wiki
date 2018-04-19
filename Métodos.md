@@ -1107,6 +1107,8 @@ ShellBot.pinChatMessage --chat_id <identificador>
 Parâmetro|Tipo|Obrigatório|Descrição
 --------------|--------|-------|---------
 -c, --chat_id <_identificador_>|String ou Integer|Sim|Identificador exclusivo para o bate-papo de destino ou nome de usuário do supergrupo de destino (no formato @supergroupusername)
+-m, --message_id <_identificador_>|Integer|Sim|Identificador exclusivo da mensagem a ser fixada.|
+-n, --disable_notification|Boolean|Não|True se não for necessário enviar uma notificação a todos os membros do bate-papo sobre a nova mensagem fixa. As notificações estão sempre desativadas nos canais.
 
 ## <a name="unpinChatMessage">ShellBot.unpinChatMessage</a>
 
