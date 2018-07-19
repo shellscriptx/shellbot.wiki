@@ -1402,4 +1402,19 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -d, --duration <_tempo_>|integer|Não|Duração do vídeo.
 -s, --supports_streaming|Boolean|Não|Se o vídeo tem suporte a streaming.|
 
+## <a name="addCommand">ShellBot.addCommand</a>
 
+Use essa função para adicionar e associar uma função a um comando do bot ou definir uma permissão exclusiva a um usuário.
+
+#### Uso:
+```
+ShellBot.addCommand --command <comando> --function <funcao> ..
+```
+
+#### Parâmetros:
+Parâmetro|Tipo|Obrigatório|Descrição
+--------------|--------|-------|---------
+-c, --command <_comando_>|string|Sim|Palavra-chave que representa o comando do bot. Identificador exclusivo cuja sequência deve ser uma expressão única sem `@` ou ` ` (espaço).
+-f, --function <_funcao_>|string|Sim|Nome de função válida associada ao comando.|
+-u, --user_id <_identificador_>|integer|Nâo|Identificador exclusivo do usuário com permissão para executar a função.|
+> Nota: o parâmetro `--user_id` pode ser especificado várias vez na mesma instância.
