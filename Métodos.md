@@ -1416,6 +1416,5 @@ Parâmetro|Tipo|Obrigatório|Descrição
 --------------|--------|-------|---------
 -c, --command <_comando_>|string|Sim|Palavra-chave que representa o comando do bot. Identificador exclusivo cuja sequência deve ser uma expressão única sem `@` ou ` ` (espaço).
 -f, --function <_funcao_>|string|Sim|Nome de função válida associada ao comando.|
--u, --user_id <_identificador_>|integer|Nâo|Identificador exclusivo do usuário com permissão para executar a função.|
-> Nota: O parâmetro `--user_id` pode ser especificado várias vez na mesma instância.
->       Se `--user_id` for omitido a função poderá ser chamada por qualquer usuário.      
+-u, --user_id <_identificador_>|integer|Nâo|Identificador exclusivo do usuário com permissão para executar a função. Se for omitido a função pode ser chamada por qualquer usuário.|
+> Nota: O parâmetro `--user_id` pode ser especificado várias vez na mesma instância.     
