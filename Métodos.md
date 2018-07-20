@@ -1394,12 +1394,12 @@ ShellBot.inputMediaVideo --album <identificador> --media <midia> ...
 #### Parâmetros:
 Parâmetro|Tipo|Obrigatório|Descrição
 --------------|--------|-------|---------
--a, --album <_identificador_>|variável|Sim|Nome de uma variável válida previamente inicializada. A estrutura contendo as informações dos elementos são anexados na variável especificada.
--m, --media <_midia_>|string|Sim|Arquivo para enviar. Passe um file_id para enviar um arquivo que existe nos servidores Telegram (recomendado), passe um URL HTTP para Telegram para obter um arquivo da Internet ou passe "attach://<file_attach_name>" para carregar um novo usando multipart/form-data em <file_attach_name>.
--c, --caption <_legenda_>|string|Não|Legenda do vídeo a enviar, 0 a 200 caracteres.
--w, --width <_largura_>|integer|Nâo|Largura do vídeo.
--h, --height <_altura_>|integer|Não|Altura do vídeo.
--d, --duration <_tempo_>|integer|Não|Duração do vídeo.
+-a, --album <_identificador_>|Variável|Sim|Nome de uma variável válida previamente inicializada. A estrutura contendo as informações dos elementos são anexados na variável especificada.
+-m, --media <_midia_>|String|Sim|Arquivo para enviar. Passe um file_id para enviar um arquivo que existe nos servidores Telegram (recomendado), passe um URL HTTP para Telegram para obter um arquivo da Internet ou passe "attach://<file_attach_name>" para carregar um novo usando multipart/form-data em <file_attach_name>.
+-c, --caption <_legenda_>|String|Não|Legenda do vídeo a enviar, 0 a 200 caracteres.
+-w, --width <_largura_>|Integer|Nâo|Largura do vídeo.
+-h, --height <_altura_>|Integer|Não|Altura do vídeo.
+-d, --duration <_tempo_>|Integer|Não|Duração do vídeo.
 -s, --supports_streaming|Boolean|Não|Se o vídeo tem suporte a streaming.|
 
 ## <a name="addCommand">ShellBot.addCommand</a>
@@ -1414,9 +1414,9 @@ ShellBot.addCommand --command <comando> --function <funcao> ...
 #### Parâmetros:
 Parâmetro|Tipo|Obrigatório|Descrição
 --------------|--------|-------|---------
--c, --command <_comando_>|string|Sim|Palavra-chave que representa o comando do bot. Identificador exclusivo cuja sequência deve ser uma expressão única sem `@` ou ` ` (espaço).
--f, --function <_funcao_>|string|Sim|Nome de função válida associada ao comando.|
--u, --user_id <_identificador_>|integer|Nâo|Identificador exclusivo do usuário com permissão para executar a função. Se for omitido a função pode ser chamada por qualquer usuário.|
+-c, --command <_comando_>|String|Sim|Palavra-chave que representa o comando do bot. Identificador exclusivo cuja sequência deve ser uma expressão única sem `@` ou ` ` (espaço).
+-f, --function <_funcao_>|String|Sim|Nome de função válida associada ao comando.|
+-u, --user_id <_identificador_>|Integer|Nâo|Identificador exclusivo do usuário com permissão para executar a função. Se for omitido a função pode ser chamada por qualquer usuário.|
 > Nota: O parâmetro `--user_id` pode ser especificado várias vez na mesma instância.
 
 ## <a name="watchCommand">ShellBot.watchCommand</a>
