@@ -233,7 +233,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 
 ## <a name="manageActionRules">ShellBot.manageActionRules</a>
 
-Use essa função para gerenciar/executar regras de ação em mensagens de usuários. A ação é aplicada somente se a mensagem satisfazer o conjunto de regras a qual está vinculada. (Veja: [ShellBot.setMessageRules](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#shellbotsetmessagerules).
+Use essa função para gerenciar/executar regras de ação em mensagens de usuários. A ação é aplicada somente se a mensagem satisfazer o conjunto de regras a qual está vinculada. (Veja: [ShellBot.setMessageRules](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#shellbotsetmessagerules).> Retorna `true` se uma regra for aplicada, caso contrário retorna `false`.
 
 #### Uso:
 ```
@@ -244,7 +244,7 @@ ShellBot.manageActionRules --update_id <id>
 Parâmetro|Tipo|Obrigatório|Descrição
 --------------|--------|-------|---------
 -u, --update_id <_id_>|Integer|Sim|ID da atualização a ser gerenciada. (Veja: [ShellBot.ListUpdates](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#ListUpdates))|
-> A função retorna `true` se uma regra for aplicada, caso contrário retorna `false`.
+
 
 ## <a name="forwardMessage">ShellBot.forwardMessage</a>
 
