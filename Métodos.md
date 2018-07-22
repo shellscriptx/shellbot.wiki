@@ -205,7 +205,7 @@ Use essa função para definir um conjunto de regras de ação para mensagens en
 
 #### Uso:
 ```
-ShellBot.setMessageRules --action <_funcao_> ...
+ShellBot.setMessageRules --action <funcao> ...
 ```
 
 #### Parâmetros:
