@@ -1425,7 +1425,11 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -b, --is_bot <_value_>|Boolean|Não|Se o usuário é um bot.|
 -t, --text <_padrao_>|String|Nâo|Um padrão ou uma sequência de caracteres contidos no corpo da mensagem. (Nota: Expressões regulares são suportadas)|
 -n, --entitie_type <_entidade_>|String|Nâo|Tipo da entidade da mensagem. (Entidades: `mention`, `hashtag`, `bot_command`, `url`, `email`, `bold`, `italic`, `code pre`, `text_link` ou `text_mention`.|
-
+-f, --filename <_nome_>|String|Não|Nome do arquivo.|
+-p, --mime_type <_tipo_>|String|Não|Tipo do arquivo.|
+-q, --query_data <_valor_>|String|Nâo|Dados associados ao botão de retorno de chamada.|
+-e, --time <_hora_>|String|Não|Invervalo de tempo. (Formato: `HH:MM-HH:MM`)|
+-d, --date <_data_>|String|Nâo|Invervalo de dias. (Formato: `%d/%m/%Y-%d/%m/%Y`)|
 
 
 
