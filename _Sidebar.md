@@ -43,6 +43,8 @@
     * [ShellBot.OffsetNext](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#OffsetNext)
     * [ShellBot.regHandleFunction](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#regHandleFunction)
     * [ShellBot.watchHandle](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#watchHandle)
+    * [ShellBot.setMessageRules](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#shellbotsetmessagerules)
+    * [ShellBot.manageActionRules](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#shellbotmanageActionRules)
 
 * Mètodos
 
