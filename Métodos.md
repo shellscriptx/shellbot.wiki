@@ -1415,7 +1415,7 @@ ShellBot.setMessageRules --action <_funcao_> ...
 Parâmetro|Tipo|Obrigatório|Descrição
 --------------|--------|-------|---------
 -a, --action <_funcao_>|String|Sim|Identificador de uma função válida. Define a função de ação para as regras estabelecidas. 
--c, --command <_comando_>|String|Não|Comando do bot. Palavra-chave cuja sequência deve ser uma expressão única e sem ` ` (espaço). (Nota: Somente comandos de inicio de linha são considerados)|
+-c, --command <_comando_>|String|Não|Palavra-chave cuja sequência deve ser uma expressão única e sem ` ` (espaço). (Nota: Somente comandos de inicio de linha são considerados)|
 -m, --message_id <_identificador_>|Integer|Não|Identificador exclusivo da mensagem.|
 -i, --user_id <_identificador_>|Integer|Nâo|Identificador exclusivo do usuário.|
 -u, --username <_nome_>|String|Não|Nome do usuário.|
