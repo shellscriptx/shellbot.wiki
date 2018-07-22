@@ -119,6 +119,132 @@ ShellBot.first_name
 #### Retorno:
 `bot_first_name`
 
+## <a name="regHandleFunction">ShellBot.regHandleFunction</a>
+
+Associa um valor armazenado em $callback_query_data a uma função. Registra o handle do identificador a ser monitorado pela função ShellBot.watchHandle. O valor é retornado sempre que um inline_button é pressionado.
+
+#### Uso:
+```
+ShellBot.RegHandleFunction --function <identificador> --callback_data <valor> ...
+```
+
+> São mencionados acima somente os parâmetros obrigatórios da função, tendo o `…` como extensão para os opcionais.
+
+#### Parâmetros:
+Parâmetro|Tipo|Obrigatório|Descrição
+--------------|--------|-------|---------
+-f, --function <_identificador_>|String|Sim|Nome da função válida que será executada.
+-d, --callback_data <_valor_>|String|Sim|Valor associado a um inline_button a ser retornado.
+-a, --args <_argumentos_>|String|Não|Argumentos a serem passados na chamada da função.
+
+## <a name="watchHandle">ShellBot.watchHandle</a>
+
+Monitora as funções registradas com ShellBot.regHandleFunction e executa caso o valor especificado em callback_data for encontrado. A função deve receber um valor dinâmico. Ou seja, Utiliza-se a variável $callback_query_data como argumento.
+
+#### Uso:
+```
+ShellBot.watchHandle --callback_data <$callback_query_data>
+```
+
+> São mencionados acima somente os parâmetros obrigatórios da função, tendo o `…` como extensão para os opcionais.
+
+#### Parâmetros:
+Parâmetro|Tipo|Obrigatório|Descrição
+--------------|--------|-------|---------
+-d, --callback_data <_$callback_query_data_>|String|Sim|Variável dinâmica onde é armazenado o valor callback_data retornado quando um inline_button é pressionado.
+
+
+## <a name="TotalUpdates">ShellBot.TotalUpdates</a>
+
+Retorna o total de atualizações. O valor máximo de resultados é especificado em ShellBot.getUpdates.
+
+#### Uso:
+```
+ShellBot.TotalUpdates
+```
+
+> Função não requer parâmetros/argumentos.
+
+## <a name="ListUpdates">ShellBot.ListUpdates</a>
+
+Retorna os índices das atualizações armazenadas. Se o número de atualizações for maior que 1 os resultados são armazenados em um array's indexado.
+
+#### Uso:
+```
+ShellBot.ListUpdates
+```
+
+> Função não requer parâmetros/argumentos.
+
+
+## <a name="OffsetEnd">ShellBot.OffsetEnd</a>
+
+Retorna o ID da última atualização. Retorna 0 caso não haja atualizações.
+
+#### Uso:
+```
+ShellBot.OffsetEnd
+```
+
+> Função não requer parâmetros/argumentos.
+
+## <a name="OffsetNext">ShellBot.OffsetNext</a>
+
+Retorna o ID da próxima atualização (offset+1)
+
+#### Uso:
+```
+ShellBot.OffsetNext
+```
+
+> Função não requer parâmetros/argumentos.
+
+## <a name="setMessageRules">ShellBot.setMessageRules</a>
+
+Use essa função para definir um conjunto de regras de ação para mensagens enviadas pelo usuário em um canal, grupo ou bate-papo privado.
+
+#### Uso:
+```
+ShellBot.setMessageRules --action <_funcao_> ...
+```
+
+#### Parâmetros:
+Parâmetro|Tipo|Obrigatório|Descrição
+--------------|--------|-------|---------
+-a, --action <_funcao_>|String|Sim|Identificador de uma função válida. Define a função de ação para as regras estabelecidas. 
+-c, --command <_comando_>|String|Não|Comando do bot. O comando deve sempre começar com o símbolo `/` e não pode ter mais de 32 caracteres cujo suportados são: `[a-zA-Z0-9_]`. (Nota: Somente comandos de inicio de linha são considerados)|
+-m, --message_id <_identificador_>|Integer|Não|Identificador exclusivo da mensagem.|
+-i, --user_id <_identificador_>|Integer|Nâo|Identificador exclusivo do usuário.|
+-u, --username <_nome_>|String|Não|Nome do usuário.|
+-h, --chat_id <_identificador_>|Integer|Não|Identificador exclusivo do bate-papo.|
+-w, --chat_type <_tipo_>|String|Não|Tipo do bate-papo. (Tipos: `private`, `group`, `supergroup` ou `channel`)|
+-l, --language_code <_code_>|String|Não|[IETF language tag](https://en.wikipedia.org/wiki/IETF_language_tag) do idioma do usuário.|
+-b, --is_bot <_value_>|Boolean|Não|Se o usuário é um bot.|
+-t, --text <_padrao_>|String|Nâo|Um padrão ou uma sequência de caracteres contidos no corpo da mensagem. (Nota: Expressões regulares são suportadas)|
+-n, --entitie_type <_entidade_>|String|Nâo|Tipo da entidade da mensagem. (Entidades: `mention`, `hashtag`, `bot_command`, `url`, `email`, `bold`, `italic`, `code pre`, `text_link` ou `text_mention`.|
+-f, --filename <_nome_>|String|Não|Nome do arquivo.|
+-p, --mime_type <_tipo_>|String|Não|Tipo do arquivo.|
+-q, --query_data <_valor_>|String|Nâo|Dados associados ao botão de retorno de chamada.|
+-r, --new_member|Nenhum|Não|Usuário ingressou ao grupo.|
+-g, --left_member|Nenhum|Não|Usuário saiu do grupo.|
+-e, --time <_hora_>|String|Não|Período entre hora inicial e final. (Formato: `HH:MM-HH:MM`)|
+-d, --date <_data_>|String|Nâo|Período entre data inicial e final. (Formato: `%d/%m/%Y-%d/%m/%Y`)|
+> Nota: Os parâmetros podem ser especificados varias vezes na mesma regra. (exceto: `-t, --text` e `-a, --action`)
+
+## <a name="manageActionRules">ShellBot.manageActionRules</a>
+
+Use essa função para gerenciar/executar regras de ação em mensagens de usuários. A ação é aplicada somente se a mensagem satisfazer o conjunto de regras a qual está vinculada. (Veja: [ShellBot.setMessageRules](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#shellbotsetmessagerules).
+
+#### Uso:
+```
+ShellBot.manageActionRules --update_id <id>
+```
+
+#### Parâmetros:
+Parâmetro|Tipo|Obrigatório|Descrição
+--------------|--------|-------|---------
+-u, --update_id <_id_>|Integer|Sim|ID da atualização a ser gerenciada. (Veja: [ShellBot.ListUpdates](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#ListUpdates))|
+
 ## <a name="forwardMessage">ShellBot.forwardMessage</a>
 
 Encaminha mensagem para um usuário/grupo/canal especificado.
@@ -834,85 +960,6 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -c, --chat_id <_identificador_>|String ou Integer|Sim|Identificador exclusivo para o bate-papo de destino ou nome de usuário do canal de destino (no formato @channelusername)
 -m, --message_id <_identificador_>|Inteiro|Sim|Identificador da mensagem para excluir
 
-## <a name="regHandleFunction">ShellBot.regHandleFunction</a>
-
-Associa um valor armazenado em $callback_query_data a uma função. Registra o handle do identificador a ser monitorado pela função ShellBot.watchHandle. O valor é retornado sempre que um inline_button é pressionado.
-
-#### Uso:
-```
-ShellBot.RegHandleFunction --function <identificador> --callback_data <valor> ...
-```
-
-> São mencionados acima somente os parâmetros obrigatórios da função, tendo o `…` como extensão para os opcionais.
-
-#### Parâmetros:
-Parâmetro|Tipo|Obrigatório|Descrição
---------------|--------|-------|---------
--f, --function <_identificador_>|String|Sim|Nome da função válida que será executada.
--d, --callback_data <_valor_>|String|Sim|Valor associado a um inline_button a ser retornado.
--a, --args <_argumentos_>|String|Não|Argumentos a serem passados na chamada da função.
-
-## <a name="watchHandle">ShellBot.watchHandle</a>
-
-Monitora as funções registradas com ShellBot.regHandleFunction e executa caso o valor especificado em callback_data for encontrado. A função deve receber um valor dinâmico. Ou seja, Utiliza-se a variável $callback_query_data como argumento.
-
-#### Uso:
-```
-ShellBot.watchHandle --callback_data <$callback_query_data>
-```
-
-> São mencionados acima somente os parâmetros obrigatórios da função, tendo o `…` como extensão para os opcionais.
-
-#### Parâmetros:
-Parâmetro|Tipo|Obrigatório|Descrição
---------------|--------|-------|---------
--d, --callback_data <_$callback_query_data_>|String|Sim|Variável dinâmica onde é armazenado o valor callback_data retornado quando um inline_button é pressionado.
-
-
-## <a name="TotalUpdates">ShellBot.TotalUpdates</a>
-
-Retorna o total de atualizações. O valor máximo de resultados é especificado em ShellBot.getUpdates.
-
-#### Uso:
-```
-ShellBot.TotalUpdates
-```
-
-> Função não requer parâmetros/argumentos.
-
-## <a name="ListUpdates">ShellBot.ListUpdates</a>
-
-Retorna os índices das atualizações armazenadas. Se o número de atualizações for maior que 1 os resultados são armazenados em um array's indexado.
-
-#### Uso:
-```
-ShellBot.ListUpdates
-```
-
-> Função não requer parâmetros/argumentos.
-
-
-## <a name="OffsetEnd">ShellBot.OffsetEnd</a>
-
-Retorna o ID da última atualização. Retorna 0 caso não haja atualizações.
-
-#### Uso:
-```
-ShellBot.OffsetEnd
-```
-
-> Função não requer parâmetros/argumentos.
-
-## <a name="OffsetNext">ShellBot.OffsetNext</a>
-
-Retorna o ID da próxima atualização (offset+1)
-
-#### Uso:
-```
-ShellBot.OffsetNext
-```
-
-> Função não requer parâmetros/argumentos.
 
 ## <a name="setWebhook">ShellBot.setWebhook</a>
 
@@ -1401,49 +1448,3 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -h, --height <_altura_>|Integer|Não|Altura do vídeo.
 -d, --duration <_tempo_>|Integer|Não|Duração do vídeo.
 -s, --supports_streaming|Boolean|Não|Se o vídeo tem suporte a streaming.|
-
-## <a name="setMessageRules">ShellBot.setMessageRules</a>
-
-Use essa função para definir um conjunto de regras de ação para mensagens enviadas pelo usuário em um canal, grupo ou bate-papo privado.
-
-#### Uso:
-```
-ShellBot.setMessageRules --action <_funcao_> ...
-```
-
-#### Parâmetros:
-Parâmetro|Tipo|Obrigatório|Descrição
---------------|--------|-------|---------
--a, --action <_funcao_>|String|Sim|Identificador de uma função válida. Define a função de ação para as regras estabelecidas. 
--c, --command <_comando_>|String|Não|Comando do bot. O comando deve sempre começar com o símbolo `/` e não pode ter mais de 32 caracteres cujo suportados são: `[a-zA-Z0-9_]`. (Nota: Somente comandos de inicio de linha são considerados)|
--m, --message_id <_identificador_>|Integer|Não|Identificador exclusivo da mensagem.|
--i, --user_id <_identificador_>|Integer|Nâo|Identificador exclusivo do usuário.|
--u, --username <_nome_>|String|Não|Nome do usuário.|
--h, --chat_id <_identificador_>|Integer|Não|Identificador exclusivo do bate-papo.|
--w, --chat_type <_tipo_>|String|Não|Tipo do bate-papo. (Tipos: `private`, `group`, `supergroup` ou `channel`)|
--l, --language_code <_code_>|String|Não|[IETF language tag](https://en.wikipedia.org/wiki/IETF_language_tag) do idioma do usuário.|
--b, --is_bot <_value_>|Boolean|Não|Se o usuário é um bot.|
--t, --text <_padrao_>|String|Nâo|Um padrão ou uma sequência de caracteres contidos no corpo da mensagem. (Nota: Expressões regulares são suportadas)|
--n, --entitie_type <_entidade_>|String|Nâo|Tipo da entidade da mensagem. (Entidades: `mention`, `hashtag`, `bot_command`, `url`, `email`, `bold`, `italic`, `code pre`, `text_link` ou `text_mention`.|
--f, --filename <_nome_>|String|Não|Nome do arquivo.|
--p, --mime_type <_tipo_>|String|Não|Tipo do arquivo.|
--q, --query_data <_valor_>|String|Nâo|Dados associados ao botão de retorno de chamada.|
--r, --new_member|Nenhum|Não|Usuário ingressou ao grupo.|
--g, --left_member|Nenhum|Não|Usuário saiu do grupo.|
--e, --time <_hora_>|String|Não|Período entre hora inicial e final. (Formato: `HH:MM-HH:MM`)|
--d, --date <_data_>|String|Nâo|Período entre data inicial e final. (Formato: `%d/%m/%Y-%d/%m/%Y`)|
-> Nota: Os parâmetros podem ser especificados varias vezes na mesma regra. (exceto: `-t, --text` e `-a, --action`)
-
-## <a name="manageActionRules">ShellBot.manageActionRules</a>
-
-Use essa função para gerenciar/executar regras de ação em mensagens de usuários. A ação é aplicada somente se a mensagem satisfazer o conjunto de regras a qual está vinculada. (Veja: [ShellBot.setMessageRules](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#shellbotsetmessagerules).
-
-#### Uso:
-```
-ShellBot.manageActionRules --update_id <id>
-```
-
-#### Parâmetros:
-Parâmetro|Tipo|Obrigatório|Descrição
---------------|--------|-------|---------
--u, --update_id <_id_>|Integer|Sim|ID da atualização a ser gerenciada. (Veja: [ShellBot.ListUpdates](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#ListUpdates))|
