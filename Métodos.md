@@ -219,7 +219,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -h, --chat_id <_identificador_>|Integer|Não|Identificador exclusivo do bate-papo.|
 -w, --chat_type <_tipo_>|String|Não|Tipo do bate-papo. (Tipos: `private`, `group`, `supergroup` ou `channel`)|
 -l, --language_code <_code_>|String|Não|[IETF language tag](https://en.wikipedia.org/wiki/IETF_language_tag) do idioma do usuário.|
--b, --is_bot <_value_>|Boolean|Não|Se o usuário é um bot.|
+-b, --is_bot <_valor_>|Boolean|Não|Se o usuário é um bot.|
 -t, --text <_padrao_>|String|Nâo|Um padrão ou uma sequência de caracteres contidos no corpo da mensagem. (Nota: Expressões regulares são suportadas)|
 -n, --entitie_type <_entidade_>|String|Nâo|Tipo da entidade da mensagem. (Entidades: `mention`, `hashtag`, `bot_command`, `url`, `email`, `bold`, `italic`, `code pre`, `text_link` ou `text_mention`.|
 -f, --filename <_nome_>|String|Não|Nome do arquivo.|
