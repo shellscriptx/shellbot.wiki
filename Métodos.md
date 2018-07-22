@@ -1428,6 +1428,8 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -f, --filename <_nome_>|String|Não|Nome do arquivo.|
 -p, --mime_type <_tipo_>|String|Não|Tipo do arquivo.|
 -q, --query_data <_valor_>|String|Nâo|Dados associados ao botão de retorno de chamada.|
+-r, --new_member|Nenhum|Não|Usuário ingressou ao grupo.|
+-g, --left_member|Nenhum|Não|Usuário saiu do grupo.|
 -e, --time <_hora_>|String|Não|Período entre hora inicial e final. (Formato: `HH:MM-HH:MM`)|
 -d, --date <_data_>|String|Nâo|Período entre data inicial e final. (Formato: `%d/%m/%Y-%d/%m/%Y`)|
 > Nota: Os parâmetros podem ser especificados varias vezes na mesma regra. (exceto: `-t, --text` e `-a, --action`)
