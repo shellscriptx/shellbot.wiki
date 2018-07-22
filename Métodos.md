@@ -229,7 +229,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -g, --left_member|Nenhum|Não|Usuário saiu do grupo.|
 -e, --time <_hora_>|String|Não|Período entre hora inicial e final. (Formato: `HH:MM-HH:MM`)|
 -d, --date <_data_>|String|Nâo|Período entre data inicial e final. (Formato: `%d/%m/%Y-%d/%m/%Y`)|
-> Nota: São suportados múltiplos parâmetros na mesma regra. (exceto: `-t, --text` e `-a, --action`)|
+> Nota: São suportados múltiplos parâmetros na mesma regra. (exceto: `-t, --text` e `-a, --action`)
 
 ## <a name="manageActionRules">ShellBot.manageActionRules</a>
 
