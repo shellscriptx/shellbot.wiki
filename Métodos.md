@@ -233,7 +233,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 
 ## <a name="manageActionRules">ShellBot.manageActionRules</a>
 
-Use essa função para gerenciar/executar regras de ação em mensagens de usuários. A ação é aplicada somente se a mensagem satisfazer o conjunto de regras a qual está vinculada. (Veja: [ShellBot.setMessageRules](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#shellbotsetmessagerules). Retorna `true` se uma ação for aplicada, caso contrário retorna `false`.
+Use essa função para gerenciar/executar regras de ação em mensagens de usuários. Executa a função somente se a mensagem satisfazer o conjunto de regras a qual está vinculada. (Veja: [ShellBot.setMessageRules](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#shellbotsetmessagerules). Retorna `true` se a função for aplicada, caso contrário retorna `false`.
 
 #### Uso:
 ```
