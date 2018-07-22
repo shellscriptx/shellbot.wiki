@@ -1402,21 +1402,34 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -d, --duration <_tempo_>|Integer|Não|Duração do vídeo.
 -s, --supports_streaming|Boolean|Não|Se o vídeo tem suporte a streaming.|
 
-## <a name="addCommand">ShellBot.addCommand</a>
+## <a name="setMessageRules">ShellBot.setMessageRules</a>
 
-Use essa função para adicionar e associar uma função a um comando do bot ou definir uma permissão exclusiva a um usuário.
+Use essa função para definir um conjunto de regras de ação para mensagens enviadas pelo usuário em um canal, grupo ou bate-papo privado.
 
 #### Uso:
 ```
-ShellBot.addCommand --command <comando> --function <funcao> ...
+ShellBot.setMessageRules --action <_funcao_> ...
 ```
 
 #### Parâmetros:
 Parâmetro|Tipo|Obrigatório|Descrição
 --------------|--------|-------|---------
--c, --command <_comando_>|String|Sim|Palavra-chave que representa o comando do bot. Identificador exclusivo cuja sequência deve ser uma expressão única sem `@` ou ` ` (espaço).
--f, --function <_funcao_>|String|Sim|Nome de função válida associada ao comando.|
--u, --user_id <_identificador_>|Integer|Nâo|Identificador exclusivo do usuário com permissão para executar a função. Se for omitido a função pode ser chamada por qualquer usuário.|
+-a, --action <_funcao_>|String|Sim|Identificador de uma função válida. Define a função de ação para as regras estabelecidas. 
+-c, --command <_comando_>|String|Não|Comando do bot. Uma Palavra-chave cuja sequência deve ser uma expressão única e sem ` ` (espaço). (Nota: Somente comandos de inicio de linha são considerados)|
+-m, --message_id <_identificador_>|Integer|Não|Identificador exclusivo da mensagem.|
+-i, --user_id <_identificador_>|Integer|Nâo|Identificador exclusivo do usuário.|
+-u, --username <_nome_>|String|Não|Nome do usuário.|
+-h, --chat_id <_identificador_>|Integer|Não|Identificador exclusivo do bate-papo.|
+-w, --chat_type <_tipo_>|String|Não|Tipo do bate-papo. (Tipos: `private`, `group`, `supergroup` ou `channel`)|
+-l, --language_code <_code_>|String|Não|[IETF language tag](https://en.wikipedia.org/wiki/IETF_language_tag) do idioma do usuário.|
+-b, --is_bot <_value_>|Boolean|Não|Se o usuário é um bot.|
+-t, --text <_padrao_>|String|Nâo|Um padrão ou uma sequência de caracteres contidos no corpo da mensagem. (Nota: Expressões regulares são suportadas)|
+-n, --entitie_type <_entidade_>|String|Nâo|Tipo da entidade da mensagem. (Entidades: `mention`, `hashtag`, `bot_command`, `url`, `email`, `bold`, `italic`, `code pre`, `text_link` ou `text_mention`.|
+
+
+
+
+
 > Nota: O parâmetro `--user_id` pode ser especificado várias vez na mesma instância.
 
 ## <a name="watchCommand">ShellBot.watchCommand</a>
