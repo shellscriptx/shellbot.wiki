@@ -1415,7 +1415,7 @@ ShellBot.setMessageRules --action <_funcao_> ...
 Parâmetro|Tipo|Obrigatório|Descrição
 --------------|--------|-------|---------
 -a, --action <_funcao_>|String|Sim|Identificador de uma função válida. Define a função de ação para as regras estabelecidas. 
--c, --command <_comando_>|String|Não|Comando do bot. Uma Palavra-chave cuja sequência deve ser uma expressão única e sem ` ` (espaço). (Nota: Somente comandos de inicio de linha são considerados)|
+-c, --command <_comando_>|String|Não|Comando do bot. Palavra-chave cuja sequência deve ser uma expressão única e sem ` ` (espaço). (Nota: Somente comandos de inicio de linha são considerados)|
 -m, --message_id <_identificador_>|Integer|Não|Identificador exclusivo da mensagem.|
 -i, --user_id <_identificador_>|Integer|Nâo|Identificador exclusivo do usuário.|
 -u, --username <_nome_>|String|Não|Nome do usuário.|
@@ -1430,9 +1430,6 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -q, --query_data <_valor_>|String|Nâo|Dados associados ao botão de retorno de chamada.|
 -e, --time <_hora_>|String|Não|Invervalo de tempo. (Formato: `HH:MM-HH:MM`)|
 -d, --date <_data_>|String|Nâo|Invervalo de dias. (Formato: `%d/%m/%Y-%d/%m/%Y`)|
-
-
-
 
 > Nota: O parâmetro `--user_id` pode ser especificado várias vez na mesma instância.
 
