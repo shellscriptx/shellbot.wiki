@@ -231,13 +231,13 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -d, --date <_data_>|String|Nâo|Período entre data inicial e final. (Formato: `%d/%m/%Y-%d/%m/%Y`)|
 > Nota: São suportados múltiplos parâmetros na mesma regra. (exceto: `-t, --text` e `-a, --action`)
 
-## <a name="manageActionRules">ShellBot.manageActionRules</a>
+## <a name="manageRules">ShellBot.manageRules</a>
 
 Use essa função para gerenciar/executar regras de ação em mensagens de usuários. Executa a função somente se a mensagem satisfazer o conjunto de regras a qual está vinculada. (Veja: [ShellBot.setMessageRules](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#shellbotsetmessagerules). Retorna `true` se a função for aplicada, caso contrário retorna `false`.
 
 #### Uso:
 ```
-ShellBot.manageActionRules --update_id <id>
+ShellBot.manageRules --update_id <id>
 ```
 
 #### Parâmetros:
