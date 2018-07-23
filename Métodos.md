@@ -225,8 +225,9 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -f, --filename <_nome_>|String|Não|Nome do arquivo.|
 -p, --mime_type <_tipo_>|String|Não|Tipo do arquivo.|
 -q, --query_data <_valor_>|String|Nâo|Dados associados ao botão de retorno de chamada.|
--r, --new_member|Nenhum|Não|Usuário ingressou ao grupo.|
--g, --left_member|Nenhum|Não|Usuário saiu do grupo.|
+-r, --new_member|Nenhum|Não|Se o usuário ingressou ao grupo.|
+-g, --left_member|Nenhum|Não|Se o usuário saiu do grupo.|
+-s, --send_photo|Nenhum|Não|Se uma foto foi enviada.|
 -e, --time <_hora_>|String|Não|Período entre hora inicial e final. (Formato: `HH:MM-HH:MM`)|
 -d, --date <_data_>|String|Nâo|Período entre data inicial e final. (Formato: `%d/%m/%Y-%d/%m/%Y`)|
 > Nota: São suportados múltiplos parâmetros na mesma regra. (exceto: `-t, --text` e `-a, --action`)
