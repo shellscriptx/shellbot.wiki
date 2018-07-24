@@ -227,6 +227,7 @@ do usuário.|
 -p, --mime_type <_nome_>|String|Não|Identificador do formato do arquivo transmitido.|
 -q, --query_data <_valor_>|String|Nâo|Dados associados ao botão de retorno de chamada.|
 -g, --chat_member <_status_>|String|Não|Status do usuário em um grupo. (Status: `left` e `new`)|
+-o, --num_args <total>|Integer|Não|Número de argumentos contidos na mensagem, cuja sequência de caracteres é delmitada por ` ` (espaço).|
 -e, --time <_hora_>|String|Não|Período entre hora inicial e final. (Formato: `HH:MM-HH:MM`)|
 -d, --date <_data_>|String|Nâo|Período entre data inicial e final. (Formato: `%d/%m/%Y-%d/%m/%Y`)|
 > Nota: São suportados múltiplos parâmetros na mesma regra. (exceto: `-t, --text` e `-a, --action`)
