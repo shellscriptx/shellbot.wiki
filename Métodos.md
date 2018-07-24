@@ -201,7 +201,7 @@ ShellBot.OffsetNext
 
 ## <a name="setMessageRules">ShellBot.setMessageRules</a>
 
-Use essa função para definir um conjunto de regras de ação para mensagens enviadas pelo usuário em um canal, grupo ou bate-papo privado.
+Use essa função para definir um conjunto de regras de ação para mensagens enviadas pelo usuário em um grupo, super-grupo ou bate-papo privado.
 
 #### Uso:
 ```
@@ -213,21 +213,20 @@ Parâmetro|Tipo|Obrigatório|Descrição
 --------------|--------|-------|---------
 -a, --action <_funcao_>|String|Sim|Identificador de uma função válida. Define a função de ação para as regras estabelecidas. 
 -c, --command <_comando_>|String|Não|Comando do bot. O comando deve sempre começar com o símbolo `/` e não pode ter mais de 32 caracteres cujo suportados são: `[a-zA-Z0-9_]`. (Nota: Somente comandos de inicio de linha são considerados)|
--m, --message_id <_identificador_>|Integer|Não|Identificador exclusivo da mensagem.|
 -i, --user_id <_identificador_>|Integer|Nâo|Identificador exclusivo do usuário.|
 -u, --username <_nome_>|String|Não|Nome do usuário.|
 -h, --chat_id <_identificador_>|Integer|Não|Identificador exclusivo do bate-papo.|
 -w, --chat_type <_tipo_>|String|Não|Tipo do bate-papo. (Tipos: `private`, `group`, `supergroup` ou `channel`)|
--l, --language_code <_code_>|String|Não|[IETF language tag](https://en.wikipedia.org/wiki/IETF_language_tag) do idioma do usuário.|
+-l, --language_code <_code_>|String|Não|[IETF language tag](https://en.wikipedia.org/wiki/IETF_language_tag) do idioma 
+do usuário.|
+-m, --message_id <_identificador_>|Integer|Não|Identificador exclusivo da mensagem.|
 -b, --is_bot <_valor_>|Boolean|Não|Se o usuário é um bot.|
 -t, --text <_padrao_>|String|Nâo|Um padrão ou uma sequência de caracteres contidos no corpo da mensagem. (Nota: Expressões regulares são suportadas)|
 -n, --entitie_type <_entidade_>|String|Nâo|Tipo da entidade da mensagem. (Entidades: `mention`, `hashtag`, `bot_command`, `url`, `email`, `bold`, `italic`, `code pre`, `text_link` ou `text_mention`.|
--f, --filename <_nome_>|String|Não|Nome do arquivo.|
--p, --mime_type <_tipo_>|String|Não|Tipo do arquivo.|
+-f, --file_type <_tipo_>|String|Não|Tipo do arquivo enviado. (Tipos: `photo`, `document`, `sticker`, `gif`, `video`, `audio`, `voice`, `contact` e `location`)|
+-p, --mime_type <_nome_>|String|Não|Identificador do formato do arquivo transmitido.|
 -q, --query_data <_valor_>|String|Nâo|Dados associados ao botão de retorno de chamada.|
--r, --new_member|Nenhum|Não|Se o usuário ingressou ao grupo.|
--g, --left_member|Nenhum|Não|Se o usuário saiu do grupo.|
--s, --send_photo|Nenhum|Não|Se uma foto foi enviada.|
+-g, --chat_member <_status_>|String|Não|Status do usuário em um grupo. (Status: `left` e `new`)|
 -e, --time <_hora_>|String|Não|Período entre hora inicial e final. (Formato: `HH:MM-HH:MM`)|
 -d, --date <_data_>|String|Nâo|Período entre data inicial e final. (Formato: `%d/%m/%Y-%d/%m/%Y`)|
 > Nota: São suportados múltiplos parâmetros na mesma regra. (exceto: `-t, --text` e `-a, --action`)
