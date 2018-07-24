@@ -217,7 +217,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -i, --user_id <_identificador_>|Integer|Nâo|Identificador exclusivo do usuário.|
 -u, --username <_nome_>|String|Não|Nome do usuário.|
 -h, --chat_id <_identificador_>|Integer|Não|Identificador exclusivo do bate-papo.|
--y, --chat_type <_tipo_>|String|Não|Tipo do bate-papo. (Tipos: `private`, `group`, `supergroup` ou `channel`)|
+-y, --chat_type <_tipo_>|String|Não|Tipo do bate-papo. (Tipos: `private`, `group`, `supergroup`)|
 -l, --language_code <_code_>|String|Não|[IETF language tag](https://en.wikipedia.org/wiki/IETF_language_tag) do idioma 
 do usuário.|
 -m, --message_id <_identificador_>|Integer|Não|Identificador exclusivo da mensagem.|
