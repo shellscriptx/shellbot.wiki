@@ -217,7 +217,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -i, --user_id <_identificador_>|Integer|Nâo|Identificador exclusivo do usuário.|
 -u, --username <_nome_>|String|Não|Nome do usuário.|
 -h, --chat_id <_identificador_>|Integer|Não|Identificador exclusivo do bate-papo.|
--w, --chat_type <_tipo_>|String|Não|Tipo do bate-papo. (Tipos: `private`, `group`, `supergroup` ou `channel`)|
+-y, --chat_type <_tipo_>|String|Não|Tipo do bate-papo. (Tipos: `private`, `group`, `supergroup` ou `channel`)|
 -l, --language_code <_code_>|String|Não|[IETF language tag](https://en.wikipedia.org/wiki/IETF_language_tag) do idioma 
 do usuário.|
 -m, --message_id <_identificador_>|Integer|Não|Identificador exclusivo da mensagem.|
@@ -233,6 +233,7 @@ do usuário.|
 -o, --num_args <total>|Integer|Não|Número de argumentos contidos na mensagem, cuja sequência de caracteres é delimitada por `' '` (espaço).|
 -e, --time <_hora_>|String|Não|Período entre hora inicial e final. (Formato: `HH:MM-HH:MM`)|
 -d, --date <_data_>|String|Nâo|Período entre data inicial e final. (Formato: `%d/%m/%Y-%d/%m/%Y`)|
+-w, --weekday <_dia_>|Integer|Nâo|Dia da semana `(0..6)`. 0 é domingo.|
 > Nota: São suportados múltiplos parâmetros na mesma regra. (exceto: `-t, --text`, `-x, --query_text` e `-a, --action`)
 
 ## <a name="manageRules">ShellBot.manageRules</a>
