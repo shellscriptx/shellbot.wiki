@@ -201,7 +201,7 @@ ShellBot.OffsetNext
 
 ## <a name="setMessageRules">ShellBot.setMessageRules</a>
 
-Use essa função para definir um conjunto de regras de ação para mensagens enviadas pelo usuário em um grupo, super-grupo ou bate-papo privado.
+Use essa função para definir um conjunto de regras permissivas de ação em mensagens enviadas pelo usuário em um grupo, super-grupo ou bate-papo privado.
 
 #### Uso:
 ```
