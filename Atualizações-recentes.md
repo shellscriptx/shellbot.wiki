@@ -1,3 +1,12 @@
+#### 24 de Julho de 2018
+
+#### Versão 5.6
+
+* Correção de erro.
+    * Foi corrigido o erro de compatibilidade da função `gsub` em versões compiladas do pacote `jq`.
+* Nova função.
+    * Foi adicionada as funções [ShellBot.setMessageRules](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#shellbotsetmessagerules) e [ShellBot.manageRules](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#shellbotmanageRules) para criação/gerenciamento de regras em mensagems enviadas. (Exemplo: [MessageRules.sh](https://github.com/shellscriptx/shellbot/blob/dev/exemplos/MessageRules.sh))
+
 #### 10 de Abril de 2018
 
 #### Versão 5.5
