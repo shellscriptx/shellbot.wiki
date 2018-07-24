@@ -233,7 +233,7 @@ do usuário.|
 -o, --num_args <total>|Integer|Não|Número de argumentos contidos na mensagem, cuja sequência de caracteres é delimitada por `' '` (espaço).|
 -e, --time <_hora_>|String|Não|Período entre hora inicial e final. (Formato: `HH:MM-HH:MM`)|
 -d, --date <_data_>|String|Nâo|Período entre data inicial e final. (Formato: `%d/%m/%Y-%d/%m/%Y`)|
--w, --weekday <_dia_>|Integer|Nâo|Dia da semana `(0..6)`. 0 é domingo.|
+-w, --weekday <_dia_>|Integer|Nâo|Dia da semana `(1..7)`. 1 é segunda-feira.|
 > Nota: São suportados múltiplos parâmetros na mesma regra. (exceto: `-t, --text`, `-x, --query_text` e `-a, --action`)
 
 ## <a name="manageRules">ShellBot.manageRules</a>
