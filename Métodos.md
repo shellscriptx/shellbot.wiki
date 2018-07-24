@@ -228,7 +228,7 @@ do usuário.|
 -p, --mime_type <_nome_>|String|Não|Identificador do formato do arquivo transmitido.|
 -q, --query_data <_valor_>|String|Nâo|Dados associados ao botão de retorno de chamada.|
 -r, --query_id <_identificador_>|Integer|Não|ID exclusivo do teclado.|
--x, --query_text <_texto_>|String|Não|Título do teclado.|
+-x, --query_text <_texto_>|String|Não|Título do teclado. (Nota: Expressões regulares são suportadas)|
 -g, --chat_member <_status_>|String|Não|Status do usuário em um grupo. (Status: `left` e `new`)|
 -o, --num_args <total>|Integer|Não|Número de argumentos contidos na mensagem, cuja sequência de caracteres é delimitada por `' '` (espaço).|
 -e, --time <_hora_>|String|Não|Período entre hora inicial e final. (Formato: `HH:MM-HH:MM`)|
