@@ -771,7 +771,7 @@ Retorna informações sobre um membro do bate-papo.
 
 #### Uso:
 ```
-ShellBot.getChatMembersCount --chat_id identificador --user_id identificador
+ShellBot.getChatMember --chat_id identificador --user_id identificador
 ```
 
 #### Parâmetros:
