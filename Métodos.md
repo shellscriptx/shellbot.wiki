@@ -780,7 +780,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -c, --chat_id <_identificador_>|Integer ou String|Sim|Identificador exclusivo para o chat de destino ou nome de usuário do canal de destino (no formato @channelusername)
 -u, --user_id <_identificador_>|Integer|Sim|Identificador exclusivo do usuário.
 
-> * As informações retornadas tem seus campos separados pelo delimitador `|` PIPE com o padrão: `id|usuario|nome|sobrenome|status`
+> * As informações retornadas tem seus campos separados pelo delimitador `|` PIPE com o padrão: `status|id|usuario|nome|sobrenome|status`
 > * O status de um membro pode ser: _creator_, _administrator_, _member_, _left_ or _kicked_.
 > * Indentificador precisa ser um user_id
 
