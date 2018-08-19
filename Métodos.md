@@ -250,7 +250,7 @@ Além da permissiva é possível definir uma regra que funcione como uma negativ
 
 #### Exemplo:
 
-Ignorando a requisição do comando `/botcmd` para um determinado grupo de usuários, seja ele enviado em um super-grupo ou privado.
+Ignorando a requisição do comando `/botcmd` para um determinado grupo de usuários, seja ele enviado em um super-grupo ou privado. (Veja também:  [manageRules.sh](https://github.com/shellscriptx/shellbot/blob/master/exemplos/MessageRules.sh))
 
 ```
 # Negar
