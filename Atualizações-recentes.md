@@ -13,6 +13,7 @@
 
 * Modificações **(ATENÇÃO)**
 	* As funções **ShellBot.inputMediaVideo** e **ShellBot.inputMediaPhoto** foram substituídas pela nova função [ShellBot.inputMedia](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#inputMedia).
+
 	**Nota: Após a última atualização da API Oficial, o Telegram passou a suportar novos objetos InputMedia e para evitar multiplas funções para criação de objetos distintos, tal recurso foi implemetado em uma única função oferecendo ao desenvolvedor flexibilidade.**
 
 #### 24 de Julho de 2018
