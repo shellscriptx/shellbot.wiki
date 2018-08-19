@@ -288,7 +288,7 @@ Se o modo `monitor` estiver ativado é retornado as informações referentes a r
 
 
 ```
-[ShellBot.manageRules]: <nmsg>: <data>: <hora>: <tipo>: <titulo>: <usuario>: <arquivo>: <linha>: <regra>: <acao>
+[ShellBot.manageRules]: <nmsg>: <data>: <hora>: <tipo>: <grupo>: <usuario>: <arquivo>: <linha>: <regra>: <acao>
 ```
 
 ## <a name="forwardMessage">ShellBot.forwardMessage</a>
