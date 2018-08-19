@@ -201,7 +201,7 @@ ShellBot.OffsetNext
 
 ## <a name="setMessageRules">ShellBot.setMessageRules</a>
 
-Use essa função para definir um conjunto de regras de ação em mensagens enviadas pelo usuário em um grupo, super-grupo ou bate-papo privado.
+Use essa função para definir um conjunto de regras de ação em mensagens enviadas pelo usuário em um grupo, super-grupo ou bate-papo privado. Veja também: [ShellBot.manageRules](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#shellbotmanagerules)
 
 #### Uso:
 ```
@@ -271,7 +271,7 @@ ShellBot.setMessageRules	--name 'executar_comando'	\
 
 ## <a name="manageRules">ShellBot.manageRules</a>
 
-Use essa função para gerenciar/executar regras de ação em mensagens de usuários. Executa a função (se presente) somente se a mensagem satisfazer o conjunto de regras a qual está vinculada. (Veja: [ShellBot.setMessageRules](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#shellbotsetmessagerules). Retorna `true` se uma regra for aplicada, caso contrário `false`.
+Use essa função para gerenciar/executar as regras definidas para mensagens de usuários. Executa a função (se presente) somente se a mensagem satisfazer o conjunto de regras a qual está vinculada. (Veja: [ShellBot.setMessageRules](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#shellbotsetmessagerules). Retorna `true` se uma regra for aplicada, caso contrário `false`.
 
 #### Uso:
 ```
