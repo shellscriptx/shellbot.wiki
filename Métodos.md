@@ -224,7 +224,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -m, --message_id <_identificador_>|Integer|Não|Identificador exclusivo da mensagem.|
 -b, --is_bot <_valor_>|Boolean|Não|Se o usuário é um bot.|
 -t, --text <_padrao_>|String|Nâo|Um padrão ou uma sequência de caracteres contidos no corpo da mensagem. (Nota: Expressões regulares são suportadas)|
--n, --entitie_type <_entidade_>|String|Nâo|Tipo da entidade da mensagem. (Entidades: `mention`, `hashtag`, `bot_command`, `url`, `email`, `bold`, `italic`, `code pre`, `text_link` ou `text_mention`.|
+-n, --entitie_type <_entidade_>|String|Nâo|Tipo da entidade da mensagem. (Entidades: `mention`, `hashtag`, `bot_command`, `url`, `email`, `bold`, `italic`, `code pre`, `text_link`, `text_mention`, `cashtag` e `phone_number`)|
 -f, --file_type <_tipo_>|String|Não|Tipo do arquivo enviado. (Tipos: `photo`, `document`, `sticker`, `gif`, `video`, `audio`, `voice`, `contact` e `location`)|
 -p, --mime_type <_nome_>|String|Não|Identificador do formato do arquivo transmitido.|
 -q, --query_data <_valor_>|String|Nâo|Dados associados ao botão de retorno de chamada.|
