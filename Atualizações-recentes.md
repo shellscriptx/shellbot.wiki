@@ -1,3 +1,20 @@
+#### 19 de Agosto de 2018
+
+#### Versão 5.7
+
+* Novo método.
+	* Adicionado o método [ShellBot.sendAnimation](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#sendAnimation) para envio de animações com duração, largura e altura especificada.
+	* Adicionado o método [ShellBot.editMessageMedia](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#sendAnimation) para edição do contéudo de mensagem multimídia.
+* Nova função.
+	* Adicionada a função [ShellBot.inputMedia](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#inputMedia) para criação de objetos **InputMedia** do tipo `animation`, `video`, `audio`, `photo` e `document`.
+* Novo parametro.
+	* Foram adicionados os parâmetros `-s, --name` (requerido), `-k, --reply_message` e `-x, --message_status` a função [ShellBot.setMessageRules](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#setMessageRules) para nomenclatura de regras, resposta automática e monitoração de mensagens editadas, encaminhadas e fixadas.
+* Adicionado dois novos tipos [MessageEntity](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#MessageEntity): `cashtag` e `phone_number`.
+
+* Modificações **(ATENÇÃO)**
+	* As funções **ShellBot.inputMediaVideo** e **ShellBot.inputMediaPhoto** foram substituídas pela nova função [ShellBot.inputMedia](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#inputMedia).
+	**Nota: Após a última atualização da API Oficial, o Telegram passou a suportar novos objetos InputMedia e para evitar multiplas funções para criação de objetos distintos, tal recurso foi implemetado em uma única função oferecendo ao desenvolvedor flexibilidade.**
+
 #### 24 de Julho de 2018
 
 #### Versão 5.6

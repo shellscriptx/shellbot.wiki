@@ -246,7 +246,7 @@ Este objeto representa uma entidade especial em uma mensagem de texto. Por exemp
 
 Campo|Tipo|Descrição|
 -----|----|---------|
-type|String|Tipo da entidade. Pode ser mencionado hashtag, bot_command, url, email, bold (bold text), italic (italic text), code (monowidth string), pre (monowidth block), text_link (for clickable text URLs), text_mention (for users without usernames).
+type|String|Tipo da entidade. Pode ser mencionado `hashtag`, `bot_command`, `url`, `email`, `bold` (bold text), `italic` (italic text), `code` (monowidth string), `pre` (monowidth block), `text_link` (para textos de url clicaveis), `text_mention` (para usuários sem username), `cashtag` e `photo_number`.|
 offset|Integer|Offset em unidades de código UTF-16 para o início da entidade.
 length|Integer|Comprimento da entidade em unidades de código UTF-16.
 url|String|Opcional. Somente para "texto_link", url que será aberto após o usuário tocar no texto.

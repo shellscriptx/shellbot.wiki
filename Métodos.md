@@ -201,7 +201,7 @@ ShellBot.OffsetNext
 
 ## <a name="setMessageRules">ShellBot.setMessageRules</a>
 
-Use essa função para definir um conjunto de regras permissivas de ação em mensagens enviadas pelo usuário em um grupo, super-grupo ou bate-papo privado.
+Use essa função para definir um conjunto de regras de ação em mensagens enviadas pelo usuário em um grupo, super-grupo ou bate-papo privado.
 
 #### Uso:
 ```
@@ -211,15 +211,16 @@ ShellBot.setMessageRules --action <funcao> ...
 #### Parâmetros:
 Parâmetro|Tipo|Obrigatório|Descrição
 --------------|--------|-------|---------
--a, --action <_funcao_>|String|Sim|Identificador de uma função válida. Define a função de ação para as regras estabelecidas.|
+-s, --name <_nome_>|String|Sim|Nome da regra. Define um nome de identificação para o conjunto de regras cujo caracteres suportados são: `[a-zA-Z0-9_]'.|
+-a, --action <_funcao_>|String|Não|Identificador de uma função válida. Define a função de ação para as regras estabelecidas.|
 -z, --action_args <_argumentos_>|String|Não|Lista de argumentos passados na chamada da função de ação. Se o parâmetro for omitido assume como padrão os argumentos posicionais contidos na mensagem.|
 -c, --command <_comando_>|String|Não|Comando do bot. O comando deve sempre começar com o símbolo `/` e não pode ter mais de 32 caracteres cujo suportados são: `[a-zA-Z0-9_]`. (Nota: Somente comandos de inicio de linha são considerados)|
 -i, --user_id <_identificador_>|Integer|Nâo|Identificador exclusivo do usuário.|
 -u, --username <_nome_>|String|Não|Nome do usuário.|
 -h, --chat_id <_identificador_>|Integer|Não|Identificador exclusivo do bate-papo.|
+-v, --chat_name <_nome_>|String|Não|Nome exclusivo do grupo.|
 -y, --chat_type <_tipo_>|String|Não|Tipo do bate-papo. (Tipos: `private`, `group`, `supergroup`)|
--l, --language_code <_code_>|String|Não|[IETF language tag](https://en.wikipedia.org/wiki/IETF_language_tag) do idioma 
-do usuário.|
+-l, --language_code <_code_>|String|Não|[IETF language tag](https://en.wikipedia.org/wiki/IETF_language_tag) do idioma do usuário.|
 -m, --message_id <_identificador_>|Integer|Não|Identificador exclusivo da mensagem.|
 -b, --is_bot <_valor_>|Boolean|Não|Se o usuário é um bot.|
 -t, --text <_padrao_>|String|Nâo|Um padrão ou uma sequência de caracteres contidos no corpo da mensagem. (Nota: Expressões regulares são suportadas)|
@@ -228,17 +229,48 @@ do usuário.|
 -p, --mime_type <_nome_>|String|Não|Identificador do formato do arquivo transmitido.|
 -q, --query_data <_valor_>|String|Nâo|Dados associados ao botão de retorno de chamada.|
 -r, --query_id <_identificador_>|Integer|Não|ID exclusivo do teclado.|
--x, --query_text <_texto_>|String|Não|Título do teclado. (Nota: Expressões regulares são suportadas)|
 -g, --chat_member <_status_>|String|Não|Status do usuário em um grupo. (Status: `left` e `new`)|
--o, --num_args <total>|Integer|Não|Número de argumentos contidos na mensagem, cuja sequência de caracteres é delimitada por `' '` (espaço).|
+-o, --num_args <_nargs_>|Integer|Não|Número de argumentos contidos na mensagem, cuja sequência de caracteres é delimitada por `' '` (espaço).|
 -e, --time <_hora_>|String|Não|Período entre hora inicial e final. (Formato: `HH:MM-HH:MM`)|
 -d, --date <_data_>|String|Nâo|Período entre data inicial e final. (Formato: `%d/%m/%Y-%d/%m/%Y`)|
 -w, --weekday <_dia_>|Integer|Nâo|Dia da semana `(1..7)`. 1 é segunda-feira.|
-> Nota: São suportados múltiplos parâmetros na mesma regra. (exceto: `-t, --text`, `-x, --query_text` e `-a, --action`)
+-j, --user_status <_status_>|String|Não|Status do usuário em um grupo ou super-grupo. (`creator`, `administrator`, `member`, `restricted`, `left` ou `kicked`)|
+-x, --message_status <_status_>|String|Não|Status da mensagem. (pode ser: `edited`, `pinned` e `forwarded`)|
+-k, --reply_message <_texto_>|String|Não|Envia automaticamente um texto de resposta ao usuário. (suporta somente formatação `markdown`)|
+
+> Nota: São suportados múltiplos parâmetros na mesma regra. (exceto: `-t, --text`, `-a, --action` e `-k, --reply_message`)
+
+As regras são verificadas sequêncialmente na ordem em que foram definidas e, se a mensagem enviada satisfazer os critérios estabelecidos, a regra é aplicada e salta para a próxima requisição. Se um determinado parâmetro for especificado mais de uma vez na mesma regra a mesma é aplicada se pelo menos um dos argumentos for válido.
+
+#### Ignorando/Negando requisições.
+
+Além da permissiva é possível definir uma regra que funcione como uma negativa de critérios, omitindo o parâmetro `-a, --action`. Uma regra sem ação vinculada é útil quando precisamos simplesmente ignorar uma requisição ao invés de tratá-la. Para esse tipo de implementação é recomendado que precedam as regras de ação, ou seja, não se pode proibir o que já foi permitido antes. :D
+
+#### Exemplo:
+
+Ignorando a requisição do comando `/botcmd` para um determinado grupo de usuários, seja ele enviado em um super-grupo ou privado.
+
+```
+# Negar
+ShellBot.setMessageRules	--name 'negar_commando_usuarios' 	\
+							--command '/botcmd' 				\
+							--chat_type supergroup 				\
+							--chat_type private 				\
+							--username 'usuario1'				\
+							--username 'usuario2'				\
+							--username 'usuario3'				\
+							--username 'usuario4'
+
+# Permitir (executa a ação em: "funcao_cmd")
+ShellBot.setMessageRules	--name 'executar_comando'	\
+							--command '/botcmd'			\
+							--action 'funcao_cmd'
+							
+```
 
 ## <a name="manageRules">ShellBot.manageRules</a>
 
-Use essa função para gerenciar/executar regras de ação em mensagens de usuários. Executa a função somente se a mensagem satisfazer o conjunto de regras a qual está vinculada. (Veja: [ShellBot.setMessageRules](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#shellbotsetmessagerules). Retorna `true` se a função for aplicada, caso contrário retorna `false`.
+Use essa função para gerenciar/executar regras de ação em mensagens de usuários. Executa a função (se presente) somente se a mensagem satisfazer o conjunto de regras a qual está vinculada. (Veja: [ShellBot.setMessageRules](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#shellbotsetmessagerules). Retorna `true` se uma regra for aplicada, caso contrário `false`.
 
 #### Uso:
 ```
@@ -250,6 +282,13 @@ Parâmetro|Tipo|Obrigatório|Descrição
 --------------|--------|-------|---------
 -u, --update_id <_id_>|Integer|Sim|ID da atualização a ser gerenciada. (Veja: [ShellBot.ListUpdates](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#ListUpdates))|
 
+Se o modo `monitor` estiver ativado é retornado as informações referentes a regra aplicada no seguinte formato: 
+
+
+
+```
+[ShellBot.manageRules]: <nmsg>: <data>: <hora>: <tipo>: <titulo>: <usuario>: <arquivo>: <linha>: <regra>: <acao>
+```
 
 ## <a name="forwardMessage">ShellBot.forwardMessage</a>
 
@@ -1419,38 +1458,70 @@ Parâmetro|Tipo|Obrigatório|Descrição
 
 **Retorno:** Array [Message](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#Message)
 
-## <a name="inputMediaPhoto">ShellBot.inputMediaPhoto</a>
+## <a name="sendAnimation">ShellBot.sendAnimation</a>
 
-Use este método para criar um Array InputMedia com a estrutura de informações da foto a ser anexada. 
+Use este método para enviar arquivos de animação (vídeo GIF ou H.264/MPEG-4 AVC sem som). Os bots atualmente podem enviar arquivos de animação de até 50 MB, esse limite pode ser alterado no futuro.
 
 #### Uso:
 ```
-ShellBot.inputMediaPhoto --album <identificador> --media <midia> ...
+ShellBot.sendAnimation --chat_id <identificador> --animation <video> ...
 ```
 
 #### Parâmetros:
 Parâmetro|Tipo|Obrigatório|Descrição
 --------------|--------|-------|---------
--a, --album <_identificador_>|variável|Sim|Nome de uma variável válida previamente inicializada. A estrutura contendo as informações dos elementos são anexados na variável especificada.
--m, --media <_midia_>|string|Sim|Arquivo para enviar. Passe um file_id para enviar um arquivo que existe nos servidores Telegram (recomendado), passe um URL HTTP para Telegram para obter um arquivo da Internet ou passe "attach://<file_attach_name>" para carregar um novo usando multipart/form-data em <file_attach_name>.
--c, --caption <_legenda_>|string|Não|Legenda da foto a enviar, 0 a 200 caracteres.
+-c, --chat_id <_identificador_>|integer ou string|Sim|Identificador exclusivo para o bate-papo de destino ou nome de usuário do canal de destino (no formato @channelusername)
+-a, --animation <_video_>|String|Sim|Arquivo para enviar. Passe um file_id para enviar um arquivo que existe nos servidores Telegram (recomendado), passe um URL HTTP para Telegram para obter um arquivo da Internet ou passe `@caminho_do_arquivo` para carregar um arquivo de video local usando multipart/form-data.|
+-d, --duration <_tempo_>|Integer|Não|Duração da animação.|
+-w, --width <_largura_>|Integer|Nâo|Largura da animação.|
+-h, --height <_altura_>|Integer|Nâo|Altura da animação.|
+-b, --thumb <_file_>|String|Não|Miniatura da animação enviada. A miniatura deve estar no formato JPEG e ter menos de 200 kB de tamanho. A largura e a altura de uma miniatura não devem exceder 90.|
+-o, --caption <_legenda_>|String|Não|Legenda da animação com 0 a 200 caracteres.|
+-p, --parse_mode <_modo_>|string|Não|Modo de formatação aplicada ao texto enviado (`markdown` e `html`).|
+-n, --disable_notification <_status_>|boolean|Não|Envia a mensagem silenciosamente. Os usuários do iOS não receberão uma notificação, os usuários do Android receberão uma notificação sem som.|
+-r, --reply_to_message_id <_identificador_>|inteiro|Não|Se a mensagem for uma resposta, informar o ID da mensagem original.|
+-k, --reply_markup <_teclado_>|ReplyKeyboardMarkup|Nâo|Interface do teclado personalizada. (Veja: <a href="#ReplyKeyboardMarkup">ShellBot.ReplyKeyboardMarkup</a>)|
 
-## <a name="inputMediaVideo">ShellBot.inputMediaVideo</a>
+## <a name="inputMedia">ShellBot.inputMedia</a>
 
-Use este método para criar um Array InputMedia com a estrutura de informações do vídeo a ser anexado. 
+Use este método para criar um objeto **InputMedia** com uma estrutura de propriedades que represetam o elemento a ser enviado, cujo são: `animation`, `video`, `photo`, `audio` e `document`. É possível especificar mais de um elemento para a mesma mídia, caso a variável `input` já contenha um objeto os demais são anexados ao final da lista criando uma coleção de elementos.
 
 #### Uso:
 ```
-ShellBot.inputMediaVideo --album <identificador> --media <midia> ...
+ShellBot.inputMedia --input <variavel> --type <tipo> ...
 ```
 
 #### Parâmetros:
 Parâmetro|Tipo|Obrigatório|Descrição
 --------------|--------|-------|---------
--a, --album <_identificador_>|Variável|Sim|Nome de uma variável válida previamente inicializada. A estrutura contendo as informações dos elementos são anexados na variável especificada.
--m, --media <_midia_>|String|Sim|Arquivo para enviar. Passe um file_id para enviar um arquivo que existe nos servidores Telegram (recomendado), passe um URL HTTP para Telegram para obter um arquivo da Internet ou passe "attach://<file_attach_name>" para carregar um novo usando multipart/form-data em <file_attach_name>.
--c, --caption <_legenda_>|String|Não|Legenda do vídeo a enviar, 0 a 200 caracteres.
--w, --width <_largura_>|Integer|Nâo|Largura do vídeo.
--h, --height <_altura_>|Integer|Não|Altura do vídeo.
--d, --duration <_tempo_>|Integer|Não|Duração do vídeo.
--s, --supports_streaming|Boolean|Não|Se o vídeo tem suporte a streaming.|
+-i, --input <_variavel_>|String|Sim|Identificador de uma variável válida que irá armazenar o objeto.|
+-t, --type <_tipo_>|String|Sim|Tipo do objeto media a ser criado. (`animation`, `document`, `audio`, `photo` e `video`)|
+-m, --media <_midia_>|String|Sim|Arquivo para enviar. Passe um file_id para enviar um arquivo que existe nos servidores Telegram (recomendado), passe um URL HTTP para Telegram para obter um arquivo da Internet ou passe `@caminho_do_arquivo` para carregar um arquivo local usando multipart/form-data.
+-c, --caption <_legenda_>|String|Não|Legenda do objeto com 0 a 200 caracteres.|
+-p, --parse_mode <_modo_>|string|Não|Modo de formatação aplicada ao texto enviado (`markdown` e `html`).|
+-b, --thumb <_file_>|String|Não|Miniatura do arquivo enviado. A miniatura deve estar no formato JPEG e ter menos de 200 kB de tamanho. A largura e a altura de uma miniatura não devem exceder 90. (Somente para: `animation`, `video`, `document`, `audio`)|
+-w, --width <_largura_>|Integer|Nâo|Largura. (Somente para: `animation` e `video`)|
+-h, --height <_altura_>|Integer|Nâo|Altura. (Somente para: `animation` e `video`)|
+-d, --duration <_tempo_>|Integer|Não|Duração. (Somente para: `animation`, `video` e `audio`)|
+-s, --supports_streaming|Boolean|Não|Suporte a streaming. (Somente para: `video`)|
+-f, --performer <_artista_>|String|Nâo|Artista da faixa. (Somente para: `audio`)|
+-e, --title <_titulo_>|String|Nâo|Título da faixa. (Somente para: `audio`)|
+
+## <a name="editMessageMedia">ShellBot.editMessageMedia</a>
+
+Use este método para editar mensagens de áudio, documentos, fotos ou vídeos. Se uma mensagem fizer parte de um álbum de mensagem, ela poderá ser editada apenas para uma foto ou um vídeo. Caso contrário, o tipo de mensagem pode ser alterado arbitrariamente. Quando a mensagem embutida é editada, não é possível carregar o novo arquivo. Use o arquivo enviado anteriormente por meio de seu file_id ou especifique um URL. Em sucesso, se a mensagem editada foi enviada pelo bot, a Mensagem editada é retornada, caso contrário, True é retornado.
+
+#### Uso:
+```
+ShellBot.editMessageMedia --chat_id <identificador> --media <_midia_>
+```
+
+#### Parâmetros:
+Parâmetro|Tipo|Obrigatório|Descrição
+--------------|--------|-------|---------
+-c, --chat_id <_identificador_>|integer ou string|Sim|Identificador exclusivo para o bate-papo de destino ou nome de usuário do canal de destino (no formato @channelusername)|
+-m, --media <_midia_>|InputMedia|Sim|Objeto midia a ser enviado.|
+-i, --message_id <_identificador_>|Integer|Não|Obrigatório se inline_message_id não for especificado. Identificador da mensagem enviada.|
+-n, --inline_message_id <_identificador_>|Integer|Nâo|Obrigatório se chat_id e message_id não forem especificados. Identificador da mensagem in-line.|
+-k, --reply_markup <_teclado_>|ReplyKeyboardMarkup|Nâo|Interface do teclado personalizada. (Veja: <a href="#ReplyKeyboardMarkup">ShellBot.ReplyKeyboardMarkup</a>)|
+
