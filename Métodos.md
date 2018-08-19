@@ -211,7 +211,7 @@ ShellBot.setMessageRules --action <funcao> ...
 #### Parâmetros:
 Parâmetro|Tipo|Obrigatório|Descrição
 --------------|--------|-------|---------
--s, --name <_nome_>|String|Sim|Nome da regra. Define um nome de identificação para o conjunto de regras cujo caracteres suportados são: `[a-zA-Z0-9_]'.|
+-s, --name <_nome_>|String|Sim|Nome da regra. Define um nome de identificação para o conjunto de regras cujo caracteres suportados são: `[a-zA-Z0-9_]`.|
 -a, --action <_funcao_>|String|Não|Identificador de uma função válida. Define a função de ação para as regras estabelecidas.|
 -z, --action_args <_argumentos_>|String|Não|Lista de argumentos passados na chamada da função de ação. Se o parâmetro for omitido assume como padrão os argumentos posicionais contidos na mensagem.|
 -c, --command <_comando_>|String|Não|Comando do bot. O comando deve sempre começar com o símbolo `/` e não pode ter mais de 32 caracteres cujo suportados são: `[a-zA-Z0-9_]`. (Nota: Somente comandos de inicio de linha são considerados)|
@@ -240,7 +240,9 @@ Parâmetro|Tipo|Obrigatório|Descrição
 
 > Nota: São suportados múltiplos parâmetros na mesma regra. (exceto: `-t, --text`, `-a, --action` e `-k, --reply_message`)
 
-As regras são verificadas sequêncialmente na ordem em que foram definidas e, se a mensagem enviada satisfazer os critérios estabelecidos, a regra é aplicada e salta para a próxima requisição. Se um determinado parâmetro for especificado mais de uma vez na mesma regra a mesma é aplicada se pelo menos um dos argumentos for válido.
+#### Verificação
+
+As regras são verificadas sequêncialmente na ordem em que foram definidas e, se a mensagem enviada satisfazer os critérios estabelecidos, a ação é aplicada (se presente) e salta para a próxima requisição. Se um determinado parâmetro for especificado mais de uma vez, a regra é aplicada se pelo menos um dos argumentos for válido.
 
 #### Ignorando/Negando requisições.
 
