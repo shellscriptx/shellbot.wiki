@@ -242,11 +242,11 @@ Parâmetro|Tipo|Obrigatório|Descrição
 
 #### Verificação
 
-As regras são verificadas sequêncialmente na ordem em que foram definidas e, se a mensagem enviada satisfazer os critérios estabelecidos, a ação é aplicada (se presente) e salta para a próxima requisição. Se um determinado parâmetro for especificado mais de uma vez, a regra é aplicada se pelo menos um dos argumentos for válido.
+As regras são verificadas sequêncialmente na ordem em que foram definidas e, se a mensagem enviada satisfazer os critérios estabelecidos, a ação é aplicada (se presente) e salta para a próxima requisição. Se um determinado parâmetro for especificado mais de uma vez a regra é aplicada se pelo menos um dos argumentos for válido.
 
 #### Ignorando/Negando requisições.
 
-Além da permissiva é possível definir uma regra que funcione como uma negativa de critérios, omitindo o parâmetro `-a, --action`. Uma regra sem ação vinculada é útil quando precisamos simplesmente ignorar uma requisição ao invés de tratá-la. Para esse tipo de implementação é recomendado que precedam as regras de ação, ou seja, não se pode proibir o que já foi permitido antes. :D
+Além da permissiva é possível definir uma regra que funcione como uma negativa de critérios, omitindo o parâmetro `-a, --action`. Uma regra sem ação vinculada é útil quando precisamos simplesmente ignorar uma requisição ao invés de tratá-la. Para esse tipo de implementação é recomendado que precedam as regras de ação, ou seja, não se pode proibir o que já foi permitido. :D
 
 #### Exemplo:
 
