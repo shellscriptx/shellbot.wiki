@@ -271,7 +271,7 @@ ShellBot.setMessageRules	--name 'executar_comando'	\
 
 ## <a name="manageRules">ShellBot.manageRules</a>
 
-Use essa função para gerenciar/executar as regras definidas para mensagens de usuários. Executa a função (se presente) somente se a mensagem satisfazer o conjunto de regras a qual está vinculada. (Veja também: [ShellBot.setMessageRules](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#shellbotsetmessagerules)). Retorna `true` se uma regra for aplicada, caso contrário `false`.
+Use essa função para gerenciar/executar as regras definidas para mensagens de usuários. Executa a função (se presente) somente se a mensagem satisfazer o conjunto de regras a qual está vinculada. Retorna `true` se uma regra for aplicada, caso contrário `false`. (Veja também: [ShellBot.setMessageRules](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#shellbotsetmessagerules)). 
 
 #### Uso:
 ```
