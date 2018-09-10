@@ -240,6 +240,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 \-\-exec <_comandos_>|String|Nâo|Lista de comandos. Executa os comandos em um shell não interativo no host local e envia uma mensagem automática ao remetente contendo o retorno do comando (se presente). Se o retorno for superior a 4096 caracteres o mesmo será divido em blocos menores até que todo contéudo seja enviado. Utilize os argumentos posicionais `${1}...${N}` para expandir os elementos da mensagem, ou seja, cada argumento representa a posição da palavra no texto, exemplo: `mensagem de teste` onde `${1} => mensagem, ${2} => de e ${3} => teste` e assim respectivamente. Use aspas simples (') para evitar a expansão de variáveis, exemplo: `--exec 'cmd ${1}; cmd ${2}; cmd ${3} ...'`. **(ATENÇÃO: Utilize esse parâmetro com prudência vinculando-o somente à regras restritas.)**|
 
 > Nota: São suportados múltiplos parâmetros na mesma regra. (exceto: `-t, --text`, `-a, --action`, `--exec` e `-k, --reply_message`)
+
 > 		O parâmetro `-a, --action` possui precedência na execução em relação ao `--exec` caso ambos sejam especificados na mesma regra.
 
 #### Verificação
