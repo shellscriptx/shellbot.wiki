@@ -241,7 +241,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 
 > Nota: São suportados múltiplos parâmetros na mesma regra. (exceto: `-t, --text`, `-a, --action`, `--exec` e `-k, --reply_message`)
 
-> 		O parâmetro `-a, --action` possui precedência na execução em relação ao `--exec` caso ambos sejam especificados na mesma regra.
+> O parâmetro `-a, --action` possui precedência na execução em relação ao `--exec` caso ambos sejam especificados na mesma regra.
 
 #### Verificação
 
