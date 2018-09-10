@@ -237,8 +237,10 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -j, --user_status <_status_>|String|Não|Status do usuário em um grupo ou super-grupo. (`creator`, `administrator`, `member`, `restricted`, `left` ou `kicked`)|
 -x, --message_status <_status_>|String|Não|Status da mensagem. (pode ser: `edited`, `pinned` e `forwarded`)|
 -k, --reply_message <_texto_>|String|Não|Envia automaticamente um texto de resposta ao usuário. (suporta somente formatação `markdown`)|
+    --exec <_comandos_>|String|Nâo|Lista de comandos. Executa os comandos em um shell não interativo no host local e envia uma mensagem automática ao remetente contendo o retorno do comando (se presente). Se o retorno for superior a 4096 caracteres o mesmo será divido em blocos menores até que todo contéudo seja enviado. Utilize os argumentos posicionais `${1}...${N}` para expandir os elementos da mensagem, ou seja, cada argumento representa a posição da palavra no texto, exemplo: `mensagem de teste` onde `${1} => mensagem, ${2} => de e ${3} => teste` e assim respectivamente. Use aspas simples (') para evitar a expansão de variáveis, exemplo: `--exec 'cmd ${1}; cmd ${2}; cmd ${3} ...'`. **(ATENÇÃO: Utilize esse parâmetro com prudência vinculando-o somente à regras restritas.)**|
 
-> Nota: São suportados múltiplos parâmetros na mesma regra. (exceto: `-t, --text`, `-a, --action` e `-k, --reply_message`)
+> Nota: São suportados múltiplos parâmetros na mesma regra. (exceto: `-t, --text`, `-a, --action`, `--exec` e `-k, --reply_message`)
+> 		O parâmetro `-a, --action` possui precedência na execução em relação ao `--exec` caso ambos sejam especificados na mesma regra.
 
 #### Verificação
 
@@ -285,10 +287,8 @@ Parâmetro|Tipo|Obrigatório|Descrição
 
 Se o modo `monitor` estiver ativado é retornado as informações referentes a regra aplicada no seguinte formato: 
 
-
-
 ```
-[ShellBot.manageRules]: <nmsg>: <data>: <hora>: <tipo>: <grupo>: <usuario>: <arquivo>: <linha>: <regra>: <acao>
+[ShellBot.manageRules]: <nmsg>: <data> <hora>: <tipo>: <grupo>: <usuario>: <arquivo>: <linha>: <regra>: <acao>: <comandos>
 ```
 
 ## <a name="forwardMessage">ShellBot.forwardMessage</a>

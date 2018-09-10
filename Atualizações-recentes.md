@@ -1,3 +1,12 @@
+#### 10 de Setembro de 2018
+
+#### Versão 5.8
+
+* Foram realizadas correções menores.
+* As regras aplicas por [ShellBot.manageRules](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#shellbotmanagerules) agora são registradas em `-l, --log_file` no método [ShellBot.init](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#init).
+* Novo parâmetro
+	* Adicionado o parâmetro `--exec` a função [ShellBot.setMessageRules](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#setMessageRules) para execução de comandos shell. Veja o exemplo: [BotTerminal.sh](https://github.com/shellscriptx/shellbot/blob/master/exemplos/BotTerminal.sh)
+
 #### 19 de Agosto de 2018
 
 #### Versão 5.7
@@ -23,7 +32,7 @@
 * Correção de erro.
     * Foi corrigido o erro de compatibilidade da função `gsub` em versões compiladas do pacote `jq`.
 * Nova função.
-    * Foram adicionadas as funções [ShellBot.setMessageRules](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#shellbotsetmessagerules) e [ShellBot.manageRules](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#shellbotmanageRules) para criação/gerenciamento de regras em mensagens enviadas. (Exemplo: [MessageRules.sh](https://github.com/shellscriptx/shellbot/blob/dev/exemplos/MessageRules.sh))
+    * Foram adicionadas as funções [ShellBot.setMessageRules](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#shellbotsetmessagerules) e [ShellBot.manageRules](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#shellbotmanageRules) para criação/gerenciamento de regras em mensagens enviadas. (Exemplo: [MessageRules.sh](https://github.com/shellscriptx/shellbot/blob/master/exemplos/MessageRules.sh))
 
 #### 10 de Abril de 2018
 
