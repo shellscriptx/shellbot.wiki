@@ -4,9 +4,9 @@
 
 * Os métodos com os parâmetros `--text` e `--caption` agora interpretam automaticamente caracteres de formatação.
 * Novo parâmetro
-	* Foram adicionados na função [ShellBot.setMessageRules](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#setMessageRules) os parâmetros `--bot_send_message`, `--bot_reply_message` e `--bot_forward_message` para o envio prévio de mensagens.
-	* Adicionado na função [ShellBot.setMessageRules](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#setMessageRules) o parâmetro `--bot_parse_mode` para formatação de mensagem prévia.
-	* Adicionado o parâmetro `--continue` a função [ShellBot.setMessageRules](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#setMessageRules) para tratamento subsequente de regras.
+	* Foram adicionados à função [ShellBot.setMessageRules](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#setMessageRules) os parâmetros `--bot_send_message`, `--bot_reply_message` e `--bot_forward_message` para o envio prévio de mensagens.
+	* Adicionado à função [ShellBot.setMessageRules](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#setMessageRules) o parâmetro `--bot_parse_mode` para formatação de mensagem prévia.
+	* Adicionado o parâmetro `--continue` à função [ShellBot.setMessageRules](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#setMessageRules) para tratamento subsequente de regras.
 * O parâmetro `--exec` da função [ShellBot.setMessageRules](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#setMessageRules) agora suporta [expansão de variáveis](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#expans%C3%A3o-de-vari%C3%A1veis) e [argumentos posicionais](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#argumentos-posicionais).
 * Os parâmetros `--bot_send_message` e `--bot_reply_message` da função [ShellBot.setMessageRules](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#setMessageRules) agora suportam [argumentos posicionais](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#argumentos-posicionais).
 * Os parâmetros `--user_id`, `--username`, `--chat_id`, `--chat_name`, `--chat_type`, `--language_code`, `--message_id`, `--is_bot`, `--mime_type`, `--query_data`, `--query_id`, `--num_args`, `--weekday` e `--user_status` da função [ShellBot.setMessageRules](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#setMessageRules) agora suportam [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#grupo-de-captura).
