@@ -338,7 +338,7 @@ ShellBot.setMessageRules	--name 'shell_linux'		\
 							--exec '${@:2}'				# Executa os argumentos. (exceto: '/shell')
 ```
 
-**ATENÇÃO:** Caso seja necessário acessar os elementos da mensagem é altamente recomendado o uso do [argumento posicional](), pois o valor é acessado por referência e não por substituíção como ocorre na [expansão da variável](), ou seja, se o valor de `${message_text}` conter a sintaxe de um comando válido o mesmo é executado prematuramente. Se deseja acessar todos os elementos da mensagem, utilize `$@`ou `$*` ao invés `${message_text}`.
+**ATENÇÃO:** Caso seja necessário acessar os elementos da mensagem é altamente recomendado o uso do [argumento posicional](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#argumentos-posicionais), pois o valor é acessado por referência e não por substituíção como ocorre na [expansão da variável](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#expans%C3%A3o-de-vari%C3%A1veis), ou seja, se o valor de `${message_text}` conter a sintaxe de um comando válido o mesmo é executado prematuramente. Se deseja acessar todos os elementos da mensagem, utilize `$@`ou `$*` ao invés `${message_text}`.
 
 #### Verificação
 
