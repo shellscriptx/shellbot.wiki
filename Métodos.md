@@ -254,12 +254,22 @@ Parâmetro|Tipo|Obrigatório|Descrição
 
 O grupo de captura é um conjunto contendo uma lista de elementos a serem verificados e que retorna verdadeiro se um elemento for encontrado. Os elementos podem ser delimitados por uma vírgula `,` ou PIPE `|` e deve respeitar a seguinte sintaxe:
 
+Grupo
+
 ```
-[!](item1,item2,item3,...) ou [!](item1|item2|item3|...)
+item1,item2,item3,... ou item1|item2|item3|...
+```
+
+Grupo (negado)
+
+Utilize o metacaractere `!` para definir um grupo negado, ou seja, tudo exceto o que foi especificado.
+
+```
+!(item1,item2,item3,...) ou !(item1|item2|item3|...)
 ```
 > Obs: não pode conter espaços entre os elementos.
 
-Utilize o metacaractere `!` para definir um grupo negado, ou seja, tudo exceto o que foi especificado.
+
 
 #### Exemplo:
 
