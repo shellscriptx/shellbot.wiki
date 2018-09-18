@@ -282,7 +282,7 @@ ShellBot.setMessageRules	--name 'comando_admins'
 							--command '/totalmembros'				\
 							--chat_type '!(private)' 				\	# Qualquer chat. (exceto: privado)
 							--user_status 'administrator' 			\	# Somente admnistradores
-							--username '(admin3,admin6,admin8)'		\	# Somente 'admin3', 'admin6' e 'admin8'
+							--username 'admin3,admin6,admin8'		\	# Somente 'admin3', 'admin6' e 'admin8'
 							--exec 'ShellBot.getChatMembersCount --chat_id ${message_chat_id} | cut -d"|" -f2'
 
 # Obs: remova os comentários antes de usar.
