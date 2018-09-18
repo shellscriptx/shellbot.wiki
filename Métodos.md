@@ -297,7 +297,7 @@ ShellBot.setMessageRules	--name 'retornar_id' 									\
 
 #### Argumentos posicionais
 
-O argumento posicional é análogo ao recurso de expansão, porém permite acessar elementos específicos da mensagem enviada pelo usuário informando o `${N}` elemento, onde `N` é um inteiro que representa sua posição e que é delimitada por um espaço  (` `). Utilize os metacaracteres `@` ou `\*` para capturar todos os argumentos, para mais detalhes: `$ man bash`.
+O argumento posicional é análogo ao recurso de expansão, porém permite acessar elementos específicos da mensagem enviada pelo usuário informando o `${N}` elemento, onde `N` é um inteiro que representa sua posição e que é delimitada por um espaço  (` `). Utilize os metacaracteres `@` ou `*` para capturar todos os argumentos, para mais detalhes: `$ man bash`.
 
 É possível construir uma linha de comando dinâmica com os argumentos fornecidos na mensagem.
 
@@ -338,7 +338,7 @@ ShellBot.setMessageRules	--name 'shell_linux'		\
 							--exec '${@:2}'				# Executa os argumentos. (exceto: '/shell')
 ```
 
-**ATENÇÃO:** Caso seja necessário acessar os elementos da mensagem é altamente recomendado o uso do [argumento posicional](), pois o valor é acessado por referência e não por substituíção como ocorre na [expansão da variável](), ou seja, se o valor de `${message_text}` conter a sintaxe de um comando válido o mesmo é executado prematuramente. Se deseja acessar todos os elementos da mensagem, utilize `$@` ou `$\*` ao invés `${message_text}`.
+**ATENÇÃO:** Caso seja necessário acessar os elementos da mensagem é altamente recomendado o uso do [argumento posicional](), pois o valor é acessado por referência e não por substituíção como ocorre na [expansão da variável](), ou seja, se o valor de `${message_text}` conter a sintaxe de um comando válido o mesmo é executado prematuramente. Se deseja acessar todos os elementos da mensagem, utilize `$@`ou `$*` ao invés `${message_text}`.
 
 #### Verificação
 
