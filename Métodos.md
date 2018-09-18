@@ -257,7 +257,11 @@ O grupo de captura é um conjunto contendo uma lista de elementos a serem verifi
 Grupo
 
 ```
-item1,item2,item3,... ou item1|item2|item3|...
+item1,item2,item3,... 
+
+ou 
+
+item1|item2|item3|...
 ```
 
 Grupo (negado)
@@ -265,7 +269,11 @@ Grupo (negado)
 Utilize o metacaractere `!` para definir um grupo negado, ou seja, tudo exceto o que foi especificado.
 
 ```
-!(item1,item2,item3,...) ou !(item1|item2|item3|...)
+!(item1,item2,item3,...)
+
+ou
+
+!(item1|item2|item3|...)
 ```
 > Obs: não pode conter espaços entre os elementos.
 
@@ -277,13 +285,13 @@ Liberando o comando `/totalmembros` somente para administradores específicos.
 
 ```bash
 # Modo: --return value (ShellBot.init)
-ShellBot.setMessageRules	--name 'comando_admins'				
-							--entitie_type bot_command 				\
-							--command '/totalmembros'				\
-							--chat_type '!(private)' 				\	# Qualquer chat. (exceto: privado)
-							--user_status 'administrator' 			\	# Somente admnistradores
-							--username 'admin3,admin6,admin8'		\	# Somente 'admin3', 'admin6' e 'admin8'
-							--exec 'ShellBot.getChatMembersCount --chat_id ${message_chat_id} | cut -d"|" -f2'
+ShellBot.setMessageRules    --name 'comando_admins'	        \
+                            --entitie_type bot_command	        \
+			    --command '/totalmembros'	        \
+			    --chat_type '!(private)'	        \	# Qualquer chat. (exceto: privado)
+			    --user_status 'administrator'       \	# Somente admnistradores
+			    --username 'admin3,admin6,admin8'	\	# Somente 'admin3', 'admin6' e 'admin8'
+			    --exec 'ShellBot.getChatMembersCount --chat_id ${message_chat_id} | cut -d"|" -f2'
 
 # Obs: remova os comentários antes de usar.
 ```
@@ -296,13 +304,13 @@ O recurso de expansão permite acessar o valor de uma determinada variável por 
 
 Criando um comando chamado `/meuid` que retorna o id do usuário.
 
-```bash
-ShellBot.setMessageRules	--name 'retornar_id' 									\
-							--entitie_type bot_command 								\
-							--num_args	1											\
-							--command '/meuid'										\
-							--bot_send_message '*O seu id é:* ${message_from_id}' 	\
-							--bot_parse_mode markdown
+```
+ShellBot.setMessageRules    --name 'retornar_id' 	                                \
+			    --entitie_type bot_command	                                \
+		            --num_args 1		                                \
+			    --command '/meuid'                                          \
+			    --bot_send_message '*O seu id é:* ${message_from_id}' 	\
+			    --bot_parse_mode markdown
 ```
 
 #### Argumentos posicionais
@@ -319,12 +327,12 @@ Sintaxe: `/egrep padrao arquivo`
 
 ```bash
 ShellBot.setMessageRules	--name 'cmd_egrep' 			\
-							--entitie_type bot_command	\
-							--chat_type	private			\
-							--username 'admin'			\
-							--command '/egrep'			\
-							--num_args 3				\
-							--exec 'grep -E "$2" $3'
+				--entitie_type bot_command	        \
+				--chat_type	private			\
+				--username 'admin'			\
+				--command '/egrep'			\
+				--num_args 3				\
+				--exec 'grep -E "$2" $3'
 ```
 > Observação: Para evitar que o retorno seja enviado ao usuário basta suprimir a saída do mesmo inserindo `&>/dev/null` ao final do comando, exemplo: `comandos .... &>/dev/null`
 
@@ -340,12 +348,12 @@ Sintaxe: `/shell commandos...`
 #
 # Obs: Substitua os campos <...> pelas informações do seu usuário (Telegram).
 ShellBot.setMessageRules	--name 'shell_linux'		\
-							--entitie_type bot_command	\
-							--command '/shell'			\
-							--chat_type private			\
-							--user_id <ROOT_ID>			\
-							--username '<ROOT_NAME>'	\
-							--exec '${@:2}'				# Executa os argumentos. (exceto: '/shell')
+				--entitie_type bot_command	\
+				--command '/shell'		\
+				--chat_type private		\
+				--user_id <ROOT_ID>		\
+				--username '<ROOT_NAME>'	\
+				--exec '${@:2}'			# Executa os argumentos. (exceto: '/shell')
 ```
 
 **ATENÇÃO:** Caso seja necessário acessar os elementos da mensagem é altamente recomendado o uso do [argumento posicional](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#argumentos-posicionais), pois o valor é acessado por referência e não por substituíção como ocorre na [expansão da variável](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#expans%C3%A3o-de-vari%C3%A1veis), ou seja, se o valor de `${message_text}` conter a sintaxe de um comando válido o mesmo é executado prematuramente. Se deseja acessar todos os elementos da mensagem, utilize `$@`ou `$*` ao invés `${message_text}`.
