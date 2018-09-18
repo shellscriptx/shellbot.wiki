@@ -215,47 +215,144 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -a, --action <_funcao_>|String|Não|Identificador de uma função válida. Define a função de ação para as regras estabelecidas.|
 -z, --action_args <_argumentos_>|String|Não|Lista de argumentos passados na chamada da função de ação. Se o parâmetro for omitido assume como padrão os argumentos posicionais contidos na mensagem.|
 -c, --command <_comando_>|String|Não|Comando do bot. O comando deve sempre começar com o símbolo `/` e não pode ter mais de 32 caracteres cujo suportados são: `[a-zA-Z0-9_]`. (Nota: Somente comandos de inicio de linha são considerados)|
--i, --user_id <_identificador_>|Integer|Nâo|Identificador exclusivo do usuário.|
--u, --username <_nome_>|String|Não|Nome do usuário.|
--h, --chat_id <_identificador_>|Integer|Não|Identificador exclusivo do bate-papo.|
--v, --chat_name <_nome_>|String|Não|Nome exclusivo do grupo.|
--y, --chat_type <_tipo_>|String|Não|Tipo do bate-papo. (Tipos: `private`, `group`, `supergroup`)|
--l, --language_code <_code_>|String|Não|[IETF language tag](https://en.wikipedia.org/wiki/IETF_language_tag) do idioma do usuário.|
--m, --message_id <_identificador_>|Integer|Não|Identificador exclusivo da mensagem.|
--b, --is_bot <_valor_>|Boolean|Não|Se o usuário é um bot.|
--t, --text <_padrao_>|String|Nâo|Um padrão ou uma sequência de caracteres contidos no corpo da mensagem. (Nota: Expressões regulares são suportadas)|
+-i, --user_id <_identificador_>|Integer|Nâo|Identificador exclusivo do usuário. Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#grupo-de-captura).|
+-u, --username <_nome_>|String|Não|Nome do usuário. Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#grupo-de-captura).|
+-h, --chat_id <_identificador_>|Integer|Não|Identificador exclusivo do bate-papo. Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#grupo-de-captura).|
+-v, --chat_name <_nome_>|String|Não|Nome exclusivo do grupo. Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#grupo-de-captura).|
+-y, --chat_type <_tipo_>|String|Não|Tipo do bate-papo. (Tipos: `private`, `group`, `supergroup`). Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#grupo-de-captura).|
+-l, --language_code <_code_>|String|Não|[IETF language tag](https://en.wikipedia.org/wiki/IETF_language_tag) do idioma do usuário. Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#grupo-de-captura).|
+-m, --message_id <_identificador_>|Integer|Não|Identificador exclusivo da mensagem. Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#grupo-de-captura).|
+-b, --is_bot <_valor_>|Boolean|Não|Se o usuário é um bot. Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#grupo-de-captura).|
+-t, --text <_padrao_>|String|Nâo|Um padrão ou uma sequência de caracteres contidos no corpo da mensagem. Suporta Expressões regulares.|
 -n, --entitie_type <_entidade_>|String|Nâo|Tipo da entidade da mensagem. (Entidades: `mention`, `hashtag`, `bot_command`, `url`, `email`, `bold`, `italic`, `code pre`, `text_link`, `text_mention`, `cashtag` e `phone_number`)|
 -f, --file_type <_tipo_>|String|Não|Tipo do arquivo enviado. (Tipos: `photo`, `document`, `sticker`, `gif`, `video`, `audio`, `voice`, `contact` e `location`)|
--p, --mime_type <_nome_>|String|Não|Identificador do formato do arquivo transmitido.|
--q, --query_data <_valor_>|String|Nâo|Dados associados ao botão de retorno de chamada.|
--r, --query_id <_identificador_>|Integer|Não|ID exclusivo do teclado.|
--g, --chat_member <_status_>|String|Não|Status do usuário em um grupo. (Status: `left` e `new`)|
--o, --num_args <_nargs_>|Integer|Não|Número de argumentos contidos na mensagem, cuja sequência de caracteres é delimitada por `' '` (espaço).|
+-p, --mime_type <_nome_>|String|Não|Identificador do formato do arquivo transmitido. Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#grupo-de-captura).|
+-q, --query_data <_valor_>|String|Nâo|Dados associados ao botão de retorno de chamada. Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#grupo-de-captura).|
+-r, --query_id <_identificador_>|Integer|Não|ID exclusivo do teclado. Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#grupo-de-captura).|
+-g, --chat_member <_status_>|String|Não|Status do usuário em um grupo. (Status: `left` e `new`).|
+-o, --num_args <_nargs_>|Integer|Não|Número de argumentos contidos na mensagem, cuja sequência de caracteres é delimitada por `' '` (espaço). Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#grupo-de-captura).|
 -e, --time <_hora_>|String|Não|Período entre hora inicial e final. (Formato: `HH:MM-HH:MM`)|
 -d, --date <_data_>|String|Nâo|Período entre data inicial e final. (Formato: `%d/%m/%Y-%d/%m/%Y`)|
--w, --weekday <_dia_>|Integer|Nâo|Dia da semana `(1..7)`. 1 é segunda-feira.|
--j, --user_status <_status_>|String|Não|Status do usuário em um grupo ou super-grupo. (`creator`, `administrator`, `member`, `restricted`, `left` ou `kicked`)|
+-w, --weekday <_dia_>|Integer|Nâo|Dia da semana `(1..7)`. 1 é segunda-feira. Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#grupo-de-captura)|
+-j, --user_status <_status_>|String|Não|Status do usuário em um grupo ou super-grupo. (`creator`, `administrator`, `member`, `restricted`, `left` ou `kicked`). Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#grupo-de-captura).|
 -x, --message_status <_status_>|String|Não|Status da mensagem. (pode ser: `edited`, `pinned` e `forwarded`)|
--k, --reply_message <_texto_>|String|Não|Envia automaticamente um texto de resposta ao usuário. (suporta somente formatação `markdown`)|
-\-\-exec <_comandos_>|String|Nâo|Lista de comandos. Executa os comandos em um shell não interativo no host local e envia uma mensagem automática ao remetente contendo o retorno do comando (se presente). Se o retorno for superior a 4096 caracteres o mesmo será divido em blocos menores até que todo contéudo seja enviado. Utilize os argumentos posicionais `${1}...${N}` para expandir os elementos da mensagem, ou seja, cada argumento representa a posição da palavra no texto, exemplo: `mensagem de teste` onde `${1} => mensagem, ${2} => de e ${3} => teste` e assim respectivamente. Use aspas simples (`'`) para evitar a expansão de variáveis, exemplo: `--exec 'cmd ${1}; cmd ${2}; cmd ${3} ...'`. **(ATENÇÃO: Utilize esse parâmetro com prudência vinculando-o somente à regras restritas.)**|
+\-\-bot_reply_message <_texto_>|String|Não|Envia automaticamente uma mensagem de resposta ao usuário. Suporta [expansão de variáveis](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#expansao-de-variaveis).|
+\-\-bot_send_message <_texto_>|String|Nâo|Envia automaticamente uma mensagem ao usuário. Suporta somente [expansão de variáveis](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#expansao-de-variaveis).|
+\-\-bot_forward_message <_identificador_>|Integer|Não|Encaminha a mensagem para o identificador do bate-papo especificado.|
+\-\-bot_reply_markup <_teclado_>|ReplyKeyboardMarkup|Nâo|Interface do teclado personalizada. (Veja: <a href="#ReplyKeyboardMarkup">ShellBot.ReplyKeyboardMarkup</a>)
+\-\-bot_parse_mode <_modo_>|String|Nâo|Modo de formatação. Define a formatação do texto para ` --bot_reply_message` e `--bot_send_message'. Suporta somente formatação `markdown` e `html`|
+\-\-exec <_comandos_>|String|Nâo|Lista de comandos. Executa os comandos em um shell não interativo no host local e envia uma mensagem automática ao remetente contendo o retorno do comando (se presente). Se o retorno for superior a 4096 caracteres o mesmo será divido em blocos menores até que todo contéudo seja enviado. O PIPE `|`  é suportado somente em declarações explícitas, caso contrário será interpretado como um caractere literal. Suporta [expansão de variáveis](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#expansao-de-variaveis) e [argumentos posicionais](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#argumentos-posicionais). **(ATENÇÃO: Utilize esse parâmetro com prudência vinculando-o somente à regras restritas.)**|
+\-\-continue|Nenhum|Não|Aplica a ação e continua a verificação das regras subsequentes.|
 
-> Nota: São suportados múltiplos parâmetros na mesma regra. (exceto: `-t, --text`, `-a, --action`, `--exec` e `-k, --reply_message`)
+> Nota: São suportados múltiplos parâmetros na mesma regra. (exceto: `-t, --text`, `-a, --action`, `--exec`, `--bot_reply_message`, `--bot_send_message`, `--bot_parse_mode` e `--bot_reply_markup`)
 
 > O parâmetro `-a, --action` possui precedência na execução em relação ao `--exec` caso ambos sejam especificados na mesma regra.
 
+> Utilize somente aspas simples (`'`) nos parâmetros `--bot_reply_message`, `--bot_send_message` e `--exec` para evitar a expansão prematura.
+
+#### Grupo de captura
+
+O grupo de captura é um conjunto contendo uma lista de elementos a serem verificados e que retorna verdadeiro se um elemento for encontrado. Os elementos podem ser delimitados por uma vírgula `,` ou PIPE `|` e deve respeitar a seguinte sintaxe:
+
+```
+[!](item1,item2,item3,...) ou [!](item1|item2|item3|...)
+```
+> Obs: não pode conter espaços entre os elementos.
+
+Utilize o metacaractere `!` para definir um grupo negado, ou seja, tudo exceto o que foi especificado.
+
+#### Exemplo:
+
+Liberando o comando `/totalmembros` somente para administradores específicos.
+
+```bash
+# Modo: --return value (ShellBot.init)
+ShellBot.setMessageRules	--name 'comando_admins'				
+							--entitie_type bot_command 				\
+							--command '/totalmembros'				\
+							--chat_type '!(private)' 				\	# Qualquer chat. (exceto: privado)
+							--user_status 'administrator' 			\	# Somente admnistradores
+							--username '(admin3,admin6,admin8)'		\	# Somente 'admin3', 'admin6' e 'admin8'
+							--exec 'ShellBot.getChatMembersCount --chat_id ${message_chat_id} | cut -d"|" -f2'
+
+# Obs: remova os comentários antes de usar.
+```
+
+#### Expansão de variáveis
+
+O recurso de expansão permite acessar o valor de uma determinada variável por meio do seu identificador único, exemplo: `${var}`.
+
+#### Exemplo:
+
+Criando um comando chamado `/meuid` que retorna o id do usuário.
+
+```bash
+ShellBot.setMessageRules	--name 'retornar_id' 									\
+							--entitie_type bot_command 								\
+							--num_args	1											\
+							--command '/meuid'										\
+							--bot_send_message '*O seu id é:* ${message_from_id}' 	\
+							--bot_parse_mode markdown
+```
+
+#### Argumentos posicionais
+
+O argumento posicional é análogo ao recurso de expansão, porém permite acessar elementos específicos da mensagem enviada pelo usuário informando o `${N}` elemento, onde `N' é um inteiro que representa sua posição e que é delimitada por um espaço  (` `). Utilize os metacaracteres `@` ou `\*` para capturar todos os argumentos, para mais detalhes: `$ man bash`.
+
+É possível construir uma linha de comando dinâmica com os argumentos fornecidos na mensagem.
+
+#### Exemplo 1:
+
+Criando uma regra que simula a função do comando egrep.
+
+Sintaxe: `/egrep padrao arquivo`
+
+```bash
+ShellBot.setMessageRules	--name 'cmd_egrep' 			\
+							--entitie_type bot_command	\
+							--chat_type	private			\
+							--username 'admin'			\
+							--command '/egrep'			\
+							--num_args 3				\
+							--exec 'grep -E "$2" $3'
+```
+> Observação: Para evitar que o retorno seja enviado ao usuário basta suprimir a saída do mesmo inserindo `&>/dev/null` ao final do comando, exemplo: `comandos .... &>/dev/null`
+
+#### Exemplo 2:
+
+Implementando um shell linux que executa qualquer comando enviado pelo usuário. (Nota: Esse exemplo é somente para fins ditáticos, dada as circustâncias e riscos aplique somente em regras restritivas.)
+
+Sintaxe: `/shell commandos...`
+
+```bash
+# Aceita a requisição no privado e executa o comando somente
+# para o usuário especificado.
+#
+# Obs: Substitua os campos <...> pelas informações do seu usuário (Telegram).
+ShellBot.setMessageRules	--name 'shell_linux'		\
+							--entitie_type bot_command	\
+							--command '/shell'			\
+							--chat_type private			\
+							--user_id <ROOT_ID>			\
+							--username '<ROOT_NAME>'	\
+							--exec '${@:2}'				# Executa os argumentos. (exceto: '/shell')
+```
+
+**ATENÇÃO:** Caso seja necessário acessar os elementos da mensagem é altamente recomendado o uso do [argumento posicional](), pois o valor é acessado por referência e não por substituíção como ocorre na [expansão da variável](), ou seja, se o valor de `${message_text}` conter a sintaxe de um comando válido o mesmo é executado prematuramente. Se deseja acessar todos os elementos da mensagem, utilize `$@` ou `$\*` ao invés `${message_text}`.
+
 #### Verificação
 
-As regras são verificadas sequêncialmente na ordem em que foram definidas e, se a mensagem enviada satisfazer os critérios estabelecidos, a ação é aplicada (se presente) e salta para a próxima requisição. Se um determinado parâmetro for especificado mais de uma vez a regra é aplicada se pelo menos um dos argumentos for válido.
+As regras são verificadas sequêncialmente na ordem em que foram definidas e, se a mensagem enviada satisfazer os critérios estabelecidos a ação é aplicada (se presente) e salta para a próxima requisição (exceto se `--continue` for especiifcado). Se um determinado parâmetro for especificado mais de uma vez a regra é aplicada se pelo menos um dos argumentos for válido.
 
 #### Ignorando/Negando requisições.
 
-Além da permissiva é possível definir uma regra que funcione como uma negativa de critérios, omitindo o parâmetro `-a, --action`. Uma regra sem ação vinculada é útil quando precisamos simplesmente ignorar uma requisição ao invés de tratá-la. Para esse tipo de implementação é recomendado que precedam as regras de ação, ou seja, não se pode proibir o que já foi permitido. :D
+Além da permissiva é possível definir uma regra que funcione como uma negativa de critérios, omitindo o parâmetro `-a, --action` ou `--exec`. Uma regra sem ação vinculada é útil quando precisamos simplesmente ignorar uma requisição ao invés de tratá-la. Para esse tipo de implementação é recomendado que precedam as regras de ação, ou seja, não se pode proibir o que já foi permitido. :D
 
 #### Exemplo:
 
 Ignorando a requisição do comando `/botcmd` para um determinado grupo de usuários, seja ele enviado em um super-grupo ou privado. (Veja também:  [manageRules.sh](https://github.com/shellscriptx/shellbot/blob/master/exemplos/MessageRules.sh))
 
-```
+```bash
 # Negar
 ShellBot.setMessageRules	--name 'negar_commando_usuarios' 	\
 				--command '/botcmd' 			\
@@ -289,7 +386,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 Se o modo `monitor` estiver ativado é retornado as informações referentes a regra aplicada no seguinte formato: 
 
 ```
-[ShellBot.manageRules]: <nmsg>: <data> <hora>: <tipo>: <grupo>: <usuario>: <arquivo>: <linha>: <regra>: <acao>: <comandos>
+\[ShellBot.manageRules\]: <nmsg>: <data> <hora>: <tipo>: <grupo>: <usuario>: <arquivo>: <linha>: <regra>: <acao>: <comandos>
 ```
 
 ## <a name="forwardMessage">ShellBot.forwardMessage</a>
@@ -300,7 +397,7 @@ Encaminha mensagem para um usuário/grupo/canal especificado.
 ```
 ShellBot.forwardMessage --chat_id identificador --from_chat_id identificador --message_id identificador ...
 ```
-> São mencionados acima somente os parâmetros obrigatórios da função, tendo o `…` como extensão para os opcionais.
+> São mencionados acima somente os parâmetros obrigatórios da função, tendo o `...` como extensão para os opcionais.
 
 #### Parâmetros:
 
