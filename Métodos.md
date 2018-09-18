@@ -304,7 +304,7 @@ O recurso de expansão permite acessar o valor de uma determinada variável por 
 
 Criando um comando chamado `/meuid` que retorna o id do usuário.
 
-```
+```bash
 ShellBot.setMessageRules    --name 'retornar_id' 	                                \
 			    --entitie_type bot_command	                                \
 		            --num_args 1		                                \
