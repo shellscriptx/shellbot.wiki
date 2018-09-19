@@ -266,8 +266,6 @@ item1|item2|item3|...
 
 Grupo (negado)
 
-Utilize o metacaractere `!` para definir um grupo negado, ou seja, tudo exceto o que foi especificado.
-
 ```
 !(item1,item2,item3,...)
 
