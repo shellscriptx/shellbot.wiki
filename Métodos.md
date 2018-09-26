@@ -254,7 +254,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 
 O grupo de captura é um conjunto contendo uma lista de elementos a serem verificados e que retorna verdadeiro se um elemento for encontrado. Os elementos podem ser delimitados por uma vírgula `,` ou PIPE `|` e deve respeitar a seguinte sintaxe:
 
-Grupo
+*Grupo*
 
 ```
 item1,item2,item3,... 
@@ -264,7 +264,7 @@ ou
 item1|item2|item3|...
 ```
 
-Grupo (negado)
+*Grupo (negado)*
 
 ```
 !(item1,item2,item3,...)
