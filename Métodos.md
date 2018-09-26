@@ -402,7 +402,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 Se o modo `monitor` estiver ativado é retornado as informações referentes a regra aplicada no seguinte formato: 
 
 ```
-\[ShellBot.manageRules\]: <nmsg>: <data> <hora>: <tipo>: <grupo>: <usuario>: <arquivo>: <linha>: <regra>: <acao>: <comandos>
+[ShellBot.manageRules]: <nmsg>: <data> <hora>: <tipo>: <grupo>: <usuario>: <arquivo>: <linha>: <regra>: <acao>: <comandos>
 ```
 
 ## <a name="forwardMessage">ShellBot.forwardMessage</a>
