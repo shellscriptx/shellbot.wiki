@@ -273,8 +273,8 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -b, --button <_variavel_>|String|Sim|Identificador de uma variável válida. Anexa na `variavel` o botão criado.|
 -l, --line <_linha_>|Integer|Sim|Número da linha.|
 -t, --text <_texto_>|String|Sim|Texto do botão.|
--c, --request_contact <_status_>|Boolean|Opcional. Se for true, o número de telefone do usuário será enviado como contato quando o botão for pressionado. Disponível apenas em bate-papo privado.|
--o, --request_location <_status_>|Boolean|Opcional. Se for true, a localização atual do usuário será enviada quando o botão for pressionado. Disponível apenas em bate-papo privado.|
+-c, --request_contact <_status_>|Boolean|Não|Opcional. Se for true, o número de telefone do usuário será enviado como contato quando o botão for pressionado. Disponível apenas em bate-papo privado.|
+-o, --request_location <_status_>|Boolean|Não|Opcional. Se for true, a localização atual do usuário será enviada quando o botão for pressionado. Disponível apenas em bate-papo privado.|
 
 ## <a name="InlineKeyboardButton">ShellBot.InlineKeyboardButton</a>
 
