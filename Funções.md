@@ -18,26 +18,60 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -f, --flush|nenhum|Nâo|Limpa a lista offset de atualizações do bot. Se houver registros é retornado o `flush_first_id` e `flush_last_id` da lista. Caso contrário seus valores serão iguais a 0 (zero). Quaisquer chamadas, eventos e requisições realizadas serão ignoradas durante o processo de inicialização. Os registros poderão ser recuperados informando o código de deslocamento negativo. Veja: [ShellBot.getUpdates](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#getUpdates) para mais informações.
 -s, --service|nenhum|Nâo|Cria um **Bot Unit Service** no sistema de gerenciamento de processos `systemd` (Nota: requer privilégios de root). Realiza uma chamada em background e habilita o bot na inicialização do sistema. O parâmetro é obrigatório somente se opção `-u, --user` for informada.
 -u, --user <_usuario_>|string|Não|Define o usuário sob o qual a instância do serviço irá executar. Se o parâmetro for omitido, o usuário atual do sistema será utilizado.|
--r, --return <_tipo_>|String|Nâo|Tipo do dado retornado pelos métodos exceto `ShellBot.getUpdates`. Tipos: (`json`, `map` ou `value` [padrão] ). Veja: [tipos de retorno](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#tipos-de-retorno)|
+-r, --return <_tipo_>|String|Nâo|Tipo do dado retornado pelos métodos exceto `ShellBot.getUpdates`. Tipos suportados: `json`, `map` ou `value` [padrão]. Veja: [tipos de retorno](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#tipos-de-retorno)|
 -l, --log_file <_arquivo_>|string|Nâo|Caminho completo do arquivo de log a ser gerado.|
 -o, --log_format <_formato_>|String|Não|Formato padrão de saída do log. Veja: [flags de expansão](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#flags-de-expans%C3%A3o)|
 -d, --delimiter <_delimitador_>|String|Nâo|Define o delimitador padrão utilizado pela API para intercalação dos valores. (padrão: '\|')|
 
-
-> Cada bot criado recebe sua chave única de autenticação (TOKEN) para obter privilégios no momento de invocar seus métodos.
+> Cada bot criado recebe sua chave única de autenticação (TOKEN) para obter privilégios ao invocar seus métodos.
 
 #### Tipos de retorno
 
-É uma coleção de objetos formatado em **tipo** especifico de dado e que é retornado após a chamada de um método.
+É uma coleção de objetos formatado em um **tipo** específico de dado e que é retornado após a chamada de um método.
 
 |Tipo|Descrição|
 |-|-|
-|json|Retorna um objeto json.|
-|value|Retorna somente os valores separados pelo delimitador padrão.|
-|map|Inicializa o array associativo `return` mapeando as chaves e valores retornados. (Não verboso. Somente no modo `monitor`)|
-> Nota: Se a chave contém uma coleção de elementos, os valores dos mesmos são anexados por meio do delimitador. `return[chave]='valor1|valor2|valor3|...'`
+|json|JavaScript Object Notation.|
+|value|Uma coleção de valores separados por um delimitador `\|` [padrão]. Veja o parâmetro: `-d, --delimiter`|
+|map|Mapeia os valores em um array associativo (não verboso). Inicializa o array com o identificador exclusivo `return`, cujo o valor é acessado por meio de uma chave utilizando a seguinte sintaxe: `${return[chave]}`. Se a mesma chave conter uma coleção de elementos os valores são separados pelo delimitador padrão, exemplo: `return[chave]='elemento1\|elemento2\|elemento3'`|
+> Observação: Todos os métodos retornam valores. (exceto: [ShellBot.getUpdates](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#getUpdates))
 
-> O array `return` é instanciado sempre que um método é chamado (exceto: ShellBot.getUpdates).
+**Exemplo:**
+
+```bash
+ShellBot.sendMessage --chat_id 999999999 --text "mensagem de teste"
+```
+
+**Retorno:**
+
+* value [padrão]
+```
+true|36050|111111111|true|BotExemplo|botext_bot|999999999|SHAMAN|x_SHAMAN_x|private|1523386825|Mensagem de teste
+```
+
+* json
+
+```json
+{"ok":true,"result":{"message_id":36050,"from":{"id":111111111,"is_bot":true,"first_name":"BotExemplo","username":"botex_bot"},"chat":{"id":999999999,"first_name":"SHAMAN","username":"x_SHAMAN_x","type":"private"},"date":1523386608,"text":"Mensagem de teste"}}
+```
+
+* map
+
+```
+return[ok]='true'
+return[message_id]='36050'
+return[from_id]='111111111'
+return[from_is_bot]='true'
+return[from_first_name]='BotExemplo'
+return[from_username]='botex_bot'
+return[chat_id]='999999999'
+return[chat_first_name]='SHAMAN'
+return[chat_username]='x_SHAMAN_x'
+return[chat_type]='private'
+return[date]='1523386927'
+return[text]='Mensagem de teste'
+```
+> Obs: Modo `monitor` ativado.
 
 #### Flags de expansão
 
