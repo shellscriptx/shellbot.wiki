@@ -15,7 +15,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 --------------|------|---------|--------
 -t, --token <_token_>|String|Sim|Especificar a  chave única de autenticação (TOKEN)
 -m, --monitor|nenhum|Não|Ativa o modo monitor do bot. Utilize esse parâmetro para exibir no prompt os eventos do chat, tais como: comandos, mensagens e inicialização de variáveis. Para mensagens é necessário que o bot seja administrador do chat. Veja também: [Monitor](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#monitor)|
--f, --flush|nenhum|Nâo|Limpa a lista offset de atualizações do bot. Se houver registros é retornado o `flush_first_id` e `flush_last_id` da lista. Caso contrário seus valores serão iguais a 0 (zero). Quaisquer chamadas, eventos e requisições realizadas serão ignoradas durante o processo de inicialização. Os registros poderão ser recuperados informando o código de deslocamento negativo. Veja: [ShellBot.getUpdates](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#getUpdates) para mais informações.
+-f, --flush|nenhum|Nâo|Limpa a lista offset de atualizações do bot. Se houver registros é retornado o `flush_first_id` e `flush_last_id` da lista. Caso contrário seus valores serão iguais a 0 (zero). Quaisquer chamadas, eventos e requisições realizadas serão ignoradas durante o processo de inicialização. Os registros poderão ser recuperados informando o código de deslocamento negativo. Veja: [ShellBot.getUpdates](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#getUpdates) para mais informações.
 -s, --service|nenhum|Nâo|Cria um **Bot Unit Service** no sistema de gerenciamento de processos `systemd` (Nota: requer privilégios de root). Realiza uma chamada em background e habilita o bot na inicialização do sistema. O parâmetro é obrigatório somente se opção `-u, --user` for informada.
 -u, --user <_usuario_>|string|Não|Define o usuário sob o qual a instância do serviço irá executar. Se o parâmetro for omitido, o usuário atual do sistema será utilizado.|
 -r, --return <_tipo_>|String|Nâo|Tipo do dado retornado pelos métodos exceto `ShellBot.getUpdates`. Tipos suportados: `json`, `map` ou `value` [padrão]. Veja: [tipos de retorno](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#tipos-de-retorno)|
@@ -34,7 +34,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 |json|JavaScript Object Notation.|
 |value|Uma coleção de valores separados por um delimitador `\|` [padrão]. Veja o parâmetro: `-d, --delimiter`|
 |map|Mapeia os valores em um array associativo (não verboso). Inicializa o array com o identificador exclusivo `return`, cujo o valor é acessado por meio de uma chave utilizando a seguinte sintaxe: `${return[chave]}`. Se a mesma chave conter uma coleção de elementos os valores são separados pelo delimitador padrão, exemplo: `return[chave]='elemento1\|elemento2\|elemento3'`|
-> Observação: Todos os métodos retornam valores. (exceto: [ShellBot.getUpdates](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#getUpdates))
+> Observação: Todos os métodos retornam valores. (exceto: [ShellBot.getUpdates](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#getUpdates))
 
 **Exemplo:**
 
@@ -258,7 +258,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 
 A declaração dos elementos no array pode influenciar na forma como os botões são exibidos no Aplicativo. É possível realizar diversas combinações para obter o layout pretendido.
 
-A partir da versão `6.0` a interpretação dos colchetes externos é implícita, ou seja, agora o método [ShellBot.ReplyKeyboardMarkup](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#shellbotreplykeyboardmarkup) trata o objeto recebido como **array de array**. Veja também: [ShellBot.KeyboardButton](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#shellbotKeyboardButton)
+A partir da versão `6.0` a interpretação dos colchetes externos é implícita, ou seja, agora o método [ShellBot.ReplyKeyboardMarkup](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotreplykeyboardmarkup) trata o objeto recebido como **array de array**. Veja também: [ShellBot.KeyboardButton](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotKeyboardButton)
 
 Veja algumas construções válidas:
 
@@ -409,7 +409,7 @@ ShellBot.downloadFile --file_path <caminho> --dir <destino>
 #### Parâmetros:
 Parâmetro|Tipo|Obrigatório|Descrição
 --------------|--------|-------|---------
--f, --file_path <_caminho_>|String|Sim|Caminho do arquivo contido nos servidores do Telegram. Veja: [ShellBot.getFile](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#getFile)|
+-f, --file_path <_caminho_>|String|Sim|Caminho do arquivo contido nos servidores do Telegram. Veja: [ShellBot.getFile](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#getFile)|
 -d, --dir <_destino_>|String|Sim|Diretório destino onde será salvo o arquivo.|
 
 ## <a name="inputMedia">ShellBot.inputMedia</a>
@@ -439,7 +439,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 
 ## <a name="setMessageRules">ShellBot.setMessageRules</a>
 
-Use essa função para definir um conjunto de regras de ação em mensagens enviadas pelo usuário em um grupo, super-grupo ou bate-papo privado. Veja também: [ShellBot.manageRules](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#shellbotmanagerules).
+Use essa função para definir um conjunto de regras de ação em mensagens enviadas pelo usuário em um grupo, super-grupo ou bate-papo privado. Veja também: [ShellBot.manageRules](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotmanagerules).
 
 #### Uso:
 ```
@@ -453,33 +453,33 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -a, --action <_funcao_>|String|Não|Identificador de uma função válida. Define a função de ação para as regras estabelecidas.|
 -z, --action_args <_argumentos_>|String|Não|Lista de argumentos passados na chamada da função de ação. Se o parâmetro for omitido assume como padrão os argumentos posicionais contidos na mensagem.|
 -c, --command <_comando_>|String|Não|Comando do bot. O comando deve sempre começar com o símbolo `/` e não pode ter mais de 32 caracteres cujo suportados são: `[a-zA-Z0-9_]`. (Nota: Somente comandos de inicio de linha são considerados)|
--i, --user_id <_identificador_>|Integer|Nâo|Identificador exclusivo do usuário. Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#grupo-de-captura).|
--u, --username <_nome_>|String|Não|Nome do usuário. Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#grupo-de-captura).|
--h, --chat_id <_identificador_>|Integer|Não|Identificador exclusivo do bate-papo. Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#grupo-de-captura).|
--v, --chat_name <_nome_>|String|Não|Nome exclusivo do grupo. Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#grupo-de-captura).|
--y, --chat_type <_tipo_>|String|Não|Tipo do bate-papo. (Tipos: `private`, `group`, `supergroup`). Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#grupo-de-captura).|
--l, --language_code <_code_>|String|Não|[IETF language tag](https://en.wikipedia.org/wiki/IETF_language_tag) do idioma do usuário. Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#grupo-de-captura).|
--m, --message_id <_identificador_>|Integer|Não|Identificador exclusivo da mensagem. Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#grupo-de-captura).|
--b, --is_bot <_valor_>|Boolean|Não|Se o usuário é um bot. Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#grupo-de-captura).|
+-i, --user_id <_identificador_>|Integer|Nâo|Identificador exclusivo do usuário. Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#grupo-de-captura).|
+-u, --username <_nome_>|String|Não|Nome do usuário. Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#grupo-de-captura).|
+-h, --chat_id <_identificador_>|Integer|Não|Identificador exclusivo do bate-papo. Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#grupo-de-captura).|
+-v, --chat_name <_nome_>|String|Não|Nome exclusivo do grupo. Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#grupo-de-captura).|
+-y, --chat_type <_tipo_>|String|Não|Tipo do bate-papo. (Tipos: `private`, `group`, `supergroup`). Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#grupo-de-captura).|
+-l, --language_code <_code_>|String|Não|[IETF language tag](https://en.wikipedia.org/wiki/IETF_language_tag) do idioma do usuário. Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#grupo-de-captura).|
+-m, --message_id <_identificador_>|Integer|Não|Identificador exclusivo da mensagem. Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#grupo-de-captura).|
+-b, --is_bot <_valor_>|Boolean|Não|Se o usuário é um bot. Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#grupo-de-captura).|
 -t, --text <_padrao_>|String|Nâo|Um padrão ou uma sequência de caracteres contidos no corpo da mensagem. Suporta Expressões regulares.|
 -n, --entitie_type <_entidade_>|String|Nâo|Tipo da entidade da mensagem. (Entidades: `mention`, `hashtag`, `bot_command`, `url`, `email`, `bold`, `italic`, `code pre`, `text_link`, `text_mention`, `cashtag` e `phone_number`)|
 -f, --file_type <_tipo_>|String|Não|Tipo do arquivo enviado. (Tipos: `photo`, `document`, `sticker`, `gif`, `video`, `audio`, `voice`, `contact` e `location`)|
--p, --mime_type <_nome_>|String|Não|Identificador do formato do arquivo transmitido. Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#grupo-de-captura).|
--q, --query_data <_valor_>|String|Nâo|Dados associados ao botão de retorno de chamada. Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#grupo-de-captura).|
--r, --query_id <_identificador_>|Integer|Não|ID exclusivo do teclado. Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#grupo-de-captura).|
+-p, --mime_type <_nome_>|String|Não|Identificador do formato do arquivo transmitido. Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#grupo-de-captura).|
+-q, --query_data <_valor_>|String|Nâo|Dados associados ao botão de retorno de chamada. Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#grupo-de-captura).|
+-r, --query_id <_identificador_>|Integer|Não|ID exclusivo do teclado. Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#grupo-de-captura).|
 -g, --chat_member <_status_>|String|Não|Status do usuário em um grupo. (Status: `left` e `new`).|
--o, --num_args <_nargs_>|Integer|Não|Número de argumentos contidos na mensagem, cuja sequência de caracteres é delimitada por `' '` (espaço). Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#grupo-de-captura).|
+-o, --num_args <_nargs_>|Integer|Não|Número de argumentos contidos na mensagem, cuja sequência de caracteres é delimitada por `' '` (espaço). Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#grupo-de-captura).|
 -e, --time <_hora_>|String|Não|Período entre hora inicial e final. (Formato: `HH:MM-HH:MM`)|
 -d, --date <_data_>|String|Nâo|Período entre data inicial e final. (Formato: `%d/%m/%Y-%d/%m/%Y`)|
--w, --weekday <_dia_>|Integer|Nâo|Dia da semana `(1..7)`. 1 é segunda-feira. Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#grupo-de-captura)|
--j, --user_status <_status_>|String|Não|Status do usuário em um grupo ou super-grupo. (`creator`, `administrator`, `member`, `restricted`, `left` ou `kicked`). Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#grupo-de-captura).|
+-w, --weekday <_dia_>|Integer|Nâo|Dia da semana `(1..7)`. 1 é segunda-feira. Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#grupo-de-captura)|
+-j, --user_status <_status_>|String|Não|Status do usuário em um grupo ou super-grupo. (`creator`, `administrator`, `member`, `restricted`, `left` ou `kicked`). Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#grupo-de-captura).|
 -x, --message_status <_status_>|String|Não|Status da mensagem. (pode ser: `edited`, `pinned`, `forwarded`, `reply` e `callback`)|
-\-\-bot_reply_message <_texto_>|String|Não|Envia automaticamente uma mensagem de resposta ao usuário. Suporta [expansão de variáveis](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#expans%C3%A3o-de-vari%C3%A1veis).|
-\-\-bot_send_message <_texto_>|String|Nâo|Envia automaticamente uma mensagem ao usuário. Suporta somente [expansão de variáveis](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#expans%C3%A3o-de-vari%C3%A1veis).|
+\-\-bot_reply_message <_texto_>|String|Não|Envia automaticamente uma mensagem de resposta ao usuário. Suporta [expansão de variáveis](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#expans%C3%A3o-de-vari%C3%A1veis).|
+\-\-bot_send_message <_texto_>|String|Nâo|Envia automaticamente uma mensagem ao usuário. Suporta somente [expansão de variáveis](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#expans%C3%A3o-de-vari%C3%A1veis).|
 \-\-bot_forward_message <_identificador_>|Integer|Não|Encaminha a mensagem para o identificador do bate-papo especificado.|
 \-\-bot_reply_markup <_teclado_>|ReplyKeyboardMarkup|Nâo|Interface do teclado personalizada. (Veja: <a href="#ReplyKeyboardMarkup">ShellBot.ReplyKeyboardMarkup</a>)
 \-\-bot_parse_mode <_modo_>|String|Nâo|Modo de formatação. Define a formatação do texto para ` --bot_reply_message` e `--bot_send_message'. Suporta somente formatação `markdown` e `html`|
-\-\-exec <_comandos_>|String|Nâo|Lista de comandos. Executa os comandos em um shell não interativo no host local e envia uma mensagem automática ao remetente contendo o retorno do comando (se presente). Se o retorno for superior a 4096 caracteres o mesmo será divido em blocos menores até que todo contéudo seja enviado. O PIPE `\|`  é suportado somente em declarações explícitas, caso contrário será interpretado como um caractere literal. Suporta [expansão de variáveis](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#expans%C3%A3o-de-vari%C3%A1veis) e [argumentos posicionais](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#argumentos-posicionais). **(ATENÇÃO: Utilize esse parâmetro com prudência vinculando-o somente à regras restritas.)**|
+\-\-exec <_comandos_>|String|Nâo|Lista de comandos. Executa os comandos em um shell não interativo no host local e envia uma mensagem automática ao remetente contendo o retorno do comando (se presente). Se o retorno for superior a 4096 caracteres o mesmo será divido em blocos menores até que todo contéudo seja enviado. O PIPE `\|`  é suportado somente em declarações explícitas, caso contrário será interpretado como um caractere literal. Suporta [expansão de variáveis](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#expans%C3%A3o-de-vari%C3%A1veis) e [argumentos posicionais](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#argumentos-posicionais). **(ATENÇÃO: Utilize esse parâmetro com prudência vinculando-o somente à regras restritas.)**|
 \-\-continue|Nenhum|Não|Aplica a ação e continua a verificação das regras subsequentes.|
 
 > Nota: São suportados múltiplos parâmetros na mesma regra. (exceto: `-t, --text`, `-a, --action`, `--exec`, `--bot_reply_message`, `--bot_send_message`, `--bot_parse_mode` e `--bot_reply_markup`)
@@ -594,7 +594,7 @@ ShellBot.setMessageRules	--name 'shell_linux'		\
 				--exec '${@:2}'			# Executa os argumentos. (exceto: '/shell')
 ```
 
-**ATENÇÃO:** Caso seja necessário acessar os elementos da mensagem é altamente recomendado o uso do [argumento posicional](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#argumentos-posicionais), pois o valor é acessado por referência e não por substituíção como ocorre na [expansão da variável](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#expans%C3%A3o-de-vari%C3%A1veis), ou seja, se o valor de `${message_text}` conter a sintaxe de um comando válido o mesmo é executado prematuramente. Se deseja acessar todos os elementos da mensagem, utilize `$@`ou `$*` ao invés `${message_text}`.
+**ATENÇÃO:** Caso seja necessário acessar os elementos da mensagem é altamente recomendado o uso do [argumento posicional](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#argumentos-posicionais), pois o valor é acessado por referência e não por substituíção como ocorre na [expansão da variável](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#expans%C3%A3o-de-vari%C3%A1veis), ou seja, se o valor de `${message_text}` conter a sintaxe de um comando válido o mesmo é executado prematuramente. Se deseja acessar todos os elementos da mensagem, utilize `$@`ou `$*` ao invés `${message_text}`.
 
 #### Verificação
 
@@ -627,7 +627,7 @@ ShellBot.setMessageRules	--name 'executar_comando'	\
 
 ## <a name="manageRules">ShellBot.manageRules</a>
 
-Use essa função para gerenciar/executar as regras definidas para mensagens de usuários. Executa a função/comandos (se presente) somente se a mensagem satisfazer o conjunto de regras a qual está vinculada. Retorna `true` se uma regra for aplicada, caso contrário `false`. (Veja também: [ShellBot.setMessageRules](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#shellbotsetmessagerules)). 
+Use essa função para gerenciar/executar as regras definidas para mensagens de usuários. Executa a função/comandos (se presente) somente se a mensagem satisfazer o conjunto de regras a qual está vinculada. Retorna `true` se uma regra for aplicada, caso contrário `false`. (Veja também: [ShellBot.setMessageRules](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotsetmessagerules)). 
 
 #### Uso:
 ```
@@ -637,7 +637,7 @@ ShellBot.manageRules --update_id <id>
 #### Parâmetros:
 Parâmetro|Tipo|Obrigatório|Descrição
 --------------|--------|-------|---------
--u, --update_id <_id_>|Integer|Sim|ID da atualização a ser gerenciada. (Veja: [ShellBot.ListUpdates](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#ListUpdates))|
+-u, --update_id <_id_>|Integer|Sim|ID da atualização a ser gerenciada. (Veja: [ShellBot.ListUpdates](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#ListUpdates))|
 
 Se o modo `monitor` estiver ativado é retornado as informações referentes a regra aplicada no seguinte formato: 
 
