@@ -1,4 +1,4 @@
-#### X de Setembro de 2018
+#### 2 de Outubro de 2018
 
 #### Versão 6.0
 
