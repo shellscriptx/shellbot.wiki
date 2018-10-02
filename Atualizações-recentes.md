@@ -1,7 +1,6 @@
 #### 2 de Outubro de 2018
 
 #### Versão 6.0
-Fun%C3%A7%C3%B5es#init)
 
 * Foram realizadas otimizações relevantes no tratamento de requisições (thread).
 * Nova função
