@@ -56,7 +56,7 @@
     * [ShellBot.ReplyKeyboardRemove](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#shellbotreplykeyboardremove)
     * [ShellBot.inputMedia](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#shellbotinputmedia)
     * [ShellBot.downloadFile](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#shellbotdownloadfile)
-    * [ShellBot.stickerMaskPosition](https://github.com/shellscriptx/ShellBot/wiki/Func%C3%A7%C3%B5es#shellbotstickermaskposition)
+    * [ShellBot.stickerMaskPosition](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotstickermaskposition)
     * [ShellBot.setMessageRules](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotsetmessagerules)
     * [ShellBot.manageRules](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotmanagerules)
 
