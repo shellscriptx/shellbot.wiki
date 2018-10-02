@@ -5,9 +5,9 @@
 * Foram realizadas otimizações relevantes no tratamento de requisições (thread).
 * Nova função
 	* Adicionada a função [ShellBot.KeyboardButton](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotkeyboardbutton) para criação e configuração de objeto [KeyboardButton](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#keyboardbutton) em teclados personalizados.
-	* Adicionada a função [ShellBot.ForceReply](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotforcereply) para definir objeto [ForceReply](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#forcereply) de interface de reposta em mensagens enviadas ao usuário.
-	* Adicionada a função [ShellBot.ReplyKeyboardRemove](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#ShellBotReplyKeyboardRemove) para definir objeto [ReplyKeyboardRemove](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#replykeyboardremove) para remoção de teclados personalizados ativos.
-
+	* Adicionada a função [ShellBot.ForceReply](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotforcereply) para criação de objeto [ForceReply](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#forcereply) de interface de reposta em mensagens enviadas ao usuário.
+	* Adicionada a função [ShellBot.ReplyKeyboardRemove](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#ShellBotReplyKeyboardRemove) para criação de objeto [ReplyKeyboardRemove](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#replykeyboardremove) para remoção de teclados personalizados ativos.
+	
 * Modificações: **(ATENÇÃO)**
 	* Agora o parâmetro `-b, --button` da função [ShellBot.ReplyKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#shellbotreplykeyboardmarkup) trata implícitamente o objeto [KeyboardButton](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#keyboardbutton) como um **array de array**. Para mais informações: [Estrutura do teclado](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#estrutura-do-teclado-keyboardbutton)
 
