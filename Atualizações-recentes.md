@@ -9,8 +9,9 @@
 	* Adicionada a função [ShellBot.ReplyKeyboardRemove](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#ShellBotReplyKeyboardRemove) para definir objeto [ReplyKeyboardRemove](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#replykeyboardremove) para remoção de teclados personalizados ativos.
 
 * Modificações: **(ATENÇÃO)**
-	* Agora o parâmetro `-b, --button` da função [ShellBot.ReplyKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#shellbotreplykeyboardmarkup) trata implícitamente o objeto [KeyboardButton](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#keyboardbutton) como um **array de array**. Para mais informações: [Estrutura de teclado](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#estrutura-do-teclado-keyboardbutton)
-	**Nota: O teclado personalizado agora suporta configurações distintas para cada botão, permitindo a construção simples ou composta do objeto KeyboardButton.**
+	* Agora o parâmetro `-b, --button` da função [ShellBot.ReplyKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#shellbotreplykeyboardmarkup) trata implícitamente o objeto [KeyboardButton](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#keyboardbutton) como um **array de array**. Para mais informações: [Estrutura do teclado](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#estrutura-do-teclado-keyboardbutton)
+
+	**Nota: O teclado personalizado agora suporta configurações distintas para cada botão permitindo a construção simples ou composta do objeto KeyboardButton.**
 
 #### 18 de Setembro de 2018
 
