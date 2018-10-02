@@ -1,409 +1,19 @@
-## <a name="init">ShellBot.init</a>
+## <a name="getUpdates">ShellBot.getUpdates</a>
 
-Use esse método para inicializar o bot a partir de uma chave (TOKEN) válida. É retornado um objeto bot em caso de sucesso.
-> É necessário inciar o bot (ShellBot.init) para obter acesso aos seus métodos.
-
-#### Uso:
-
-```
-ShellBot.init --token token ...
-```
-
-#### Parâmetros:
-
-Parâmetro|Tipo|Obrigatório|Descrição
---------------|------|---------|--------
--t, --token <_token_>|String|Sim|Especificar a  chave única de autenticação (TOKEN)
--m, --monitor|nenhum|Não|Ativa o modo monitor do bot. Utilize esse parâmetro para exibir no prompt os eventos do chat, tais como: comandos, mensagens e inicialização de variáveis. Para mensagens é necessário que o bot seja administrador do chat.
--f, --flush|nenhum|Nâo|Limpa a lista offset de atualizações do bot. Se houver registros é retornado o `flush_first_id` e `flush_last_id` da lista. Caso contrário seus valores serão iguais a 0 (zero). Quaisquer chamadas, eventos e requisições realizadas serão ignoradas durante o processo de inicialização. Os registros poderão ser recuperados informando o código de deslocamento negativo. Veja: [ShellBot.getUpdates](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#getUpdates) para mais informações.
--s, --service|nenhum|Nâo|Cria um **Bot Unit Service** no sistema de gerenciamento de processos `systemd` (Nota: requer privilégios de root). Realiza uma chamada em background e habilita o bot na inicialização do sistema. O parâmetro é obrigatório somente se opção `-u, --user` for informada.
--u, --user <_usuario_>|string|Não|Define o usuário sob o qual a instância do serviço irá executar. Se o parâmetro for omitido, o usuário atual do sistema será utilizado.|
--r, --return <_tipo_>|String|Nâo|Tipo do dado retornado pelos métodos exceto `ShellBot.getUpdates`. Tipos: (`json`, `map` ou `value` [padrão] ). Veja: [tipos de retorno](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#tipos-de-retorno)|
--l, --log_file <_arquivo_>|string|Nâo|Caminho completo do arquivo de log a ser gerado.|
--o, --log_format <_formato_>|String|Não|Formato padrão de saída do log. Veja: [flags de expansão](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#flags-de-expans%C3%A3o)|
--d, --delimiter <_delimitador_>|String|Nâo|Define o delimitador padrão utilizado pela API para intercalação dos valores. (padrão: '\|')|
-
-
-> Cada bot criado recebe sua chave única de autenticação (TOKEN) para obter privilégios no momento de invocar seus métodos.
-
-#### Tipos de retorno
-
-É uma coleção de objetos formatado em **tipo** especifico de dado e que é retornado após a chamada de um método.
-
-|Tipo|Descrição|
-|-|-|
-|json|Retorna um objeto json.|
-|value|Retorna somente os valores separados pelo delimitador padrão.|
-|map|Inicializa o array associativo `return` mapeando as chaves e valores retornados. (Não verboso. Somente no modo `monitor`)|
-> Nota: Se a chave contém uma coleção de elementos, os valores dos mesmos são anexados por meio do delimitador. `return[chave]='valor1|valor2|valor3|...'`
-
-> O array `return` é instanciado sempre que um método é chamado (exceto: ShellBot.getUpdates).
-
-#### Flags de expansão
-
-A flag de expansão é um identificador único cujo valor dinâmico referente é expandido a cada iteração.
-
-|Flag|Descrição|
-|-|-|
-|{OK}|Status de retorno do método. (true ou false)|
-|{UPDATE_ID}|Identificador único da atualização.|
-|{MESSAGE_ID}|Identificador exclusivo da mensagem no chat.|
-|{FROM_ID}|Identificador exclusivo do usuário ou bot.|
-|{FROM_IS_BOT}|Se o remetente da mensagem é um bot. (true ou false)|
-|{FROM_FIRST_NAME}|Primeiro nome do usuário ou bot.|
-|{FROM_USERNAME}|Nome do usuário ou bot.|
-|{FROM_LANGUAGE_CODE}|Identificador do idioma do usuário.|
-|{CHAT_ID}|Identificador exclusivo do supergrupo, canal ou grupo.|
-|{CHAT_TITLE}|Título do supergrupo, canal ou grupo.|
-|{CHAT_TYPE}|Tipo do chat. (private, group, supergroup or channel)|
-|{MESSAGE_DATE}|Data em que a mensagem foi enviada no horário do Unix.|
-|{ENTITIES_TYPE}|Tipo da entidade. (`mention`, `hashtag`, `bot_command`, `url`, `email`, `bold`, `italic`, `code`, `pre`, `text_link`, `text_mention`)|
-|{BOT_TOKEN}|Chave única de autenticação.|
-|{BOT_ID}|Identificador exclusivo do bot.|
-|{BOT_FIRST_NAME}|Primeiro nome do bot.|
-|{BOT_USERNAME}|Nome do usuário do bot.|
-|{METHOD}|Nome do método chamado.|
-|{RETURN}|Retorno do método.|
-|{BASENAME}|Nome base do script.|
-|%(FMT)T|Gera a string de data e hora resultante do uso do **FMT** como um formato string para **strftime**. ( "Hora atual: %(%H:%M)T"  =>  "Hora atual: 12:30" )|
-> Se o arquivo de log for especificado e o formato de saída for omitido, assume o padrão: `%(%d/%m/%Y %H:%M:%S)T: {BASENAME}: {BOT_USERNAME}: {UPDATE_ID}: {METHOD}: {FROM_USERNAME}: {MESSAGE_TEXT}`
-
-## <a name="token">ShellBot.token</a>
-
-Retorna o token do bot.
+Receber atualizações a partir de uma consulta.
 
 #### Uso:
 ```
-ShellBot.token
-```
-> * Função nao requer parametros.
-
-#### Retorno:
-`bot_token`
-
-## <a name="id">ShellBot.id</a>
-
-Retorna o identificador exclusivo do bot.
-
-#### Uso:
-```
-ShellBot.id
-```
-> * Função nao requer parametros.
-
-#### Retorno:
-`bot_id`
-
-## <a name="username">ShellBot.username</a>
-
-Retorna o nome de usuario do bot.
-#### Uso:
-```
-ShellBot.username
-```
-> * Função nao requer parametros.
-
-#### Retorno:
-`bot_username`
-
-## <a name="first_name">ShellBot.first_name</a>
-
-Retorna o primeiro nome do bot.
-
-#### Uso:
-```
-ShellBot.first_name
-```
-> * Função nao requer parametros.
-
-#### Retorno:
-`bot_first_name`
-
-## <a name="regHandleFunction">ShellBot.regHandleFunction</a>
-
-Associa um valor armazenado em $callback_query_data a uma função. Registra o handle do identificador a ser monitorado pela função ShellBot.watchHandle. O valor é retornado sempre que um inline_button é pressionado.
-
-#### Uso:
-```
-ShellBot.RegHandleFunction --function <identificador> --callback_data <valor> ...
-```
-
-> São mencionados acima somente os parâmetros obrigatórios da função, tendo o `…` como extensão para os opcionais.
-
-#### Parâmetros:
-Parâmetro|Tipo|Obrigatório|Descrição
---------------|--------|-------|---------
--f, --function <_identificador_>|String|Sim|Nome da função válida que será executada.
--d, --callback_data <_valor_>|String|Sim|Valor associado a um inline_button a ser retornado.
--a, --args <_argumentos_>|String|Não|Argumentos a serem passados na chamada da função.
-
-## <a name="watchHandle">ShellBot.watchHandle</a>
-
-Monitora as funções registradas com ShellBot.regHandleFunction e executa caso o valor especificado em callback_data for encontrado. A função deve receber um valor dinâmico. Ou seja, Utiliza-se a variável $callback_query_data como argumento.
-
-#### Uso:
-```
-ShellBot.watchHandle --callback_data <$callback_query_data>
-```
-
-> São mencionados acima somente os parâmetros obrigatórios da função, tendo o `…` como extensão para os opcionais.
-
-#### Parâmetros:
-Parâmetro|Tipo|Obrigatório|Descrição
---------------|--------|-------|---------
--d, --callback_data <_$callback_query_data_>|String|Sim|Variável dinâmica onde é armazenado o valor callback_data retornado quando um inline_button é pressionado.
-
-
-## <a name="TotalUpdates">ShellBot.TotalUpdates</a>
-
-Retorna o total de atualizações. O valor máximo de resultados é especificado em ShellBot.getUpdates.
-
-#### Uso:
-```
-ShellBot.TotalUpdates
-```
-
-> Função não requer parâmetros/argumentos.
-
-## <a name="ListUpdates">ShellBot.ListUpdates</a>
-
-Retorna os índices das atualizações armazenadas. Se o número de atualizações for maior que 1 os resultados são armazenados em um array's indexado.
-
-#### Uso:
-```
-ShellBot.ListUpdates
-```
-
-> Função não requer parâmetros/argumentos.
-
-
-## <a name="OffsetEnd">ShellBot.OffsetEnd</a>
-
-Retorna o ID da última atualização. Retorna 0 caso não haja atualizações.
-
-#### Uso:
-```
-ShellBot.OffsetEnd
-```
-
-> Função não requer parâmetros/argumentos.
-
-## <a name="OffsetNext">ShellBot.OffsetNext</a>
-
-Retorna o ID da próxima atualização (offset+1)
-
-#### Uso:
-```
-ShellBot.OffsetNext
-```
-
-> Função não requer parâmetros/argumentos.
-
-## <a name="setMessageRules">ShellBot.setMessageRules</a>
-
-Use essa função para definir um conjunto de regras de ação em mensagens enviadas pelo usuário em um grupo, super-grupo ou bate-papo privado. (Veja também: [ShellBot.manageRules](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#shellbotmanagerules))
-
-#### Uso:
-```
-ShellBot.setMessageRules --name <regra> ...
+ShellBot.getUpdates ...
 ```
 
 #### Parâmetros:
 Parâmetro|Tipo|Obrigatório|Descrição
 --------------|--------|-------|---------
--s, --name <_nome_>|String|Sim|Nome da regra. Define um nome de identificação para o conjunto de regras cujo caracteres suportados são: `[a-zA-Z0-9_]`.|
--a, --action <_funcao_>|String|Não|Identificador de uma função válida. Define a função de ação para as regras estabelecidas.|
--z, --action_args <_argumentos_>|String|Não|Lista de argumentos passados na chamada da função de ação. Se o parâmetro for omitido assume como padrão os argumentos posicionais contidos na mensagem.|
--c, --command <_comando_>|String|Não|Comando do bot. O comando deve sempre começar com o símbolo `/` e não pode ter mais de 32 caracteres cujo suportados são: `[a-zA-Z0-9_]`. (Nota: Somente comandos de inicio de linha são considerados)|
--i, --user_id <_identificador_>|Integer|Nâo|Identificador exclusivo do usuário. Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#grupo-de-captura).|
--u, --username <_nome_>|String|Não|Nome do usuário. Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#grupo-de-captura).|
--h, --chat_id <_identificador_>|Integer|Não|Identificador exclusivo do bate-papo. Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#grupo-de-captura).|
--v, --chat_name <_nome_>|String|Não|Nome exclusivo do grupo. Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#grupo-de-captura).|
--y, --chat_type <_tipo_>|String|Não|Tipo do bate-papo. (Tipos: `private`, `group`, `supergroup`). Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#grupo-de-captura).|
--l, --language_code <_code_>|String|Não|[IETF language tag](https://en.wikipedia.org/wiki/IETF_language_tag) do idioma do usuário. Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#grupo-de-captura).|
--m, --message_id <_identificador_>|Integer|Não|Identificador exclusivo da mensagem. Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#grupo-de-captura).|
--b, --is_bot <_valor_>|Boolean|Não|Se o usuário é um bot. Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#grupo-de-captura).|
--t, --text <_padrao_>|String|Nâo|Um padrão ou uma sequência de caracteres contidos no corpo da mensagem. Suporta Expressões regulares.|
--n, --entitie_type <_entidade_>|String|Nâo|Tipo da entidade da mensagem. (Entidades: `mention`, `hashtag`, `bot_command`, `url`, `email`, `bold`, `italic`, `code pre`, `text_link`, `text_mention`, `cashtag` e `phone_number`)|
--f, --file_type <_tipo_>|String|Não|Tipo do arquivo enviado. (Tipos: `photo`, `document`, `sticker`, `gif`, `video`, `audio`, `voice`, `contact` e `location`)|
--p, --mime_type <_nome_>|String|Não|Identificador do formato do arquivo transmitido. Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#grupo-de-captura).|
--q, --query_data <_valor_>|String|Nâo|Dados associados ao botão de retorno de chamada. Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#grupo-de-captura).|
--r, --query_id <_identificador_>|Integer|Não|ID exclusivo do teclado. Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#grupo-de-captura).|
--g, --chat_member <_status_>|String|Não|Status do usuário em um grupo. (Status: `left` e `new`).|
--o, --num_args <_nargs_>|Integer|Não|Número de argumentos contidos na mensagem, cuja sequência de caracteres é delimitada por `' '` (espaço). Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#grupo-de-captura).|
--e, --time <_hora_>|String|Não|Período entre hora inicial e final. (Formato: `HH:MM-HH:MM`)|
--d, --date <_data_>|String|Nâo|Período entre data inicial e final. (Formato: `%d/%m/%Y-%d/%m/%Y`)|
--w, --weekday <_dia_>|Integer|Nâo|Dia da semana `(1..7)`. 1 é segunda-feira. Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#grupo-de-captura)|
--j, --user_status <_status_>|String|Não|Status do usuário em um grupo ou super-grupo. (`creator`, `administrator`, `member`, `restricted`, `left` ou `kicked`). Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#grupo-de-captura).|
--x, --message_status <_status_>|String|Não|Status da mensagem. (pode ser: `edited`, `pinned` e `forwarded`)|
-\-\-bot_reply_message <_texto_>|String|Não|Envia automaticamente uma mensagem de resposta ao usuário. Suporta [expansão de variáveis](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#expans%C3%A3o-de-vari%C3%A1veis).|
-\-\-bot_send_message <_texto_>|String|Nâo|Envia automaticamente uma mensagem ao usuário. Suporta somente [expansão de variáveis](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#expans%C3%A3o-de-vari%C3%A1veis).|
-\-\-bot_forward_message <_identificador_>|Integer|Não|Encaminha a mensagem para o identificador do bate-papo especificado.|
-\-\-bot_reply_markup <_teclado_>|ReplyKeyboardMarkup|Nâo|Interface do teclado personalizada. (Veja: <a href="#ReplyKeyboardMarkup">ShellBot.ReplyKeyboardMarkup</a>)
-\-\-bot_parse_mode <_modo_>|String|Nâo|Modo de formatação. Define a formatação do texto para ` --bot_reply_message` e `--bot_send_message'. Suporta somente formatação `markdown` e `html`|
-\-\-exec <_comandos_>|String|Nâo|Lista de comandos. Executa os comandos em um shell não interativo no host local e envia uma mensagem automática ao remetente contendo o retorno do comando (se presente). Se o retorno for superior a 4096 caracteres o mesmo será divido em blocos menores até que todo contéudo seja enviado. O PIPE `\|`  é suportado somente em declarações explícitas, caso contrário será interpretado como um caractere literal. Suporta [expansão de variáveis](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#expans%C3%A3o-de-vari%C3%A1veis) e [argumentos posicionais](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#argumentos-posicionais). **(ATENÇÃO: Utilize esse parâmetro com prudência vinculando-o somente à regras restritas.)**|
-\-\-continue|Nenhum|Não|Aplica a ação e continua a verificação das regras subsequentes.|
-
-> Nota: São suportados múltiplos parâmetros na mesma regra. (exceto: `-t, --text`, `-a, --action`, `--exec`, `--bot_reply_message`, `--bot_send_message`, `--bot_parse_mode` e `--bot_reply_markup`)
-
-> O parâmetro `-a, --action` possui precedência na execução em relação ao `--exec` caso ambos sejam especificados na mesma regra.
-
-> Utilize somente aspas simples (`'`) nos parâmetros `--bot_reply_message`, `--bot_send_message` e `--exec` para evitar a expansão prematura.
-
-#### Grupo de captura
-
-O grupo de captura é um conjunto contendo uma lista de elementos a serem verificados e que retorna verdadeiro se um elemento for encontrado. Os elementos podem ser delimitados por uma vírgula `,` ou PIPE `|` e deve respeitar a seguinte sintaxe:
-
-**Grupo**
-
-```
-item1,item2,item3,... 
-
-ou 
-
-item1|item2|item3|...
-```
-
-**Grupo (negado)**
-
-```
-!(item1,item2,item3,...)
-
-ou
-
-!(item1|item2|item3|...)
-```
-> Obs: não pode conter espaços entre os elementos.
-
-
-
-#### Exemplo:
-
-Liberando o comando `/totalmembros` somente para administradores específicos.
-
-```bash
-# Modo: --return value (ShellBot.init)
-ShellBot.setMessageRules    --name 'comando_admins'	        \
-                            --entitie_type bot_command	        \
-			    --command '/totalmembros'	        \
-			    --chat_type '!(private)'	        \	# Qualquer chat. (exceto: privado)
-			    --user_status 'administrator'       \	# Somente admnistradores
-			    --username 'admin3,admin6,admin8'	\	# Somente 'admin3', 'admin6' e 'admin8'
-			    --exec 'ShellBot.getChatMembersCount --chat_id ${message_chat_id} | cut -d"|" -f2'
-
-# Obs: remova os comentários antes de usar.
-```
-
-#### Expansão de variáveis
-
-O recurso de expansão permite acessar o valor de uma determinada variável por meio do seu identificador único, exemplo: `${var}`.
-
-#### Exemplo:
-
-Criando um comando chamado `/meuid` que retorna o id do usuário.
-
-```bash
-ShellBot.setMessageRules    --name 'retornar_id' 	                                \
-			    --entitie_type bot_command	                                \
-		            --num_args 1		                                \
-			    --command '/meuid'                                          \
-			    --bot_send_message '*O seu id é:* ${message_from_id}' 	\
-			    --bot_parse_mode markdown
-```
-
-#### Argumentos posicionais
-
-O argumento posicional é análogo ao recurso de expansão, porém permite acessar elementos específicos da mensagem enviada pelo usuário informando o `${N}` elemento, onde `N` é um inteiro que representa sua posição e que é delimitada por um espaço  (` `). Utilize os metacaracteres `@` ou `*` para capturar todos os argumentos, para mais detalhes: `$ man bash`.
-
-É possível construir uma linha de comando dinâmica com os argumentos fornecidos na mensagem.
-
-#### Exemplo 1:
-
-Criando uma regra que simula a função do comando egrep.
-
-Sintaxe: `/egrep padrao arquivo`
-
-```bash
-ShellBot.setMessageRules	--name 'cmd_egrep' 			\
-				--entitie_type bot_command	        \
-				--chat_type	private			\
-				--username 'admin'			\
-				--command '/egrep'			\
-				--num_args 3				\
-				--exec 'grep -E "$2" $3'
-```
-> Observação: Para evitar que o retorno seja enviado ao usuário basta suprimir a saída do mesmo inserindo `&>/dev/null` ao final do comando, exemplo: `comandos .... &>/dev/null`
-
-#### Exemplo 2:
-
-Implementando um shell linux que executa qualquer comando enviado pelo usuário. (Nota: Esse exemplo é somente para fins ditáticos, dada as circustâncias e riscos aplique somente em regras restritivas.)
-
-Sintaxe: `/shell commandos...`
-
-```bash
-# Aceita a requisição no privado e executa o comando somente
-# para o usuário especificado.
-#
-# Obs: Substitua os campos <...> pelas informações do seu usuário (Telegram).
-ShellBot.setMessageRules	--name 'shell_linux'		\
-				--entitie_type bot_command	\
-				--command '/shell'		\
-				--chat_type private		\
-				--user_id <ROOT_ID>		\
-				--username '<ROOT_NAME>'	\
-				--exec '${@:2}'			# Executa os argumentos. (exceto: '/shell')
-```
-
-**ATENÇÃO:** Caso seja necessário acessar os elementos da mensagem é altamente recomendado o uso do [argumento posicional](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#argumentos-posicionais), pois o valor é acessado por referência e não por substituíção como ocorre na [expansão da variável](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#expans%C3%A3o-de-vari%C3%A1veis), ou seja, se o valor de `${message_text}` conter a sintaxe de um comando válido o mesmo é executado prematuramente. Se deseja acessar todos os elementos da mensagem, utilize `$@`ou `$*` ao invés `${message_text}`.
-
-#### Verificação
-
-As regras são verificadas sequêncialmente na ordem em que foram definidas e, se a mensagem enviada satisfazer os critérios estabelecidos a ação é aplicada (se presente) e salta para a próxima requisição (exceto se `--continue` for especiifcado). Se um determinado parâmetro for especificado mais de uma vez a regra é aplicada se pelo menos um dos argumentos for válido.
-
-#### Ignorando/Negando requisições.
-
-Além da permissiva é possível definir uma regra que funcione como uma negativa de critérios, omitindo o parâmetro `-a, --action` ou `--exec`. Uma regra sem ação vinculada é útil quando precisamos simplesmente ignorar uma requisição ao invés de tratá-la. Para esse tipo de implementação é recomendado que precedam as regras de ação, ou seja, não se pode proibir o que já foi permitido. :D
-
-#### Exemplo:
-
-Ignorando a requisição do comando `/botcmd` para um determinado grupo de usuários, seja ele enviado em um super-grupo ou privado. (Veja também:  [manageRules.sh](https://github.com/shellscriptx/shellbot/blob/master/exemplos/MessageRules.sh))
-
-```bash
-# Negar
-ShellBot.setMessageRules	--name 'negar_commando_usuarios' 	\
-				--command '/botcmd' 			\
-				--chat_type supergroup 			\
-				--chat_type private 			\
-				--username 'usuario1'			\
-				--username 'usuario2'			\
-				--username 'usuario3'			\
-				--username 'usuario4'
-
-# Permitir (executa a ação em: "funcao_cmd")
-ShellBot.setMessageRules	--name 'executar_comando'	\
-				--command '/botcmd'		\
-				--action 'funcao_cmd'
-```
-
-## <a name="manageRules">ShellBot.manageRules</a>
-
-Use essa função para gerenciar/executar as regras definidas para mensagens de usuários. Executa a função/comandos (se presente) somente se a mensagem satisfazer o conjunto de regras a qual está vinculada. Retorna `true` se uma regra for aplicada, caso contrário `false`. (Veja também: [ShellBot.setMessageRules](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#shellbotsetmessagerules)). 
-
-#### Uso:
-```
-ShellBot.manageRules --update_id <id>
-```
-
-#### Parâmetros:
-Parâmetro|Tipo|Obrigatório|Descrição
---------------|--------|-------|---------
--u, --update_id <_id_>|Integer|Sim|ID da atualização a ser gerenciada. (Veja: [ShellBot.ListUpdates](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#ListUpdates))|
-
-Se o modo `monitor` estiver ativado é retornado as informações referentes a regra aplicada no seguinte formato: 
-
-```
-[ShellBot.manageRules]: <nmsg>: <data>: <tipo>: <grupo>: <usuario>: <arquivo>: <linha>: <regra>: <acao>: <comandos>
-```
+-o, --offset|Integer|Nâo|Obtem atualizações do servidor, contendo o Identificador da primeira atualização a ser retornada. Deve ser maior em um que o maior entre os identificadores de atualizações recebidas anteriormente. Por padrão, as atualizações começando com a primeira atualização não confirmada são retornadas. Uma atualização é considerada confirmada assim que getUpdates é chamado com um deslocamento superior ao seu update_id. O deslocamento negativo pode ser especificado para recuperar atualizações a partir de -offset update a partir do final da fila de atualizações. Todas as atualizações anteriores serão esquecidas.
+-l, --limit|integer|Nâo|Limita o número de atualizações a serem recuperadas. Valores entre 1-100 são aceitos. O padrão é 100.
+-t, --timeout|Integer|Não|Tempo limite em segundos para pesquisa. O padrão é 0, ou seja, a sondagem curta não é usual. Deve ser positivo, a sondagem curta deve ser usada apenas para fins de teste.
+-a, --allowed_updates|Array ou String|Não|Liste os tipos de atualizações que você deseja que seu bot receba. Por exemplo, especifique ["mensagem", "edited_channel_post"] para receber apenas atualizações desses tipos. Especifique uma lista vazia para receber todas as atualizações, independentemente do tipo (padrão). Se não for especificado, a configuração anterior será utilizada.
 
 ## <a name="forwardMessage">ShellBot.forwardMessage</a>
 
@@ -445,7 +55,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -w, --disable_web_page_preview <_status_>|boolean|Nâo|Desabilita a pré-visualização de links na mensagem (_true_ ou _false_).
 -n, --disable_notification <_status_>|boolean|Não|Envia a mensagem silenciosamente. Os usuários do iOS não receberão uma notificação, os usuários do Android receberão uma notificação sem som (_true_ ou _false_).
 -r, --reply_to_message_id <_identificador_>|inteiro|Não|Se a mensagem for uma resposta, informar o ID da mensagem original.
--k, --reply_markup <_teclado_>|ReplyKeyboardMarkup|Nâo|Interface do teclado personalizada. (Veja: <a href="#ReplyKeyboardMarkup">ShellBot.ReplyKeyboardMarkup</a>)
+-k, --reply_markup <_teclado_>|[InlineKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ReplyKeyboardMarkup) ou [ReplyKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ReplyKeyboardMarkup) ou [ReplyKeyboardRemove](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ReplyKeyboardRemove) ou [ForceReply](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ForceReply)|Nâo|Interface do teclado personalizada. Veja também: [ShellBot.InlineKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#InlineKeyboardMarkup), [ShellBot.ReplyKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#ReplyKeyboardMarkup), [ShellBot.ReplyKeyboardRemove](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#ReplyKeyboardRemove) e [ShellBot.ForceReply](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#ForceReply).|
 
 > * Indentificador precisa ser  _id_, _@usuario_, _@grupo_ ou _@canal_ válido.
 
@@ -511,7 +121,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -t, --caption <_texto_>|string|Não|Insere texto abaixo da imagem enviada (Máx: 200 caracteres).
 -n, --disable_notification <_status_>|boolean|Não|Envia a mensagem silenciosamente. Os usuários do iOS não receberão uma notificação, os usuários do Android receberão uma notificação sem som (_true_ ou _false_).
 -r, --reply_to_message_id <_identificador_>|integer|Não|Se a mensagem for uma resposta, informar o _identificador_ da mensagem original.
--k, --reply_markup <_teclado_>|ReplyKeyboardMarkup|Nâo|Interface do teclado personalizada. (Veja: <a href="#ReplyKeyboardMarkup">ShellBot.ReplyKeyboardMarkup</a>)
+-k, --reply_markup <_teclado_>|[InlineKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ReplyKeyboardMarkup) ou [ReplyKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ReplyKeyboardMarkup) ou [ReplyKeyboardRemove](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ReplyKeyboardRemove) ou [ForceReply](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ForceReply)|Nâo|Interface do teclado personalizada. Veja também: [ShellBot.InlineKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#InlineKeyboardMarkup), [ShellBot.ReplyKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#ReplyKeyboardMarkup), [ShellBot.ReplyKeyboardRemove](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#ReplyKeyboardRemove) e [ShellBot.ForceReply](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#ForceReply).|
 
 > * Indentificador precisa ser  _id_, _@usuario_, _@grupo_ ou _@canal_ válido.
 
@@ -538,7 +148,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -i, --title <_titulo_>|String|Não|Título do áudio.
 -n, --disable_notification <_status_>|Boolean|Não|Envia a mensagem silenciosamente. Os usuários do iOS não receberão uma notificação, os usuários do Android receberão uma notificação sem som (_true_ ou _false_).
 -r, --reply_to_message_id <_identificador_>|Integer|Não|Se a mensagem for uma resposta, informar o _identificador_ da mensagem original.
--k, --reply_markup <_teclado_>|ReplyKeyboardMarkup|Nâo|Interface do teclado personalizada. (Veja: <a href="#ReplyKeyboardMarkup">ShellBot.ReplyKeyboardMarkup</a>)
+-k, --reply_markup <_teclado_>|[InlineKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ReplyKeyboardMarkup) ou [ReplyKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ReplyKeyboardMarkup) ou [ReplyKeyboardRemove](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ReplyKeyboardRemove) ou [ForceReply](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ForceReply)|Nâo|Interface do teclado personalizada. Veja também: [ShellBot.InlineKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#InlineKeyboardMarkup), [ShellBot.ReplyKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#ReplyKeyboardMarkup), [ShellBot.ReplyKeyboardRemove](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#ReplyKeyboardRemove) e [ShellBot.ForceReply](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#ForceReply).|
 
 > * Indentificador precisa ser  _id_, _@usuario_, _@grupo_ ou _@canal_ válido.
 > * Suporta somente arquivos do tipo `.mp3`. 
@@ -564,7 +174,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -t, --caption <_texto_>|String|Não|Insere texto abaixo do documento enviado (Máx: 200 caracteres).
 -n, --disable_notification <_status_>|Boolean|Não|Envia a mensagem silenciosamente. Os usuários do iOS não receberão uma notificação, os usuários do Android receberão uma notificação sem som (_true_ ou _false_).
 -r, --reply_to_message_id <_identificador_>|Integer|Não|Se a mensagem for uma resposta, informar o _identificador_ da mensagem original.
--k, --reply_markup <_teclado_>|ReplyKeyboardMarkup|Nâo|Interface do teclado personalizada. (Veja: <a href="#ReplyKeyboardMarkup">ShellBot.ReplyKeyboardMarkup</a>)
+-k, --reply_markup <_teclado_>|[InlineKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ReplyKeyboardMarkup) ou [ReplyKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ReplyKeyboardMarkup) ou [ReplyKeyboardRemove](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ReplyKeyboardRemove) ou [ForceReply](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ForceReply)|Nâo|Interface do teclado personalizada. Veja também: [ShellBot.InlineKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#InlineKeyboardMarkup), [ShellBot.ReplyKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#ReplyKeyboardMarkup), [ShellBot.ReplyKeyboardRemove](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#ReplyKeyboardRemove) e [ShellBot.ForceReply](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#ForceReply).|
 
 > * Indentificador precisa ser  _id_, _@usuario_, _@grupo_ ou _@canal_ válido.
 
@@ -586,7 +196,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -s, --sticker <_sticker_>|String|Sim|Sticker pode ser um _file_id_ caso o arquivo já exista nos servidores do Telegram. Para envio de arquivos locais, utilize o caractere `@` seguido do diretório do arquivo. Exemplo: `@/dir/arquivo.webp`. 
 -n, --disable_notification <_status_>|Boolean|Não|Envia a mensagem silenciosamente. Os usuários do iOS não receberão uma notificação, os usuários do Android receberão uma notificação sem som (_true_ ou _false_).
 -r, --reply_to_message_id <_identificador_>|Integer|Não|Se a mensagem for uma resposta, informar o _identificador_ da mensagem original.
--k, --reply_markup <_teclado_>|ReplyKeyboardMarkup|Nâo|Interface do teclado personalizada. (Veja: <a href="#ReplyKeyboardMarkup">ShellBot.ReplyKeyboardMarkup</a>)
+-k, --reply_markup <_teclado_>|[InlineKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ReplyKeyboardMarkup) ou [ReplyKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ReplyKeyboardMarkup) ou [ReplyKeyboardRemove](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ReplyKeyboardRemove) ou [ForceReply](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ForceReply)|Nâo|Interface do teclado personalizada. Veja também: [ShellBot.InlineKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#InlineKeyboardMarkup), [ShellBot.ReplyKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#ReplyKeyboardMarkup), [ShellBot.ReplyKeyboardRemove](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#ReplyKeyboardRemove) e [ShellBot.ForceReply](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#ForceReply).|
 
 > * Sticker pode ser também uma URL HTTP como uma String para Telegram para obter um arquivo .webp da Internet.
 > * Indentificador precisa ser  _id_, _@usuario_, _@grupo_ ou _@canal_ válido.
@@ -599,7 +209,7 @@ Envia arquivo de video para um usuário, grupo ou canal especificado.
 
 #### Uso:
 ```
-ShellBot.sendVideo --chat_id identificador --video arquivo ...
+ShellBot.sendVideo --chat_id identificador --video <video> ...
 ```
 > São mencionados acima somente os parâmetros obrigatórios da função, tendo o `…` como extensão para os opcionais.
 
@@ -615,7 +225,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -s, --supports_streaming|Boolean|Não|Se o video tem suporte a streaming.|
 -n, --disable_notification <_status_>|Boolean|Não|Envia a mensagem silenciosamente. Os usuários do iOS não receberão uma notificação, os usuários do Android receberão uma notificação sem som (_true_ ou _false_).
 -r, --reply_to_message_id <_identificador_>|Integer|Não|Se a mensagem for uma resposta, informar o _identificador_ da mensagem original.
--k, --reply_markup <_teclado_>|ReplyKeyboardMarkup|Nâo|Interface do teclado personalizada. (Veja: <a href="#ReplyKeyboardMarkup">ShellBot.ReplyKeyboardMarkup</a>)
+-k, --reply_markup <_teclado_>|[InlineKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ReplyKeyboardMarkup) ou [ReplyKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ReplyKeyboardMarkup) ou [ReplyKeyboardRemove](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ReplyKeyboardRemove) ou [ForceReply](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ForceReply)|Nâo|Interface do teclado personalizada. Veja também: [ShellBot.InlineKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#InlineKeyboardMarkup), [ShellBot.ReplyKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#ReplyKeyboardMarkup), [ShellBot.ReplyKeyboardRemove](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#ReplyKeyboardRemove) e [ShellBot.ForceReply](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#ForceReply).|
 
 > * Indentificador precisa ser  _id_, _@usuario_, _@grupo_ ou _@canal_ válido.
 
@@ -638,7 +248,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -l, --length <_dimensao_>|Integer|Nâo|Largura e altura do vídeo
 -n, --disable_notification <_true ou false_>|Boolean|Nâo|Envia a mensagem silenciosamente. Os usuários receberão uma notificação sem som.
 -r, --reply_to_message_id <_identificador_>|Integer|Nâo|Se a mensagem for uma resposta, a ID da mensagem original.
--m, --reply_markup <_teclado_>|InlineKeyboardMarkup ou ReplyKeyboardMarkup ou ReplyKeyboardRemove ou ForceReply|Não|Opções de interface adicionais. Um objeto serializado em JSON para um teclado inline, teclado de resposta personalizado, instruções para remover o teclado de resposta ou para forçar uma resposta do usuário.
+-k, --reply_markup <_teclado_>|[InlineKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ReplyKeyboardMarkup) ou [ReplyKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ReplyKeyboardMarkup) ou [ReplyKeyboardRemove](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ReplyKeyboardRemove) ou [ForceReply](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ForceReply)|Nâo|Interface do teclado personalizada. Veja também: [ShellBot.InlineKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#InlineKeyboardMarkup), [ShellBot.ReplyKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#ReplyKeyboardMarkup), [ShellBot.ReplyKeyboardRemove](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#ReplyKeyboardRemove) e [ShellBot.ForceReply](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#ForceReply).|
 
 ## <a name="sendVoice">ShellBot.sendVoice</a>
 
@@ -661,7 +271,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -d, --duration <_tempo_>|Integer|Nâo|Duração do audio em segundos.
 -n, --disable_notification <_status_>|Boolean|Não|Envia a mensagem silenciosamente. Os usuários do iOS não receberão uma notificação, os usuários do Android receberão uma notificação sem som (_true_ ou _false_).
 -r, --reply_to_message_id <_identificador_>|Integer|Não|Se a mensagem for uma resposta, informar o _identificador_ da mensagem original.
--k, --reply_markup <_teclado_>|ReplyKeyboardMarkup|Nâo|Interface do teclado personalizada. (Veja: <a href="#ReplyKeyboardMarkup">ShellBot.ReplyKeyboardMarkup</a>)
+-k, --reply_markup <_teclado_>|[InlineKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ReplyKeyboardMarkup) ou [ReplyKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ReplyKeyboardMarkup) ou [ReplyKeyboardRemove](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ReplyKeyboardRemove) ou [ForceReply](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ForceReply)|Nâo|Interface do teclado personalizada. Veja também: [ShellBot.InlineKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#InlineKeyboardMarkup), [ShellBot.ReplyKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#ReplyKeyboardMarkup), [ShellBot.ReplyKeyboardRemove](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#ReplyKeyboardRemove) e [ShellBot.ForceReply](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#ForceReply).|
 
 > * Voz - Para funcionar, o áudio deve estar em um arquivo `.ogg` codificado com o OPUS.
 > * Indentificador precisa ser  _id_, _@usuario_, _@grupo_ ou _@canal_ válido.
@@ -685,7 +295,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -p, --live_period <_tempo_>|Integer|Não|Período em segundos para o qual a localização será atualizada. Localizações ao vivo deve estar entre 60 e 86400.
 -n, --disable_notification <_status_>|Boolean|Não|Envia a mensagem silenciosamente. Os usuários do iOS não receberão uma notificação, os usuários do Android receberão uma notificação sem som (_true_ ou _false_).
 -r, --reply_to_message_id <_identificador_>|Integer|Não|Se a mensagem for uma resposta, informar o _identificador_ da mensagem original.
--k, --reply_markup <_teclado_>|ReplyKeyboardMarkup|Nâo|Interface do teclado personalizada. (Veja: <a href="#ReplyKeyboardMarkup">ShellBot.ReplyKeyboardMarkup</a>)
+-k, --reply_markup <_teclado_>|[InlineKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ReplyKeyboardMarkup) ou [ReplyKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ReplyKeyboardMarkup) ou [ReplyKeyboardRemove](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ReplyKeyboardRemove) ou [ForceReply](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ForceReply)|Nâo|Interface do teclado personalizada. Veja também: [ShellBot.InlineKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#InlineKeyboardMarkup), [ShellBot.ReplyKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#ReplyKeyboardMarkup), [ShellBot.ReplyKeyboardRemove](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#ReplyKeyboardRemove) e [ShellBot.ForceReply](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#ForceReply).|
 
 > * Indentificador precisa ser  _id_,  _@usuario_, _@grupo_ ou _@canal_ válido.
 
@@ -710,7 +320,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -f, --foursquare_id <_quadrante_>|String|Sim|Quadrante de identificação do local.
 -n, --disable_notification <_status_>|Boolean|Não|Envia a mensagem silenciosamente. Os usuários do iOS não receberão uma notificação, os usuários do Android receberão uma notificação sem som (_true_ ou _false_).
 -r, --reply_to_message_id <_identificador_>|Integer|Não|Se a mensagem for uma resposta, informar o _identificador_ da mensagem original.
--k, --reply_markup <_teclado_>|ReplyKeyboardMarkup|Nâo|Interface do teclado personalizada. (Veja: <a href="#ReplyKeyboardMarkup">ShellBot.ReplyKeyboardMarkup</a>)
+-k, --reply_markup <_teclado_>|[InlineKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ReplyKeyboardMarkup) ou [ReplyKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ReplyKeyboardMarkup) ou [ReplyKeyboardRemove](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ReplyKeyboardRemove) ou [ForceReply](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ForceReply)|Nâo|Interface do teclado personalizada. Veja também: [ShellBot.InlineKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#InlineKeyboardMarkup), [ShellBot.ReplyKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#ReplyKeyboardMarkup), [ShellBot.ReplyKeyboardRemove](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#ReplyKeyboardRemove) e [ShellBot.ForceReply](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#ForceReply).|
 
 > * Indentificador precisa ser  _id_,  _@usuario_, _@grupo_ ou _@canal_ válido.
 
@@ -733,7 +343,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -l, --last_name <_sobrenome_>|String|Nâo|Sobrenome do contato.
 -n, --disable_notification <_status_>|Boolean|Não|Envia a mensagem silenciosamente. Os usuários do iOS não receberão uma notificação, os usuários do Android receberão uma notificação sem som (_true_ ou _false_).
 -r, --reply_to_message_id <_identificador_>|Integer|Não|Se a mensagem for uma resposta, informar o _identificador_ da mensagem original.
--k, --reply_markup <_teclado_>|ReplyKeyboardMarkup|Nâo|Interface do teclado personalizada. (Veja: <a href="#ReplyKeyboardMarkup">ShellBot.ReplyKeyboardMarkup</a>)
+-k, --reply_markup <_teclado_>|[InlineKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ReplyKeyboardMarkup) ou [ReplyKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ReplyKeyboardMarkup) ou [ReplyKeyboardRemove](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ReplyKeyboardRemove) ou [ForceReply](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ForceReply)|Nâo|Interface do teclado personalizada. Veja também: [ShellBot.InlineKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#InlineKeyboardMarkup), [ShellBot.ReplyKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#ReplyKeyboardMarkup), [ShellBot.ReplyKeyboardRemove](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#ReplyKeyboardRemove) e [ShellBot.ForceReply](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#ForceReply).|
 
 > * Indentificador precisa ser  _id_,  _@usuario_, _@grupo_ ou _@canal_ válido.
 
@@ -773,7 +383,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -i, --inline_message_id <_identificador_>|String|Não|Identificador da mensagem inline. (Função não suportada).
 -p, --parse_mode <_modo_>|Boolean|Não|Modo de formatação aplicada ao texto enviado (markdown ou html).
 -w, --disable_web_page_preview <_status_>|Boolean|Não|Desabilita a pré-visualizaço de links na mensagem.
--k, --reply_markup <_teclado_>|ReplyKeyboardMarkup|Não|Interface do teclado personalizada (Veja: <a href="#ReplyKeyboardMarkup">ShellBot.ReplyKeyboardMarkup</a>)
+-k, --reply_markup <_teclado_>|ReplyKeyboardMarkup|Não|Interface do teclado personalizada (Veja: <a href="Fun%C3%A7%C3%B5es#ReplyKeyboardMarkup">ShellBot.ReplyKeyboardMarkup</a>)
 
 > * Indentificador precisa ser  _id_,  _@usuario_, _@grupo_ ou _@canal_ válido.
 
@@ -794,7 +404,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -m, --message_id <_identificador_>|Integer|Sim|Identificador único da mensagem.
 -t, --caption <_texto_>|String|Não|Novo título da mensagem.
 -i, --inline_message_id <_identificador_>|String|Não|Identificador da mensagem inline. (Função não suportada).
--k, --reply_markup <_teclado_>|ReplyKeyboardMarkup|Não|Interface do teclado personalizada (Veja: <a href="#ReplyKeyboardMarkup">ShellBot.ReplyKeyboardMarkup</a>)
+-k, --reply_markup <_teclado_>|ReplyKeyboardMarkup|Não|Interface do teclado personalizada (Veja: <a href="Fun%C3%A7%C3%B5es#ReplyKeyboardMarkup">ShellBot.ReplyKeyboardMarkup</a>)
 
 > * Indentificador precisa ser  _id_,  _@usuario_, _@grupo_ ou _@canal_ válido.
 
@@ -814,7 +424,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -c, --chat_id <_identificador_>|Integer ou String|Sim|Identificador exclusivo para o chat de destino ou nome de usuário do canal de destino (no formato @channelusername)
 -m, --message_id <_identificador_>|Integer|Sim|Identificador único da mensagem.
 -i, --inline_message_id <_identificador_>|String|Não|Identificador da mensagem inline. (Função não suportada).
--k, --reply_markup <_teclado_>|ReplyKeyboardMarkup|Não|Interface do teclado personalizada (Veja: <a href="#ReplyKeyboardMarkup">ShellBot.ReplyKeyboardMarkup</a>)
+-k, --reply_markup <_teclado_>|ReplyKeyboardMarkup|Não|Interface do teclado personalizada (Veja: <a href="Fun%C3%A7%C3%B5es#ReplyKeyboardMarkup">ShellBot.ReplyKeyboardMarkup</a>)
 
 > * Indentificador precisa ser  _id_,  _@usuario_, _@grupo_ ou _@canal_ válido.
 
@@ -938,22 +548,6 @@ Parâmetro|Tipo|Obrigatório|Descrição
 > * O status de um membro pode ser: _creator_, _administrator_, _member_, _left_ or _kicked_.
 > * Indentificador precisa ser um user_id
 
-## <a name="getUpdates">ShellBot.getUpdates</a>
-
-Receber atualizações a partir de uma consulta.
-
-#### Uso:
-```
-ShellBot.getUpdates ...
-```
-
-#### Parâmetros:
-Parâmetro|Tipo|Obrigatório|Descrição
---------------|--------|-------|---------
--o, --offset|Integer|Nâo|Obtem atualizações do servidor, contendo o Identificador da primeira atualização a ser retornada. Deve ser maior em um que o maior entre os identificadores de atualizações recebidas anteriormente. Por padrão, as atualizações começando com a primeira atualização não confirmada são retornadas. Uma atualização é considerada confirmada assim que getUpdates é chamado com um deslocamento superior ao seu update_id. O deslocamento negativo pode ser especificado para recuperar atualizações a partir de -offset update a partir do final da fila de atualizações. Todas as atualizações anteriores serão esquecidas.
--l, --limit|integer|Nâo|Limita o número de atualizações a serem recuperadas. Valores entre 1-100 são aceitos. O padrão é 100.
--t, --timeout|Integer|Não|Tempo limite em segundos para pesquisa. O padrão é 0, ou seja, a sondagem curta não é usual. Deve ser positivo, a sondagem curta deve ser usada apenas para fins de teste.
--a, --allowed_updates|Array ou String|Não|Liste os tipos de atualizações que você deseja que seu bot receba. Por exemplo, especifique ["mensagem", "edited_channel_post"] para receber apenas atualizações desses tipos. Especifique uma lista vazia para receber todas as atualizações, independentemente do tipo (padrão). Se não for especificado, a configuração anterior será utilizada.
 
 ## <a name="kickChatMember">ShellBot.kickChatMember</a>
 
@@ -1000,90 +594,6 @@ ShellBot.leaveChat --chat_id identificador
 Parâmetro|Tipo|Obrigatório|Descrição
 --------------|--------|-------|---------
 -c, --chat_id <_identificador_>|Integer ou String|Sim|Identificador exclusivo para o chat de destino ou nome de usuário do canal de destino (no formato @channelusername)
-
-## <a name="ReplyKeyboardMarkup">ShellBot.ReplyKeyboardMarkup</a>
-
-Cria um teclado personalizado de seleção a partir um array.
-
-#### Uso:
-```
-ShellBot.ReplyKeyboardMarkup --button ...
-```
-> São mencionados acima somente os parâmetros obrigatórios da função, tendo o `…` como extensão para os opcionais.
-
-#### Parâmetros:
-Parâmetro|Tipo|Obrigatório|Descrição
---------------|--------|-------|---------
--b, --button <_array_>|Array|Sim|Array contendo uma lista de botões, cada uma representada por uma matriz de objetos Keyboard.
--r, --resize_keyboard <true ou false_>|Boolean|Nâo|Solicita aos clientes que redimensionem o teclado verticalmente para um ajuste ideal (por exemplo, faça o teclado menor se houver apenas duas linhas de botões). O padrão é false, caso em que o teclado personalizado é sempre da mesma altura que o teclado padrão do aplicativo.
--t, --one_time_keyboard <_true ou false_>|Boolean|Nâo|Solicita que os clientes ocultem o teclado assim que ele for usado. O teclado ainda estará disponível, mas os clientes exibirão automaticamente o teclado de letras usual no chat - o usuário pode pressionar um botão especial no campo de entrada para ver o teclado personalizado novamente. O padrão é false.
--s, --selective <_true ou false_>|Boolean|Nâo|Use esse parâmetro se você quiser mostrar o teclado somente para usuários específicos. Alvos: 1) usuários que são @mencionados no texto do objeto Mensagem; 2) se a mensagem do bot é uma resposta (tem reply_to_message_id), remetente da mensagem original. Exemplo: Um usuário solicita alterar o idioma do bot, bot responde ao pedido com um teclado para selecionar o novo idioma. Outros usuários no grupo não vêem o teclado.
-
-> Nota: O array deve ser um array de array.
-
-A declaração dos elementos no array pode influenciar na forma como os botões são exibidos no Aplicativo. É possível realizar diversas combinações para obter o layout pretendido.
-
-**Exemplos:**
-
-```
-array=‘[[“botao1”,”botao2”]]’
-
-*Exbição*
-[ botao1 ] [ botao2 ]
-```
-ou 
-```
-array=‘[[“botao1”],[“botao2”]]’ 
-
-*Exbição*
-[ botao1 ]
-[ botao2 ]
-```
-ou
-```
-array=‘[[“botao1”],[”botao2”,“botao3”]]’
-
-*Exbição*
-	[ botao1 ]
-[ botao2 ] [ botao3 ]
-```
-
-## <a name="InlineKeyboardButton">ShellBot.InlineKeyboardButton</a>
-
-Cria um objeto inline_button contendo uma estrutura de configurações.
-
-#### Uso:
-```
-ShellBot.InlineKeyboardButton --button <identificador> --callback_data <valor> --line <numero>...
-```
-> São mencionados acima somente os parâmetros obrigatórios da função, tendo o `…` como extensão para os opcionais.
-
-#### Parâmetros:
-Parâmetro|Tipo|Obrigatório|Descrição
---------------|--------|-------|---------
--b, --button <_identificador_>|string|Sim|Nome da varíavel onde será armazenado a estrutura do objeto.
--t, --text <_texto_>|string|Sim|Texto do botão.
--c, --calback_data <_dados_>|String|Sim|Dados a serem enviados em uma consulta de retorno ao bot quando o botão é pressionado, 1-64 bytes
--l, --line <_numero_>|integer|Sim|Número da linha onde o botão será inserido. Esse valor determina sua posição no array da estrutura. É possível adicionar mais botões a mesma linha; Neste caso a sua posição será determinada pela ordem de declaração.
--u, --url <_url_>|String|Nâo|Url HTTP a ser aberta quando o botão é pressionado.
--q, --switch_inline_query <_texto_>|String|Nâo|Se configurado, pressionar o botão solicitará ao usuário selecionar um dos seus bate-papos, abrir esse bate-papo e inserir o nome de usuário do bot e a consulta inline especificada no campo de entrada. Pode estar vazio, caso em que apenas o nome de usuário do bot será inserido.
--s, --switch_inline_query_current_chat <_texto_>|String|Nâo|Se configurado, pressionar o botão irá inserir o nome de usuário do bot e a consulta inline especificada no campo de entrada do bate-papo atual. Pode estar vazio, caso em que apenas o nome de usuário do bot será inserido.
-
-## <a name="InlineKeyboardMarkup">ShellBot.InlineKeyboardMarkup</a>
-
-Retorna um objeto do tipo Inline_Keyboard apartir de uma variável inline_button.
-
-#### Uso:
-```
-ShellBot.InlineKeyboardMarkup --button <identificador>
-```
-> São mencionados acima somente os parâmetros obrigatórios da função, tendo o `…` como extensão para os opcionais.
-
-#### Parâmetros:
-Parâmetro|Tipo|Obrigatório|Descrição
---------------|--------|-------|---------
--b, --button <_identificador_>|String|Sim|Nome da variável do tipo inline_button.
--d, --delete||Não|Apaga a estrutura inline_button existente no identificador especificado.
 
 ## <a name="answerCallbackQuery">ShellBot.answerCallbackQuery</a>
 
@@ -1332,28 +842,6 @@ Parâmetro|Tipo|Obrigatório|Descrição
 --------------|--------|-------|---------
 -c, --chat_id <_identificador_>|String ou Integer|Sim|Identificador exclusivo para o bate-papo de destino ou nome de usuário do supergrupo de destino (no formato @supergroupusername)
 
-## <a name="stickerMaskPosition">ShellBot.stickerMaskPosition</a>
-
-Cria um objeto e define sua posição onde uma máscara deve ser colocada por padrão.
-
-#### Uso:
-```
-ShellBot.ShellBot.stickerMaskPosition --point <face> --x_shift <eixo-x> --y_shift <eixo-y> --scale <escala>
-```
-> São mencionados acima somente os parâmetros obrigatórios da função, tendo o `…` como extensão para os opcionais.
-
-#### Parâmetros:
-Parâmetro|Tipo|Obrigatório|Descrição
---------------|--------|-------|---------
--p, --point <_face_>|string|Sim|A parte da face em relação à qual a máscara deve ser colocada. Os valores são: "forehead”, “eyes”, “mouth”, ou “chin”.
--x, --x_shift <_eixo-x_>|Float|Sim|Deslocar pelo eixo X medido em larguras da máscara dimensionadas para o tamanho do rosto, da esquerda para a direita. Por exemplo, escolher -1.0 colocará a máscara apenas à esquerda da posição de máscara padrão.
--y, --y_shift <_eixo-y_>|Float|Sim|Deslocar pelo eixo Y medido em alturas da máscara dimensionadas para o tamanho do rosto, de cima para baixo. Por exemplo, 1.0 colocará a máscara logo abaixo da posição de máscara padrão.
--s, --scale <_escala_>|Float|Sim|Coeficiente de escala de máscara. Por exemplo, 2.0 significa tamanho duplo.
-
-Retorno|
---------|
-Retorna um objeto do tipo <_MaskPosition_> com suas definições.
-
 ## <a name="getStickerSet">ShellBot.getStickerSet</a>
 
 Use este método para obter um conjunto de Stickers. No sucesso, um objeto <_StickerSet_> é retornado.
@@ -1463,22 +951,6 @@ Parâmetro|Tipo|Obrigatório|Descrição
 --------------|--------|-------|---------
 -s, --sticker <_identificador_>|String|Sim|Identificador do arquivo do adesivo.
 
-## <a name="downloadFile">ShellBot.downloadFile</a>
-
-Use este método para baixar um arquivo do diretório remoto no servidor do Telegram. Retorna um objeto file em caso de sucesso. É gerado um hash para a nomenclatura do arquivo criado com o seguinte formato: <_fileDDMMYYYHHMMSS-xxxxx.ext_>.
-
-#### Uso:
-```
-ShellBot.downloadFile --file_path <caminho> --dir <destino>
-```
-> São mencionados acima somente os parâmetros obrigatórios da função.
-
-#### Parâmetros:
-Parâmetro|Tipo|Obrigatório|Descrição
---------------|--------|-------|---------
--f, --file_path <_caminho_>|String|Sim|Caminho do arquivo contido nos servidores do Telegram. Veja: [ShellBot.getFile](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#getFile)|
--d, --dir <_destino_>|String|Sim|Diretório destino onde será salvo o arquivo.|
-
 ## <a name="editMessageLiveLocation">ShellBot.editMessageLiveLocation</a>
 
 Use este método para editar mensagens de localização ao vivo enviadas pelo bot ou através do bot. Uma localização pode ser editada até o seu período de vida expirar ou a edição é explicitamente desabilitada por uma chamada ao método stopMessageLiveLocation. Se a mensagem foi enviada pelo bot, com sucesso a Mensagem enviada é retornada, caso contrário true é retornado.
@@ -1497,7 +969,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -i, --inline_message_id <_identificador_>|string|Não|Obrigatório se chat_id e message_id não forem especificados. Identificador da mensagem em linha.
 -l, --latitude <_coordenada_>|float|Sim|Latitude da nova localização.
 -g, --longitude <_coordenada_>|float|Sim|Longitude da nova localização.
--r, --reply_markup <_teclado_>|[InlineKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#InlineKeyboardMarkup)|Não|Um objeto serializado em JSON para um novo teclado em linha.
+-r, --reply_markup <_teclado_>|[InlineKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#InlineKeyboardMarkup)|Não|Um objeto serializado em JSON para um novo teclado em linha. Veja também: [ShellBot.InlineKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#InlineKeyboardMarkup)
 
 **Retorno:** [Message](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#Message)
 
@@ -1517,7 +989,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -c, --chat_id <_identificador_>|integer ou string|Não|Obrigatório se inline_message_id não for especificado. Identificador exclusivo para o bate-papo de destino ou nome de usuário do canal de destino (no formato @channelusername)
 -m, --message_id <_identificador_>|integer|Não|Obrigatório se inline_message_id não for especificado. Identificador da mensagem enviada.
 -i, --inline_message_id <_identificador_>|string|Não|Obrigatório se chat_id e message_id não forem especificados. Identificador da mensagem em linha.
--r, --reply_markup <_teclado_>|[InlineKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#InlineKeyboardMarkup)|Não|Um objeto serializado em JSON para um novo teclado em linha.
+-r, --reply_markup <_teclado_>|[InlineKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#InlineKeyboardMarkup)|Não|Um objeto serializado em JSON para um novo teclado em linha. Veja também: [ShellBot.InlineKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#InlineKeyboardMarkup)
 
 **Retorno:** [Message](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#Message)
 
@@ -1595,32 +1067,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -p, --parse_mode <_modo_>|string|Não|Modo de formatação aplicada ao texto enviado (`markdown` e `html`).|
 -n, --disable_notification <_status_>|boolean|Não|Envia a mensagem silenciosamente. Os usuários do iOS não receberão uma notificação, os usuários do Android receberão uma notificação sem som.|
 -r, --reply_to_message_id <_identificador_>|inteiro|Não|Se a mensagem for uma resposta, informar o ID da mensagem original.|
--k, --reply_markup <_teclado_>|ReplyKeyboardMarkup|Nâo|Interface do teclado personalizada. (Veja: <a href="#ReplyKeyboardMarkup">ShellBot.ReplyKeyboardMarkup</a>)|
-
-## <a name="inputMedia">ShellBot.inputMedia</a>
-
-Use este método para criar um objeto **InputMedia** com uma estrutura de propriedades que represetam o elemento a ser enviado, cujo são: `animation`, `video`, `photo`, `audio` e `document`. É possível especificar mais de um elemento para a mesma mídia, caso a variável `input` já contenha um objeto os demais são anexados ao final da lista criando uma coleção de elementos.
-
-#### Uso:
-```
-ShellBot.inputMedia --input <variavel> --type <tipo> ...
-```
-
-#### Parâmetros:
-Parâmetro|Tipo|Obrigatório|Descrição
---------------|--------|-------|---------
--i, --input <_variavel_>|String|Sim|Identificador de uma variável válida que irá armazenar o objeto.|
--t, --type <_tipo_>|String|Sim|Tipo do objeto media a ser criado. (`animation`, `document`, `audio`, `photo` e `video`)|
--m, --media <_midia_>|String|Sim|Arquivo para enviar. Passe um file_id para enviar um arquivo que existe nos servidores Telegram (recomendado), passe um URL HTTP para Telegram para obter um arquivo da Internet ou passe `@caminho_do_arquivo` para carregar um arquivo local usando multipart/form-data.
--c, --caption <_legenda_>|String|Não|Legenda do objeto com 0 a 200 caracteres.|
--p, --parse_mode <_modo_>|string|Não|Modo de formatação aplicada ao texto enviado (`markdown` e `html`).|
--b, --thumb <_file_>|String|Não|Miniatura do arquivo enviado. A miniatura deve estar no formato JPEG e ter menos de 200 kB de tamanho. A largura e a altura de uma miniatura não devem exceder 90. (Somente para: `animation`, `video`, `document`, `audio`)|
--w, --width <_largura_>|Integer|Nâo|Largura. (Somente para: `animation` e `video`)|
--h, --height <_altura_>|Integer|Nâo|Altura. (Somente para: `animation` e `video`)|
--d, --duration <_tempo_>|Integer|Não|Duração. (Somente para: `animation`, `video` e `audio`)|
--s, --supports_streaming|Boolean|Não|Suporte a streaming. (Somente para: `video`)|
--f, --performer <_artista_>|String|Nâo|Artista da faixa. (Somente para: `audio`)|
--e, --title <_titulo_>|String|Nâo|Título da faixa. (Somente para: `audio`)|
+-k, --reply_markup <_teclado_>|[InlineKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ReplyKeyboardMarkup) ou [ReplyKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ReplyKeyboardMarkup) ou [ReplyKeyboardRemove](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ReplyKeyboardRemove) ou [ForceReply](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ForceReply)|Nâo|Interface do teclado personalizada. Veja também: [ShellBot.InlineKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#InlineKeyboardMarkup), [ShellBot.ReplyKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#ReplyKeyboardMarkup), [ShellBot.ReplyKeyboardRemove](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#ReplyKeyboardRemove) e [ShellBot.ForceReply](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#ForceReply).|
 
 ## <a name="editMessageMedia">ShellBot.editMessageMedia</a>
 
@@ -1638,5 +1085,4 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -m, --media <_midia_>|InputMedia|Sim|Objeto midia a ser enviado.|
 -i, --message_id <_identificador_>|Integer|Não|Obrigatório se inline_message_id não for especificado. Identificador da mensagem enviada.|
 -n, --inline_message_id <_identificador_>|Integer|Nâo|Obrigatório se chat_id e message_id não forem especificados. Identificador da mensagem in-line.|
--k, --reply_markup <_teclado_>|ReplyKeyboardMarkup|Nâo|Interface do teclado personalizada. (Veja: <a href="#ReplyKeyboardMarkup">ShellBot.ReplyKeyboardMarkup</a>)|
-
+-k, --reply_markup <_teclado_>|ReplyKeyboardMarkup|Nâo|Interface do teclado personalizada. (Veja: <a href="Fun%C3%A7%C3%B5es#ReplyKeyboardMarkup">ShellBot.ReplyKeyboardMarkup</a>)|

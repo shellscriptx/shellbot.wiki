@@ -1,0 +1,179 @@
+#### N de Setembro de 2018
+
+#### Versão 5.9
+
+* Os métodos com os parâmetros `--text` e `--caption` agora realização automaticamente a interpretação de caracteres de escape, tais como: `\n`, `\xHH` (hexadecimal), `\0nnn` (octal) e etc.
+* Novo parâmetro
+	* Foram adicionados na função [ShellBot.setMessageRules](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#setMessageRules) os parâmetros `--bot_send_message`, `--bot_reply_message`, `--bot_forward_message` e `--bot_reply_markup` para o envio prévio de mensagens.
+	* Adicionado na função [ShellBot.setMessageRules](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#setMessageRules) o parâmetro `--bot_parse_mode` para formatação de mensagem prévia.
+	* Adicionado o parâmetro `--continue` a função [ShellBot.setMessageRules](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#setMessageRules) para tratamento subsequente de regras.
+* O parâmetro `--exec` da função [ShellBot.setMessageRules](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#setMessageRules) agora suporta [expansão de variáveis](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#expansão-de-variaveis) e [argumentos posicionais](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#argumentos-posicionais).
+* Os parâmetros `--bot_send_message` e `--bot_reply_message` da função [ShellBot.setMessageRules](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#setMessageRules) agora suportam [argumentos posicionais](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#argumentos-posicionais).
+* Os parâmetros `--user_id`, `--username`, `--chat_id`, `--chat_name`, `--chat_type`, `--language_code`, `--message_id`, `--is_bot`, `--mime_type`, `--query_data`, `--query_id`, `--num_args`, `--weekday` e `--user_status` da função [ShellBot.setMessageRules](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#setMessageRules) agora suportam [grupo de elementos](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#grupo-de-elementos).
+
+#### 10 de Setembro de 2018
+
+#### Versão 5.8
+
+* Foram realizadas correções menores.
+* As regras aplicas por [ShellBot.manageRules](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#shellbotmanagerules) agora são registradas em `-l, --log_file` no método [ShellBot.init](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#init).
+* Novo parâmetro
+	* Adicionado o parâmetro `--exec` a função [ShellBot.setMessageRules](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#setMessageRules) para execução de comandos shell. Veja o exemplo: [BotTerminal.sh](https://github.com/shellscriptx/shellbot/blob/master/exemplos/BotTerminal.sh)
+
+#### 19 de Agosto de 2018
+
+#### Versão 5.7
+
+* Novo método:
+	* Adicionado o método [ShellBot.sendAnimation](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#sendAnimation) para envio de animações com duração, largura e altura especificada.
+	* Adicionado o método [ShellBot.editMessageMedia](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#sendAnimation) para edição do contéudo de mensagem multimídia.
+* Nova função:
+	* Adicionada a função [ShellBot.inputMedia](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#inputMedia) para criação de objetos **InputMedia** do tipo `animation`, `video`, `audio`, `photo` e `document`.
+* Novo parametro:
+	* Foram adicionados os parâmetros `-s, --name` (requerido), `-k, --reply_message` e `-x, --message_status` a função [ShellBot.setMessageRules](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#setMessageRules) para nomenclatura de regras, resposta automática e monitoração de mensagens editadas, encaminhadas e fixadas.
+* Adicionado dois novos tipos [MessageEntity](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#MessageEntity): `cashtag` e `phone_number`.
+
+* Modificações: **(ATENÇÃO)**
+	* As funções **ShellBot.inputMediaVideo** e **ShellBot.inputMediaPhoto** foram substituídas pela nova função [ShellBot.inputMedia](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#inputMedia).
+
+	**Nota: Após a última atualização da API Oficial, o Telegram passou a suportar novos objetos InputMedia e para evitar múltiplas funções para criação de objetos distintos, tal recurso foi implementado em uma única função oferecendo ao desenvolvedor flexibilidade.**
+
+#### 24 de Julho de 2018
+
+#### Versão 5.6
+
+* Correção de erro.
+    * Foi corrigido o erro de compatibilidade da função `gsub` em versões compiladas do pacote `jq`.
+* Nova função.
+    * Foram adicionadas as funções [ShellBot.setMessageRules](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#shellbotsetmessagerules) e [ShellBot.manageRules](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#shellbotmanageRules) para criação/gerenciamento de regras em mensagens enviadas. (Exemplo: [MessageRules.sh](https://github.com/shellscriptx/shellbot/blob/master/exemplos/MessageRules.sh))
+
+#### 10 de Abril de 2018
+
+#### Versão 5.5
+
+* Correção de erro.
+    * Corrigido o erro no envio da flag de ação no método [ShellBot.sendChatAction](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#sendChatAction).
+* Novos parâmetros
+    * Adicionado ao método [ShellBot.init](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#init) os parâmetros `-l, --log_file`, `-o, --log_format`, `-r, --return` e `-d, --delimiter`.
+* Modificações **(ATENÇÃO)**
+     * Foi inserido o campo `ok` ao retorno de todos os métodos no qual está o código de status (true ou false) do método e que precede todos os demais campos, modificando o retorno de `campo1|campo2|campo3|...` para `ok|campo1|campo2|campo3|...` (Somente para `--return value`)
+    * Alteração do parâmetro `--file_id` para `--file_path` no método [ShellBot.downloadFile](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#downloadFile).
+
+**Nota: As alterações realizadas foram absolutamente necessárias para suportar os novos recursos e adequar o tratamento dos dados de retorno e atribuição.**
+        
+#### 4 de Março de 2018
+
+#### Versão 5.4
+
+* Novo parâmetro
+    * Adicionado novo parâmetro `-s, --supports_streaming` nos métodos [ShellBot.sendVideo](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#sendVideo) e [ShellBot.inputMediaVideo](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#inputMediaVideo).
+
+#### 8 de Fevereiro de 2018
+
+#### Versão 5.3.1
+
+* Atualização de correção
+    * Corrigido o erro na atualização dos elementos da lista `offset` que gerava requisições ininterruptas.
+
+#### 7 de Janeiro de 2018
+
+#### Versão 5.3
+* Novo método adicionado [ShellBot.sendMediaGroup](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#sendMediaGroup) para envio de fotos e vídeos com suporte a álbum.
+* Novo objeto `InputMedia` para suportar o novo recurso de álbum e dois métodos para criação do mesmo: [ShellBot.inputMediaPhoto](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#inputMediaPhoto) e [ShellBot.inputMediaVideo](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#inputMediaVideo).
+* Correção do método [ShellBot.first_name](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#first_name).
+    * O método agora retorna 'null' se o primeiro nome do bot não estiver definido.
+
+#### 10 de Novembro de 2017
+
+#### Versão 5.2
+* Correção do método [ShellBot.downloadFile](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#downloadFile) para baixar arquivos sem extensão dos servidores do Telegram.
+
+#### 17 de Outubro de 2017
+
+#### Versão 5.1
+* Os bots podem enviar e receber localizações ao vivo e um novo campo `live_period` foi adicionado ao método [ShellBot.sendLocation](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#sendLocation).
+* Foram adicionados dois métodos para gerenciamento de localizações enviadas.
+    * [ShellBot.editMessageLiveLocation](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#editMessageLiveLocation) 
+    * [ShellBot.stopMessageLiveLocation](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#stopMessageLiveLocation)
+* Novos métodos para gerenciar conjuntos de adesivos em super grupos, bem como objetos necessários para bots inline.
+    * [ShellBot.setChatStickerSet](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#setChatStickerSet)
+    * [ShellBot.deleteChatStickerSet](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#deleteChatStickerSet)
+* A solicitação [ShellBot.getChat](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#getChat) agora retorna o conjunto de adesivos do grupo para supergrupos, se disponível. Os Bots agora recebem entidades de legendas de mídia no novo campo `caption_entities` no objeto [Message](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#Message).
+
+#### 28 de Setembro de 2017
+
+#### Versão 5.0
+
+* Novo parâmetro:
+    * Foi adicionado ao método [ShellBot.init](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#init) os parâmetros `[-s, --service]` e `[-u, --user]`, que permite ao usuário criar um **Bot Unit Service** para gerenciamento do processo via systemd. Para informações de uso leia: [Bot Unit Service](https://github.com/shellscriptx/ShellBot/wiki/Introdu%C3%A7%C3%A3o-a-API#bot-unit-service-systemd).
+
+#### 30 de Agosto de 2017
+
+#### Versão 4.9
+
+* Correção de bugs:
+    * Foi corrigido um erro no método [ShellBot.downloadFile](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#downloadFile) durante o processamento de arquivos na execução de threads.
+* Remoção de arquivos temporários:
+    * Arquivos temporários não são mais utilizados para armazenamento dos objetos JSON. A partir de agora as coleções retornadas pelos métodos são carregadas e tratadas na memória durante a execução.
+
+#### 27 de Agosto de 2017
+
+#### Versão 4.8
+
+* Novo parâmetro:
+    * Foi adicionado ao método [ShellBot.init](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#init) o parâmetro `-f, --flush` que limpa todos os registros da lista offset durante a sua inicialização.
+    * O método retorna agora uma coleção de objetos: `bot_id|bot_username|bot_first_name|flush_first_id|flush_last_id`
+
+#### 8 de Agosto de 2017
+
+#### Versão 4.7
+
+* Correção de bugs.
+* Novo método: 
+    * [ShellBot.downloadFile](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#downloadFile) (Efetua download de arquivos enviados para o bot, grupo ou canal no qual é administrador.)
+
+#### 22 de Julho de 2017
+
+#### Versão: 4.6
+
+* Tratamento de parâmetros inválidos em chamadas de métodos.
+* Pré verificação de arquivos regulares em parâmetros.
+* Novos métodos: [ShellBot.stickerMaskPosition](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#stickerMaskPosition), [ShellBot.getStickerSet](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#getStickerSet), [ShellBot.uploadStickerFile](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#uploadStickerFile), [ShellBot.createNewStickerSet](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#createNewStickerSet), [ShellBot.addStickerToSet](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#addStickerToSet), [ShellBot.setStickerPositionInSet](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#setStickerPositionInSet) e [ShellBot.deleteStickerFromSet](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#deleteStickerFromSet)
+
+(Atualizando documentação).
+
+
+
+#### 15 de Julho de 2017
+
+##### Versão: 4.5
+
+* Correção de bugs.
+* Novo parâmetro foi adicionado ao método [ShellBot.init](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#init) *(-m, --monitor)*. Quando ativado exibe no prompt os eventos do bot.
+* Os métodos retornam um coleção de objetos.
+
+
+#### 03 de Julho de 2017
+
+##### Versão: 4.2
+
+Métodos para gerenciamento de politicas de super grupos e novos privilégios administrativos para bots.
+
+Funções para monitoração de eventos, funções, atualizações e criação de threads.
+
+* Métodos adicionados: [ShellBot.setWebhook](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#setWebhook), [ShellBot.getWebhookInfo](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#getWebhookInfo), [ShellBot.deleteWebhook](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#deleteWebhook), [ShellBot.exportChatInviteLink](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#exportChatInviteLink), 
+[ShellBot.setChatPhoto](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#setChatPhoto), 
+[ShellBot.deleteChatPhoto](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#deleteChatPhoto), 
+[ShellBot.setChatTitle](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#setChatTitle), 
+[ShellBot.setChatDescription](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#setChatDescription), 
+[ShellBot.pinChatMessage](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#pinChatMessage), 
+[ShellBot.unpinChatMessage](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#unpinChatMessage), 
+[ShellBot.restrictChatMember](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#restrictChatMember), 
+[ShellBot.promoteChatMember](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#promoteChatMember), 
+[ShellBot.sendVideoNote](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#sendVideoNote)
+
+* Funções adicionadas: [ShellBot.ListUpdates](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#ListUpdates),  [ShellBot.TotalUpdates](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#TotalUpdates), 
+[ShellBot.OffsetEnd](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#OffsetEnd), 
+[ShellBot.OffsetNext](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#OffsetNext), 
+[ShellBot.regHandleFunction](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#regHandleFunction), 
+[ShellBot.watchHandle](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#watchHandle)
