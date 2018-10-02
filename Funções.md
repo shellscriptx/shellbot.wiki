@@ -1,4 +1,4 @@
-## <a name="init">ShellBot.init</a>
+## ShellBot.init
 
 Use essa função para inicializar o bot a partir de uma chave (TOKEN) válida. É retornado um objeto bot em caso de sucesso.
 > É necessário inciar o bot (ShellBot.init) para obter acesso aos seus métodos.
@@ -102,7 +102,7 @@ A flag de expansão é um identificador único cujo valor dinâmico referente é
 |%(FMT)T|Gera a string de data e hora resultante do uso do **FMT** como um formato string para **strftime**. ( "Hora atual: %(%H:%M)T"  =>  "Hora atual: 12:30" )|
 > Se o arquivo de log for especificado e o formato de saída for omitido, assume o padrão: `%(%d/%m/%Y %H:%M:%S)T: {BASENAME}: {BOT_USERNAME}: {UPDATE_ID}: {METHOD}: {FROM_USERNAME}: {MESSAGE_TEXT}`
 
-## <a name="token">ShellBot.token</a>
+## ShellBot.token
 
 Retorna o token do bot.
 
@@ -115,7 +115,7 @@ ShellBot.token
 #### Retorno:
 `bot_token`
 
-## <a name="id">ShellBot.id</a>
+## ShellBot.id
 
 Retorna o identificador exclusivo do bot.
 
@@ -128,7 +128,7 @@ ShellBot.id
 #### Retorno:
 `bot_id`
 
-## <a name="username">ShellBot.username</a>
+## ShellBot.username
 
 Retorna o nome de usuario do bot.
 #### Uso:
@@ -140,7 +140,7 @@ ShellBot.username
 #### Retorno:
 `bot_username`
 
-## <a name="first_name">ShellBot.first_name</a>
+## ShellBot.first_name
 
 Retorna o primeiro nome do bot.
 
@@ -153,7 +153,7 @@ ShellBot.first_name
 #### Retorno:
 `bot_first_name`
 
-## <a name="regHandleFunction">ShellBot.regHandleFunction</a>
+## ShellBot.regHandleFunction
 
 Associa um valor armazenado em $callback_query_data a uma função. Registra o handle do identificador a ser monitorado pela função ShellBot.watchHandle. O valor é retornado sempre que um inline_button é pressionado.
 
@@ -171,7 +171,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -d, --callback_data <_valor_>|String|Sim|Valor associado a um inline_button a ser retornado.
 -a, --args <_argumentos_>|String|Não|Argumentos a serem passados na chamada da função.
 
-## <a name="watchHandle">ShellBot.watchHandle</a>
+## ShellBot.watchHandle
 
 Monitora as funções registradas com ShellBot.regHandleFunction e executa caso o valor especificado em callback_data for encontrado. A função deve receber um valor dinâmico. Ou seja, Utiliza-se a variável $callback_query_data como argumento.
 
@@ -188,7 +188,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -d, --callback_data <_$callback_query_data_>|String|Sim|Variável dinâmica onde é armazenado o valor callback_data retornado quando um inline_button é pressionado.
 
 
-## <a name="TotalUpdates">ShellBot.TotalUpdates</a>
+## ShellBot.TotalUpdates
 
 Retorna o total de atualizações. O valor máximo de resultados é especificado em ShellBot.getUpdates.
 
@@ -199,7 +199,7 @@ ShellBot.TotalUpdates
 
 > Função não requer parâmetros/argumentos.
 
-## <a name="ListUpdates">ShellBot.ListUpdates</a>
+## ShellBot.ListUpdates
 
 Retorna os índices das atualizações armazenadas. Se o número de atualizações for maior que 1 os resultados são armazenados em um array's indexado.
 
@@ -211,7 +211,7 @@ ShellBot.ListUpdates
 > Função não requer parâmetros/argumentos.
 
 
-## <a name="OffsetEnd">ShellBot.OffsetEnd</a>
+## ShellBot.OffsetEnd
 
 Retorna o ID da última atualização. Retorna 0 caso não haja atualizações.
 
@@ -222,7 +222,7 @@ ShellBot.OffsetEnd
 
 > Função não requer parâmetros/argumentos.
 
-## <a name="OffsetNext">ShellBot.OffsetNext</a>
+## ShellBot.OffsetNext
 
 Retorna o ID da próxima atualização (offset+1)
 
@@ -234,7 +234,7 @@ ShellBot.OffsetNext
 > Função não requer parâmetros/argumentos.
 
 
-## <a name="ReplyKeyboardMarkup">ShellBot.ReplyKeyboardMarkup</a>
+## ShellBot.ReplyKeyboardMarkup
 
 Use essa função para definir um teclado personalizado a partir da estrutura apontada por `variavel`. Retorna um objeto [ReplyKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#replykeyboardmarkup). 
 
@@ -310,7 +310,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -c, --request_contact <_status_>|Boolean|Não|Opcional. Se for true, o número de telefone do usuário será enviado como contato quando o botão for pressionado. Disponível apenas em bate-papo privado.|
 -o, --request_location <_status_>|Boolean|Não|Opcional. Se for true, a localização atual do usuário será enviada quando o botão for pressionado. Disponível apenas em bate-papo privado.|
 
-## <a name="InlineKeyboardButton">ShellBot.InlineKeyboardButton</a>
+## ShellBot.InlineKeyboardButton
 
 Use essa função para criar um objeto [InlineKeyboardButton](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#inlinekeyboardbutton).
 
@@ -331,7 +331,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -q, --switch_inline_query <_texto_>|String|Nâo|Se configurado, pressionar o botão solicitará ao usuário selecionar um dos seus bate-papos, abrir esse bate-papo e inserir o nome de usuário do bot e a consulta inline especificada no campo de entrada. Pode estar vazio, caso em que apenas o nome de usuário do bot será inserido.
 -s, --switch_inline_query_current_chat <_texto_>|String|Nâo|Se configurado, pressionar o botão irá inserir o nome de usuário do bot e a consulta inline especificada no campo de entrada do bate-papo atual. Pode estar vazio, caso em que apenas o nome de usuário do bot será inserido.
 
-## <a name="InlineKeyboardMarkup">ShellBot.InlineKeyboardMarkup</a>
+## InlineKeyboardMarkup">ShellBot.InlineKeyboardMarkup
 
 Use essa função para definir um teclado embutido a partir da estrutura apontada por `variavel`. Retorna um objeto do tipo [InlineKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#inlinekeyboardmarkup).
 
@@ -374,7 +374,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 --------------|--------|-------|---------
 -s, --selective <_status_>|Boolean|Nâo|Opcional. Use este parâmetro se desejar remover o teclado apenas para usuários específicos.|
 
-## <a name="stickerMaskPosition">ShellBot.stickerMaskPosition</a>
+## ShellBot.stickerMaskPosition
 
 Cria um objeto e define sua posição onde uma máscara deve ser colocada por padrão.
 
@@ -396,7 +396,7 @@ Retorno|
 --------|
 Retorna um objeto do tipo <_MaskPosition_> com suas definições.
 
-## <a name="downloadFile">ShellBot.downloadFile</a>
+## ShellBot.downloadFile
 
 Use essa função para baixar um arquivo do diretório remoto no servidor do Telegram. Retorna um objeto file em caso de sucesso. É gerado um hash para a nomenclatura do arquivo criado com o seguinte formato: <_fileDDMMYYYHHMMSS-xxxxx.ext_>.
 
@@ -412,7 +412,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -f, --file_path <_caminho_>|String|Sim|Caminho do arquivo contido nos servidores do Telegram. Veja: [ShellBot.getFile](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#getFile)|
 -d, --dir <_destino_>|String|Sim|Diretório destino onde será salvo o arquivo.|
 
-## <a name="inputMedia">ShellBot.inputMedia</a>
+## ShellBot.inputMedia
 
 Use este método para criar um objeto **InputMedia** com uma estrutura de propriedades que represetam o elemento a ser enviado, cujo são: `animation`, `video`, `photo`, `audio` e `document`. É possível especificar mais de um elemento para a mesma mídia, caso a variável `input` já contenha um objeto os demais são anexados ao final da lista criando uma coleção de elementos.
 
@@ -437,7 +437,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -f, --performer <_artista_>|String|Nâo|Artista da faixa. (Somente para: `audio`)|
 -e, --title <_titulo_>|String|Nâo|Título da faixa. (Somente para: `audio`)|
 
-## <a name="setMessageRules">ShellBot.setMessageRules</a>
+## ShellBot.setMessageRules
 
 Use essa função para definir um conjunto de regras de ação em mensagens enviadas pelo usuário em um grupo, super-grupo ou bate-papo privado. Veja também: [ShellBot.manageRules](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotmanagerules).
 
@@ -625,7 +625,7 @@ ShellBot.setMessageRules	--name 'executar_comando'	\
 				--action 'funcao_cmd'
 ```
 
-## <a name="manageRules">ShellBot.manageRules</a>
+## ShellBot.manageRules
 
 Use essa função para gerenciar/executar as regras definidas para mensagens de usuários. Executa a função/comandos (se presente) somente se a mensagem satisfazer o conjunto de regras a qual está vinculada. Retorna `true` se uma regra for aplicada, caso contrário `false`. (Veja também: [ShellBot.setMessageRules](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotsetmessagerules)). 
 
