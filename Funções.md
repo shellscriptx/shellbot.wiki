@@ -331,7 +331,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -q, --switch_inline_query <_texto_>|String|Nâo|Se configurado, pressionar o botão solicitará ao usuário selecionar um dos seus bate-papos, abrir esse bate-papo e inserir o nome de usuário do bot e a consulta inline especificada no campo de entrada. Pode estar vazio, caso em que apenas o nome de usuário do bot será inserido.
 -s, --switch_inline_query_current_chat <_texto_>|String|Nâo|Se configurado, pressionar o botão irá inserir o nome de usuário do bot e a consulta inline especificada no campo de entrada do bate-papo atual. Pode estar vazio, caso em que apenas o nome de usuário do bot será inserido.
 
-## InlineKeyboardMarkup">ShellBot.InlineKeyboardMarkup
+## ShellBot.InlineKeyboardMarkup
 
 Use essa função para definir um teclado embutido a partir da estrutura apontada por `variavel`. Retorna um objeto do tipo [InlineKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#inlinekeyboardmarkup).
 
