@@ -383,7 +383,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -i, --inline_message_id <_identificador_>|String|Não|Identificador da mensagem inline. (Função não suportada).
 -p, --parse_mode <_modo_>|Boolean|Não|Modo de formatação aplicada ao texto enviado (markdown ou html).
 -w, --disable_web_page_preview <_status_>|Boolean|Não|Desabilita a pré-visualizaço de links na mensagem.
--k, --reply_markup <_teclado_>|ReplyKeyboardMarkup|Não|Interface do teclado personalizada (Veja: <a href="Fun%C3%A7%C3%B5es#ReplyKeyboardMarkup">ShellBot.ReplyKeyboardMarkup</a>)
+-k, --reply_markup <_teclado_>|ReplyKeyboardMarkup|Não|Interface do teclado personalizada (Veja: <a href="Fun%C3%A7%C3%B5es#shellbotreplykeyboardmarkup">ShellBot.ReplyKeyboardMarkup</a>)
 
 > * Indentificador precisa ser  _id_,  _@usuario_, _@grupo_ ou _@canal_ válido.
 
@@ -404,7 +404,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -m, --message_id <_identificador_>|Integer|Sim|Identificador único da mensagem.
 -t, --caption <_texto_>|String|Não|Novo título da mensagem.
 -i, --inline_message_id <_identificador_>|String|Não|Identificador da mensagem inline. (Função não suportada).
--k, --reply_markup <_teclado_>|ReplyKeyboardMarkup|Não|Interface do teclado personalizada (Veja: <a href="Fun%C3%A7%C3%B5es#ReplyKeyboardMarkup">ShellBot.ReplyKeyboardMarkup</a>)
+-k, --reply_markup <_teclado_>|ReplyKeyboardMarkup|Não|Interface do teclado personalizada (Veja: <a href="Fun%C3%A7%C3%B5es#shellbotreplykeyboardmarkup">ShellBot.ReplyKeyboardMarkup</a>)
 
 > * Indentificador precisa ser  _id_,  _@usuario_, _@grupo_ ou _@canal_ válido.
 
@@ -424,7 +424,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -c, --chat_id <_identificador_>|Integer ou String|Sim|Identificador exclusivo para o chat de destino ou nome de usuário do canal de destino (no formato @channelusername)
 -m, --message_id <_identificador_>|Integer|Sim|Identificador único da mensagem.
 -i, --inline_message_id <_identificador_>|String|Não|Identificador da mensagem inline. (Função não suportada).
--k, --reply_markup <_teclado_>|ReplyKeyboardMarkup|Não|Interface do teclado personalizada (Veja: <a href="Fun%C3%A7%C3%B5es#ReplyKeyboardMarkup">ShellBot.ReplyKeyboardMarkup</a>)
+-k, --reply_markup <_teclado_>|ReplyKeyboardMarkup|Não|Interface do teclado personalizada (Veja: <a href="Fun%C3%A7%C3%B5es#shellbotreplykeyboardmarkup">ShellBot.ReplyKeyboardMarkup</a>)
 
 > * Indentificador precisa ser  _id_,  _@usuario_, _@grupo_ ou _@canal_ válido.
 
@@ -1085,4 +1085,4 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -m, --media <_midia_>|InputMedia|Sim|Objeto midia a ser enviado.|
 -i, --message_id <_identificador_>|Integer|Não|Obrigatório se inline_message_id não for especificado. Identificador da mensagem enviada.|
 -n, --inline_message_id <_identificador_>|Integer|Nâo|Obrigatório se chat_id e message_id não forem especificados. Identificador da mensagem in-line.|
--k, --reply_markup <_teclado_>|ReplyKeyboardMarkup|Nâo|Interface do teclado personalizada. (Veja: <a href="Fun%C3%A7%C3%B5es#ReplyKeyboardMarkup">ShellBot.ReplyKeyboardMarkup</a>)|
+-k, --reply_markup <_teclado_>|ReplyKeyboardMarkup|Nâo|Interface do teclado personalizada. (Veja: <a href="Fun%C3%A7%C3%B5es#shellbotreplykeyboardmarkup">ShellBot.ReplyKeyboardMarkup</a>)|
