@@ -344,7 +344,7 @@ ShellBot.InlineKeyboardMarkup --button <variavel>
 #### Parâmetros:
 Parâmetro|Tipo|Obrigatório|Descrição
 --------------|--------|-------|---------
--b, --button <_variavel_>|String|Sim|Variável contendo um objeto [InlineKeyboardButton](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#InlineKeyboardButton) válido. Veja também: [ShellBot.InlineKeyboardButton](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#InlineKeyboardButton)
+-b, --button <_variavel_>|String|Sim|Variável contendo um objeto [InlineKeyboardButton](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#InlineKeyboardButton) válido. Veja também: [ShellBot.InlineKeyboardButton](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#shellbotinlinekeyboardbutton)
 
 ## ShellBot.ForceReply
 
