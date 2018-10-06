@@ -8,7 +8,7 @@
 	* Adicionada a função [ShellBot.ForceReply](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotforcereply) para criação de objeto [ForceReply](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#forcereply) de interface de reposta em mensagens enviadas ao usuário.
 	* Adicionada a função [ShellBot.ReplyKeyboardRemove](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#ShellBotReplyKeyboardRemove) para criação de objeto [ReplyKeyboardRemove](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#replykeyboardremove) para remoção de teclados personalizados ativos.
 
-	Veja exemplo: [ShellBot.ReplyKeyboardMarkup2.sh](https://github.com/shellscriptx/shellbot/blob/master/exemplos/ReplyKeyboardMarkup2.sh)
+	Veja exemplo: [ReplyKeyboardMarkup2.sh](https://github.com/shellscriptx/shellbot/blob/master/exemplos/ReplyKeyboardMarkup2.sh)
 	
 * Modificações: **(ATENÇÃO)**
 	* Agora o parâmetro `-b, --button` da função [ShellBot.ReplyKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#shellbotreplykeyboardmarkup) trata implícitamente o objeto [KeyboardButton](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#keyboardbutton) como um **array de array**. Para mais informações: [Estrutura do teclado](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#estrutura-do-teclado-keyboardbutton)
