@@ -177,7 +177,7 @@ Use essa função para monitorar e executar as funções registradas por [ShellB
 
 #### Uso:
 ```
-ShellBot.watchHandle --callback_data <$callback_query_data>
+ShellBot.watchHandle --callback_data <valor>
 ```
 
 > São mencionados acima somente os parâmetros obrigatórios da função, tendo o `…` como extensão para os opcionais.
