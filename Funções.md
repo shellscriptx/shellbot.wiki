@@ -155,7 +155,7 @@ ShellBot.first_name
 
 ## ShellBot.regHandleFunction
 
-Associa um valor armazenado em $callback_query_data a uma função. Registra o handle do identificador a ser monitorado pela função ShellBot.watchHandle. O valor é retornado sempre que um inline_button é pressionado.
+Registra uma função associando-a a um valor de chamada.
 
 #### Uso:
 ```
@@ -167,13 +167,13 @@ ShellBot.RegHandleFunction --function <identificador> --callback_data <valor> ..
 #### Parâmetros:
 Parâmetro|Tipo|Obrigatório|Descrição
 --------------|--------|-------|---------
--f, --function <_identificador_>|String|Sim|Nome da função válida que será executada.
--d, --callback_data <_valor_>|String|Sim|Valor associado a um inline_button a ser retornado.
--a, --args <_argumentos_>|String|Não|Argumentos a serem passados na chamada da função.
+-f, --function <_identificador_>|String|Sim|Nome da função válida que será executada.|
+-d, --callback_data <_valor_>|String|Sim|Valor de chamada. Associa o valor a função especificada.|
+-a, --args <_argumentos_>|String|Não|Argumentos a serem passados na chamada da função.|
 
 ## ShellBot.watchHandle
 
-Monitora as funções registradas com ShellBot.regHandleFunction e executa caso o valor especificado em callback_data for encontrado. A função deve receber um valor dinâmico. Ou seja, Utiliza-se a variável $callback_query_data como argumento.
+Use essa função para monitorar e executar as funções registradas por [ShellBot.regHandleFunction](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#shellbotreghandlefunction) com os argumentos especificados (se presente).
 
 #### Uso:
 ```
@@ -185,8 +185,7 @@ ShellBot.watchHandle --callback_data <$callback_query_data>
 #### Parâmetros:
 Parâmetro|Tipo|Obrigatório|Descrição
 --------------|--------|-------|---------
--d, --callback_data <_$callback_query_data_>|String|Sim|Variável dinâmica onde é armazenado o valor callback_data retornado quando um inline_button é pressionado.
-
+-d, --callback_data <_valor_>|String|Sim|Valor associativo a ser monitorado.|
 
 ## ShellBot.TotalUpdates
 
