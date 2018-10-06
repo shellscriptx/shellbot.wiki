@@ -451,7 +451,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 --------------|--------|-------|---------
 -s, --name <_nome_>|String|Sim|Nome da regra. Define um nome de identificação para o conjunto de regras cujo caracteres suportados são: `[a-zA-Z0-9_]`.|
 -a, --action <_funcao_>|String|Não|Identificador de uma função válida. Define a função de ação para as regras estabelecidas.|
--z, --action_args <_argumentos_>|String|Não|Lista de argumentos passados na chamada da função de ação. Se o parâmetro for omitido assume como padrão os argumentos posicionais contidos na mensagem.|
+-z, --action_args <_argumentos_>|String|Não|Lista de argumentos passados na chamada da função de ação. Se o parâmetro for omitido assume como padrão [argumentos posicionais](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#argumentos-posicionais).|
 -c, --command <_comando_>|String|Não|Comando do bot. O comando deve sempre começar com o símbolo `/` e não pode ter mais de 32 caracteres cujo suportados são: `[a-zA-Z0-9_]`. (Nota: Somente comandos de inicio de linha são considerados)|
 -i, --user_id <_identificador_>|Integer|Nâo|Identificador exclusivo do usuário. Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#grupo-de-captura).|
 -u, --username <_nome_>|String|Não|Nome do usuário. Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#grupo-de-captura).|
