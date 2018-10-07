@@ -89,8 +89,7 @@ else
 fi
 ```
 
-É possível especificar o tipo de retorno de cada método (exceto: `ShellBot.getUpdates`) através do parâmetro `-r, --return` no método [ShellBot.init](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#init) (versão 5.5 ou superior) cujo tipo pode ser: `json`, `map` ou `value`.
-Veja: [tipos de retorno](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#tipos-de-retorno)
+É possível especificar o tipo de retorno de cada método (exceto: `ShellBot.getUpdates`) através do parâmetro `-r, --return` no método [ShellBot.init](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#shellbotinit) (versão 5.5 ou superior) cujo tipo pode ser: `json`, `map` ou `value`.
 
 #### Exemplo:
 
@@ -232,11 +231,11 @@ done
 
 #### Bot Unit Service (systemd)
 
-systemd é um sistema de init usado em distribuições Linux para inicializar o espaço do usuário e gerenciar todos os processos. Utilizando o parâmetro `-s, --service` na chamada do método [ShellBot.init](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#init), permite ao usuário criar um Bot Unit Service para gerenciamento posterior do processo via `systemd`.
+systemd é um sistema de init usado em distribuições Linux para inicializar o espaço do usuário e gerenciar todos os processos. Utilizando o parâmetro `-s, --service` na chamada do método [ShellBot.init](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#shellbotinit), permite ao usuário criar um Bot Unit Service para gerenciamento posterior do processo via `systemd`.
 
 ##### Criando serviço.
 
-O procedimento de criação é relativamente simples e rápido. Primeiro é necessário acrescentar o parâmetro `-s` ou `--service` ao método [ShellBot.init](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#init) declarado em seu script. Veja o exemplo abaixo:
+O procedimento de criação é relativamente simples e rápido. Primeiro é necessário acrescentar o parâmetro `-s` ou `--service` ao método [ShellBot.init](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#shellbotinit) declarado em seu script. Veja o exemplo abaixo:
 
 ```bash
 #!/bin/bash
