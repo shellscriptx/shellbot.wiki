@@ -14,7 +14,7 @@ $ source ShellBot.sh
 
 ### Inicializando bot
 
-Após importar a API é necessário a inicialização do bot por meio do método [ShellBot.init](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#shellbotinit). A inicialização faz com que todos os demais métodos sejam declarados e atrelados ao TOKEN informado, caso contrário uma mensagem de erro será apresentada.
+Após importar a API é necessário a inicialização do bot por meio do método [ShellBot.init](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#shellbotinit). A inicialização faz com que todos os demais métodos sejam declarados e atrelados ao TOKEN informado, caso contrário uma mensagem de erro será apresentada.
 
 ```
 $ ShellBot.init --token <seu_token>
@@ -29,7 +29,7 @@ status|id|username|first_name
 
 ### Delimitador 
 
-O ShellBot utiliza o caractere '|' PIPE como delimitador padrão para intercalação dos valores atribuídos e retornados pelos métodos. É possível alterá-lo utilizando o parâmetro `-d, --delimiter` no método [ShellBot.init](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#init) (versão 5.5 ou superior). 
+O ShellBot utiliza o caractere '|' PIPE como delimitador padrão para intercalação dos valores atribuídos e retornados pelos métodos. É possível alterá-lo utilizando o parâmetro `-d, --delimiter` no método [ShellBot.init](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#shellbotinit) (versão 5.5 ou superior). 
 > A ordem dos campos é estática e pré-definida pelo método chamador.
 
 ### Métodos
