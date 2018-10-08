@@ -605,7 +605,7 @@ Além da permissiva é possível definir uma regra que funcione como uma negativ
 
 #### Exemplo:
 
-Ignorando a requisição do comando `/botcmd` para um determinado grupo de usuários, seja ele enviado em um super-grupo ou privado. (Veja também:  [manageRules.sh](https://github.com/shellscriptx/shellbot/blob/master/exemplos/MessageRules.sh))
+Ignorando a requisição do comando `/botcmd` para um determinado grupo de usuários, seja ele enviado em um super-grupo ou privado. Veja exemplo: [ManageRules.sh](https://github.com/shellscriptx/shellbot/blob/master/exemplos/MessageRules.sh)
 
 ```bash
 # Negar
@@ -626,7 +626,7 @@ ShellBot.setMessageRules	--name 'executar_comando'	\
 
 ## ShellBot.manageRules
 
-Use essa função para gerenciar/executar as regras definidas para mensagens de usuários. Executa a função/comandos (se presente) somente se a mensagem satisfazer o conjunto de regras a qual está vinculada. Retorna `true` se uma regra for aplicada, caso contrário `false`. (Veja também: [ShellBot.setMessageRules](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotsetmessagerules)). 
+Use essa função para gerenciar/executar as regras definidas para mensagens de usuários. Executa a função/comandos (se presente) somente se a mensagem satisfazer o conjunto de regras a qual está vinculada. Retorna `true` se uma regra for aplicada, caso contrário `false`. Veja também: [ShellBot.setMessageRules](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotsetmessagerules). 
 
 #### Uso:
 ```
@@ -636,10 +636,10 @@ ShellBot.manageRules --update_id <id>
 #### Parâmetros:
 Parâmetro|Tipo|Obrigatório|Descrição
 --------------|--------|-------|---------
--u, --update_id <_id_>|Integer|Sim|ID da atualização a ser gerenciada. (Veja: [ShellBot.ListUpdates](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#shellbotlistupdates))|
+-u, --update_id <_id_>|Integer|Sim|ID da atualização a ser gerenciada. Veja também: [ShellBot.ListUpdates](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#shellbotlistupdates)|
 
 Se o modo `monitor` estiver ativado é retornado as informações referentes a regra aplicada no seguinte formato: 
 
 ```
-[ShellBot.manageRules]: <nmsg>: <data>: <tipo>: <grupo>: <usuario>: <arquivo>: <linha>: <regra>: <acao>: <comandos>
+[ShellBot.manageRules]: <num_msg>: <data>: <tipo>: <grupo>: <usuario>: <arquivo>: <linha>: <regra>: <acao>: <comandos>
 ```
