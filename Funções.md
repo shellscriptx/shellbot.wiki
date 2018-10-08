@@ -257,7 +257,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 
 A declaração dos elementos no array pode influenciar na forma como os botões são exibidos no Aplicativo. É possível realizar diversas combinações para obter o layout pretendido.
 
-A partir da versão `6.0` a interpretação dos colchetes externos é implícita, ou seja, agora o método [ShellBot.ReplyKeyboardMarkup](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotreplykeyboardmarkup) trata o objeto recebido como **array de array**. Veja também: [ShellBot.KeyboardButton](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotKeyboardButton)
+A partir da versão `6.0` a interpretação dos colchetes externos é implícita, ou seja, agora o método [ShellBot.ReplyKeyboardMarkup](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotreplykeyboardmarkup) trata o objeto recebido como **array de array**. Veja também: [ShellBot.KeyboardButton](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#shellbotkeyboardbutton)
 
 Veja algumas construções válidas:
 
