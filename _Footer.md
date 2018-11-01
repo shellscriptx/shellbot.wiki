@@ -15,3 +15,5 @@
 * [Facebook (grupo)](https://fb.com/groups/shellscriptx)
 
 * [Blog](https://www.shellscriptx.blogspot.com.br)
+
+### Gostaria de contribuir com o projeto? [clique aqui](https://www.padrim.com.br/apoiar?projeto_id=4706)
