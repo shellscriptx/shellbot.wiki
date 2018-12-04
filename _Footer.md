@@ -17,3 +17,5 @@
 * [Blog](https://www.shellscriptx.blogspot.com.br)
 
 ### Gostaria de contribuir com o projeto? [clique aqui](https://www.padrim.com.br/apoiar?projeto_id=4706)
+
+![padrim](https://s3-sa-east-1.amazonaws.com/padrimbucketteste/padrim/Logotipo_colorido_horizontal.png)
