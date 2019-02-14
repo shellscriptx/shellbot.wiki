@@ -232,6 +232,16 @@ ShellBot.OffsetNext
 
 > Função não requer parâmetros/argumentos.
 
+## ShellBot.getConfig
+
+Retorna um objeto com as configurações do bot.
+
+#### Uso:
+```
+ShellBot.getConfig
+```
+> A função não requer parâmetros/argumentos.
+
 
 ## ShellBot.ReplyKeyboardMarkup
 
@@ -397,7 +407,7 @@ Retorna um objeto do tipo <_MaskPosition_> com suas definições.
 
 ## ShellBot.downloadFile
 
-Use essa função para baixar um arquivo do diretório remoto no servidor do Telegram. Retorna um objeto file em caso de sucesso. É gerado um hash para a nomenclatura do arquivo criado com o seguinte formato: <_fileDDMMYYYHHMMSS-xxxxx.ext_>.
+Use essa função para baixar um arquivo do diretório remoto no servidor do Telegram. Retorna um objeto file em caso de sucesso. É gerado um hash para a nomenclatura do arquivo criado com o seguinte formato: <_fileDDMMYYYHHMMSSNNNNNNNNN.ext_>.
 
 #### Uso:
 ```
@@ -436,6 +446,110 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -f, --performer <_artista_>|String|Nâo|Artista da faixa. (Somente para: `audio`)|
 -e, --title <_titulo_>|String|Nâo|Título da faixa. (Somente para: `audio`)|
 
+
+## ShellBot.InlineQueryResult
+
+Use essa função para criar um coleção de objetos que representa um resultado de uma consulta inline.
+
+#### Uso:
+```
+ShellBot.InlineQueryResult --input <variavel> --type <tipo> ...
+```
+
+#### Parâmetros:
+
+Parâmetro|Tipo|Obrigatório|Descrição
+--------------|--------|-------|---------
+-i, --input <_variavel_>|String|Sim|Identificador de uma variável válida que irá armazenar os objetos criados.|
+-t, --type <_tipo_>|String|Sim|Tipo do objeto a ser criado. Suporta: `audio`, `document`, `gif`, `mpeg4gif`, `photo`, `sticker`, `video`, `voice`, `article`, `contact`, `location`, `venue`.|
+-r, --id <_identificador_>|String|Sim|Identificador exclusivo para este resultado, 1-64 Bytes.|
+-k, --reply_markup <_teclado_>|[InlineKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ReplyKeyboardMarkup)|Não|Interface do teclado personalizado.|
+-p, --parse_mode <_modo_>|String|Não|Modo de formatação aplicada ao texto enviado (markdown ou html).|
+-l, --title <_titulo_>|String|?|Título do resultado.|
+-c, --caption <_legenda_>|String|?|Legenda do objeto.|
+-d, --description|String|?|Breve descrição do resultado.|
+-m, --input_message_content <_conteudo_>|[InputMessageContent](https://core.telegram.org/bots/api#inputmessagecontent)|?|Conteúdo da mensagem a ser enviada. Veja: |
+-b, --address <_local_>|String|?|Endereço do local.|
+-s, --audio_duration <_duracao_>|Integer|?|Duração de áudio em segundos.|
+-x, --audio_file_id <_identificador_>|String|?|Um identificador de arquivo válido para o arquivo de áudio.|
+-w, --audio_url <_url_>|String|?|Um URL válido para o arquivo de áudio.|
+-v, --document_file_id <_identificador_>|String|?|Um identificador de arquivo válido para o arquivo.|
+-z, --document_url <_url>|String|?|Um URL válido para o arquivo.|
+-q, --foursquare_id <_quadrante_>|String|?|Identificador do quadrante do local, se conhecido.|
+-a, --foursquare_type <_tipo_>|String|?|Tipo quadrangular do local. (Por exemplo: `arts_entertainment/default`, `arts_entertainment/aquarium` ou `food/icecream`.)|
+-f, --gif_duration <_duracao_>|Integer|?|Duração do GIF.|
+-u, --gif_file_id <_identificador_>|String|?|Um identificador de arquivo válido para o arquivo GIF.|
+-o, --gif_url <_url_>|String|?|Um URL válido para o arquivo GIF. O tamanho do arquivo não deve exceder 1 MB.|
+-g, --gif_height <_altura_>|Integer|?|Altura da GIF.|
+-n, --gif_width <_largura_>|Integer|?|Largura da GIF.|
+-h, --hide_url <_status_>|Boolean|?|Passe 'true' se você não quiser que o URL seja exibida na mensagem.|
+-y, --first_name <_nome_>|String|?|Primeiro nome do contato.|
+-j, --last_name <_sobrenome_>|String|?|Último nome do contato.|
+-S, --vcard <_info_>|String|?|Dados adicionais sobre o contato na forma de um [vCard](https://en.wikipedia.org/wiki/VCard) 0-2048 bytes|
+-N, --live_period <_periodo_>|Integer|?|O período em segundos para o qual o local pode ser atualizado deve estar entre 60 e 86400.|
+-e, --latitude <_coordenada_>|Float|?|Latitude de localização em graus.|
+-R, --longitude <_coordenada_>|Float|?|Longitude de localização em graus.|
+-D, --mime_type <_tipo_>|String|?|Tipo MIME do conteúdo do arquivo. Suporta: `application/pdf` ou `application/zip`.|
+-A, --mpeg4_duration  <_duracao_>|Integer|?|Duração do vídeo.|
+-X, --mpeg4_file_id <_identificador_>|String|?|Um identificador de arquivo válido para o arquivo MP4.|
+-G, --mpeg4_height <_altura_>|Integer|?|Altura de vídeo.|
+-C, --mpeg4_url <_url_>|String|?|Uma URL válida para o arquivo MP4. O tamanho do arquivo não deve exceder 1 MB.|
+-Q, --mpeg4_width <_largura_>|Integer|?|Largura de vídeo.|
+-L, --performer <_artista_>|String|?|Artista do áudio.|
+-Y, --photo_file_id <_identificador_>|String|?|Um identificador de arquivo válido da foto.|
+-V, --photo_url <_url_>|String|?|Um URL válido da foto. A foto deve estar no formato jpeg. O tamanho da foto não deve exceder 5 MB.|
+-E, --photo_height <_altura_>|Integer|?|Altura da foto.|
+-H, --photo_width <_largura_>|Integer|?|Largura da foto.|
+-Z, --sticker_file_id <_identificador_>|String|?|Um identificador de arquivo válido do adesivo.|
+-F, --thumb_url <_url_>|String|?|URL da miniatura do resultado.|
+-T, --thumb_height <_altura_>|Integer|?|Altura da Miniatura.|
+-U, --thumb_width <_largura_>|Integer|?|largura da miniatura.|
+-M, --url <_url_>|String|?|URL do resultado.|
+-O, --video_duration <_duracao_>|Integer|?|Duração do video.|
+-I, --video_file_id <_identificador_>|String|?|Um identificador de arquivo válido para o arquivo de vídeo.|
+-K, --video_height <_altura_>|Integer|?|Altura do vídeo.|
+-B, --video_url <_url_>|String|?|Um URL válido para o player de vídeo incorporado ou o arquivo de vídeo.|
+-P, --video_width <_largura_>|Integer|?|Largura do vídeo.|
+-J, --voice_duration <_duracao_>|Integer|?|Duração do áudio.|
+-W, --voice_file_id|String|?|Um identificador de arquivo válido para a mensagem de voz.|
+--voice_url <_url_>|String|?|Um URL válido para a gravação de voz.|
+--phone_number <_telefone_>|String|?|Número do telefone.|
+
+
+> Obs: Os campos assinados com `?` são requeridos pelo tipo do objeto especificado em `-t, --type`. Para mais informações consulte: [InlineQueryResult](https://core.telegram.org/bots/api#inlinequeryresult) 
+
+## ShellBot.InputMessageContent
+
+Use essa função para criar um objeto que representa o conteúdo de uma mensagem a ser enviada como resultado de uma consulta inline. A função retorna um objeto [InputMessageContent](https://core.telegram.org/bots/api#inputmessagecontent).
+
+
+#### Uso:
+
+```
+ShellBot.InputMessageContent ...
+```
+
+#### Parâmetros:
+
+Parâmetro|Tipo|Obrigatório|Descrição
+---------|----|-----------|---------
+-t, --message_text <_texto_>|String|?|Texto da mensagem a enviar, 1-4096 caracteres.|
+-p, --parse_mode <_modo_>|String|?|Modo de formatação aplicada ao texto enviado (markdown ou html).|
+-w, --disable_web_page_preview <_status_>|Boolean|?|Desativar visualizações de link para links na mensagem enviada.|
+-l, --latitude <_coordenada_>|Float|?|Latitude de localização em graus.|
+-g, --longitude <_coordenada_>|Float|?|Longitude de localização em graus.|
+-f, --foursquare_id <_quadrante_>|String|?|Identificador do quadrante do local, se conhecido.|
+-q, --foursquare_type <_tipo_>|String|?|Tipo quadrangular do local. (Por exemplo: `arts_entertainment/default`, `arts_entertainment/aquarium` ou `food/icecream`.)|
+-v, --live_period <_periodo_>|Integer|?|O período em segundos para o qual o local pode ser atualizado deve estar entre 60 e 86400.|
+-e, --title <_titulo_>|String|?|Título do resultado.|
+-a, --address <_local_>|String|?|Endereço do local.|
+-m, --first_name <_nome_>|String|?|Primeiro nome do contato.|
+-s, --last_name <_sobrenome_>|String|?|Último nome do contato.|
+-d, --vcard <_info_>|String|?|Dados adicionais sobre o contato na forma de um [vCard](https://en.wikipedia.org/wiki/VCard) 0-2048 bytes|
+-n, --phone_number <_telefone_>|String|?|Número do telefone.|
+
+> Obs: Os campos assinados com `?` são requeridos pelo tipo do objeto. Para mais informações consulte: [InputMessageContent](https://core.telegram.org/bots/api#inputmessagecontent)
+
 ## ShellBot.setMessageRules
 
 Use essa função para definir um conjunto de regras de ação em mensagens enviadas pelo usuário em um grupo, super-grupo ou bate-papo privado. Veja também: [ShellBot.manageRules](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotmanagerules).
@@ -460,8 +574,8 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -l, --language_code <_code_>|String|Não|[IETF language tag](https://en.wikipedia.org/wiki/IETF_language_tag) do idioma do usuário. Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#grupo-de-captura).|
 -m, --message_id <_identificador_>|Integer|Não|Identificador exclusivo da mensagem. Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#grupo-de-captura).|
 -b, --is_bot <_valor_>|Boolean|Não|Se o usuário é um bot. Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#grupo-de-captura).|
--t, --text <_padrao_>|String|Nâo|Um padrão ou uma sequência de caracteres contidos no corpo da mensagem. Suporta Expressões regulares.|
--n, --entitie_type <_entidade_>|String|Nâo|Tipo da entidade da mensagem. (Entidades: `mention`, `hashtag`, `bot_command`, `url`, `email`, `bold`, `italic`, `code pre`, `text_link`, `text_mention`, `cashtag` e `phone_number`)|
+-t, --text <_padrao_>|String|Nâo|Um padrão ou uma sequência de caracteres contidos no corpo da mensagem. Suporta [expressão regular](https://pt.wikipedia.org/wiki/Express%C3%A3o_regular).|
+-n, --entitie_type <_entidade_>|String|Nâo|Tipo da entidade da mensagem. (Entidades: `mention`, `hashtag`, `bot_command`, `url`, `email`, `bold`, `italic`, `code pre`, `text_link`, `text_mention`, `cashtag` e `phone_number`). Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#grupo-de-captura).|
 -f, --file_type <_tipo_>|String|Não|Tipo do arquivo enviado. (Tipos: `photo`, `document`, `sticker`, `gif`, `video`, `audio`, `voice`, `contact` e `location`)|
 -p, --mime_type <_nome_>|String|Não|Identificador do formato do arquivo transmitido. Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#grupo-de-captura).|
 -q, --query_data <_valor_>|String|Nâo|Dados associados ao botão de retorno de chamada. Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#grupo-de-captura).|
@@ -472,14 +586,14 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -d, --date <_data_>|String|Nâo|Período entre data inicial e final. (Formato: `%d/%m/%Y-%d/%m/%Y`)|
 -w, --weekday <_dia_>|Integer|Nâo|Dia da semana `(1..7)`. 1 é segunda-feira. Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#grupo-de-captura)|
 -j, --user_status <_status_>|String|Não|Status do usuário em um grupo ou super-grupo. (`creator`, `administrator`, `member`, `restricted`, `left` ou `kicked`). Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#grupo-de-captura).|
--x, --message_status <_status_>|String|Não|Status da mensagem. (pode ser: `edited`, `pinned`, `forwarded`, `reply` e `callback`)|
-\-\-bot_reply_message <_texto_>|String|Não|Envia automaticamente uma mensagem de resposta ao usuário. Suporta [expansão de variáveis](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#expans%C3%A3o-de-vari%C3%A1veis).|
-\-\-bot_send_message <_texto_>|String|Nâo|Envia automaticamente uma mensagem ao usuário. Suporta somente [expansão de variáveis](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#expans%C3%A3o-de-vari%C3%A1veis).|
-\-\-bot_forward_message <_identificador_>|Integer|Não|Encaminha a mensagem para o identificador do bate-papo especificado.|
-\-\-bot_reply_markup <_teclado_>|ReplyKeyboardMarkup|Nâo|Interface do teclado personalizada. Veja: [ShellBot.ReplyKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#shellbotreplykeyboardmarkup)|
-\-\-bot_parse_mode <_modo_>|String|Nâo|Modo de formatação. Define a formatação do texto para ` --bot_reply_message` e `--bot_send_message'. Suporta somente formatação `markdown` e `html`|
-\-\-exec <_comandos_>|String|Nâo|Lista de comandos. Executa os comandos em um shell não interativo no host local e envia uma mensagem automática ao remetente contendo o retorno do comando (se presente). Se o retorno for superior a 4096 caracteres o mesmo será divido em blocos menores até que todo contéudo seja enviado. O PIPE `\|`  é suportado somente em declarações explícitas, caso contrário será interpretado como um caractere literal. Suporta [expansão de variáveis](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#expans%C3%A3o-de-vari%C3%A1veis) e [argumentos posicionais](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#argumentos-posicionais). **(ATENÇÃO: Utilize esse parâmetro com prudência vinculando-o somente à regras restritas.)**|
-\-\-continue|Nenhum|Não|Aplica a ação e continua a verificação das regras subsequentes.|
+-x, --message_status <_status_>|String|Não|Status da mensagem: `edited`, `pinned`, `forwarded`, `reply`, `callback`, `inline` e `chosen`|
+-R, --bot_reply_message <_texto_>|String|Não|Envia automaticamente uma mensagem de resposta ao usuário. Suporta [expansão de variáveis](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#expans%C3%A3o-de-vari%C3%A1veis).|
+-S, --bot_send_message <_texto_>|String|Nâo|Envia automaticamente uma mensagem ao usuário. Suporta somente [expansão de variáveis](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#expans%C3%A3o-de-vari%C3%A1veis).|
+-F, --bot_forward_message <_identificador_>|Integer|Não|Encaminha a mensagem para o identificador do bate-papo especificado.|
+-K, --bot_reply_markup <_teclado_>|ReplyKeyboardMarkup|Nâo|Interface do teclado personalizada. Veja: [ShellBot.ReplyKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#shellbotreplykeyboardmarkup)|
+-P, --bot_parse_mode <_modo_>|String|Nâo|Modo de formatação. Define a formatação do texto para ` --bot_reply_message` e `--bot_send_message'. Suporta somente formatação `markdown` e `html`|
+-E, --exec <_comandos_>|String|Nâo|Lista de comandos. Executa os comandos em um shell não interativo no host local e envia uma mensagem automática ao remetente contendo o retorno do comando (se presente). Se o retorno for superior a 4096 caracteres o mesmo será divido em blocos menores até que todo contéudo seja enviado. O PIPE `\|`  é suportado somente em declarações explícitas, caso contrário será interpretado como um caractere literal. Suporta [expansão de variáveis](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#expans%C3%A3o-de-vari%C3%A1veis) e [argumentos posicionais](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#argumentos-posicionais). **(ATENÇÃO: Utilize esse parâmetro com prudência vinculando-o somente à regras restritas.)**|
+-C, --continue|Nenhum|Não|Aplica a ação e continua a verificação das regras subsequentes.|
 
 > Nota: São suportados múltiplos parâmetros na mesma regra. (exceto: `-t, --text`, `-a, --action`, `--exec`, `--bot_reply_message`, `--bot_send_message`, `--bot_parse_mode` e `--bot_reply_markup`)
 

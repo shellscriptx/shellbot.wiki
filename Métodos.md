@@ -1086,3 +1086,25 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -i, --message_id <_identificador_>|Integer|Não|Obrigatório se inline_message_id não for especificado. Identificador da mensagem enviada.|
 -n, --inline_message_id <_identificador_>|Integer|Nâo|Obrigatório se chat_id e message_id não forem especificados. Identificador da mensagem in-line.|
 -k, --reply_markup <_teclado_>|ReplyKeyboardMarkup|Nâo|Interface do teclado personalizada. (Veja: <a href="Fun%C3%A7%C3%B5es#shellbotreplykeyboardmarkup">ShellBot.ReplyKeyboardMarkup</a>)|
+
+## ShellBot.answerInlineQuery
+
+Use este método para enviar respostas para uma consulta inline. No sucesso, True é retornado. Não são permitidos mais de 50 resultados por consulta
+
+#### Uso:
+```
+ShellBot.answerInlineQuery --inline_query_id <_identificador_> --results <_resultados_> ...
+```
+
+#### Parâmetros:
+Parâmetro|Tipo|Obrigatório|Descrição
+--------------|--------|-------|---------
+-i, --inline_query_id <_identificador_>|String|Sim|Identificador exclusivo para a consulta respondida.|
+-r, --results <_resultados_>|Array de [InlineQueryResult](https://core.telegram.org/bots/api#inlinequeryresult)|Sim|Uma matriz serializada de resultados JSON para a consulta inline. Veja: [ShellBot.InlineQueryResult](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotinlinequeryresult).|
+-c, --cache_time <_tempo_>|Integer|Não|A quantidade máxima de tempo em segundos que o resultado da consulta in-line pode ser armazenado em cache no servidor. O padrão é 300.|
+-p, --is_personal <_true ou false_>|Boolean|Não|Passe 'true' se os resultados puderem ser armazenados em cache no lado do servidor apenas para o usuário que enviou a consulta. Por padrão, os resultados podem ser retornados para qualquer usuário que envie a mesma consulta.|
+-o, --next_offset <_pagina_>|String|Não|Passe o deslocamento que um cliente deve enviar na próxima consulta com o mesmo texto para receber mais resultados. Passe uma string vazia se não houver mais resultados ou se você não oferecer suporte à paginação. O comprimento do deslocamento não pode exceder 64 bytes.|
+-s, --switch_pm_text|String|Não|Se passado, os clientes irão mostrar um botão com o texto especificado que muda o usuário para um chat privado com o bot e envia ao bot uma mensagem inicial com o parâmetro `switch_pm_parameter`.|
+-m, --switch_pm_parameter|String|Não|Parâmetro de ligação profunda para a mensagem /start enviada ao bot quando o usuário pressiona o botão de mudança. 1-64 caracteres, apenas `A-Z`, `a-z`, `0-9`, `_` e `-` são permitidos.
+
+Exemplo: um bot em linha que envia vídeos do YouTube pode solicitar que o usuário conecte o bot a sua conta do YouTube para adaptar os resultados da pesquisa de acordo. Para fazer isso, ele exibe um botão "Conecte sua conta do YouTube" acima dos resultados ou até mesmo antes de exibir qualquer um deles. O usuário pressiona o botão, alterna para um bate-papo privado com o bot e, ao fazer isso, passa um parâmetro de início que instrui o bot a retornar um link oauth. Uma vez feito isso, o bot pode oferecer um botão switch_inline para que o usuário possa facilmente retornar ao bate-papo onde quer usar os recursos in-line do bot.|
