@@ -468,7 +468,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -l, --title <_titulo_>|String|?|Título do resultado.|
 -c, --caption <_legenda_>|String|?|Legenda do objeto.|
 -d, --description|String|?|Breve descrição do resultado.|
--m, --input_message_content <_conteudo_>|[InputMessageContent](https://core.telegram.org/bots/api#inputmessagecontent)|?|Conteúdo da mensagem a ser enviada. Veja: |
+-m, --input_message_content <_conteudo_>|[InputMessageContent](https://core.telegram.org/bots/api#inputmessagecontent)|?|Conteúdo da mensagem a ser enviada. Veja: [InputMessageContent](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#InputMessageContent).|
 -b, --address <_local_>|String|?|Endereço do local.|
 -s, --audio_duration <_duracao_>|Integer|?|Duração de áudio em segundos.|
 -x, --audio_file_id <_identificador_>|String|?|Um identificador de arquivo válido para o arquivo de áudio.|
