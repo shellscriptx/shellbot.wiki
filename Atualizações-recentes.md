@@ -11,7 +11,7 @@
 * Nova função
     * Adicionada a função [ShellBot.getConfig](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotgetconfig) que retorna as configurações do bot.
     * Adicionada a função [ShellBot.InlineQueryResult](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotinlinequeryresult) para criar uma coleção de objetos [InlineQueryResult](https://core.telegram.org/bots/api#inlinequeryresult).
-    * Adicionada a função [ShellBot.InputMessageContent](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotinlinequeryresult) para criar um objeto [InputMessageContent](https://core.telegram.org/bots/api#inputmessagecontent).
+    * Adicionada a função [ShellBot.InputMessageContent](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotinputmessagecontent) para criar um objeto [InputMessageContent](https://core.telegram.org/bots/api#inputmessagecontent).
 
     Veja o exemplo: [InlineYoutube.sh](https://github.com/shellscriptx/shellbot/blob/master/exemplos/InlineYoutube.sh)
 
