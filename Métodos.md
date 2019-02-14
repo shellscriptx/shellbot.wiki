@@ -1093,7 +1093,7 @@ Use este método para enviar respostas para uma consulta inline. No sucesso, Tru
 
 #### Uso:
 ```
-ShellBot.answerInlineQuery --inline_query_id <_identificador_> --results <_resultados_> ...
+ShellBot.answerInlineQuery --inline_query_id <identificador> --results <resultados> ...
 ```
 
 #### Parâmetros:
