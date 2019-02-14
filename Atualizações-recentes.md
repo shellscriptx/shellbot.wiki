@@ -7,11 +7,11 @@
 * A função [ShellBot.init](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#shellbotinit) agora retorna as informações do bot inicializado no formato especificado no parâmetro `-r, --return`.
 * A função [ShellBot.downloadFile](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotdownloadfile) agora retorna um objeto contendo o caminho absoluto do arquivo baixado.
 * Novo método
-* * Adicionado o método [ShellBot.answerInlineQuery](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#shellbotanswerInlineQuery) para enviar respostas para uma consulta inline. 
+    * Adicionado o método [ShellBot.answerInlineQuery](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#shellbotanswerInlineQuery) para enviar respostas para uma consulta inline. 
 * Nova função
-* * Adicionada a função [ShellBot.getConfig](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotgetconfig) que retorna as configurações do bot.
-* * Adicionada a função [ShellBot.InlineQueryResult](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotinlinequeryresult) para criar uma coleção de objetos [InlineQueryResult](https://core.telegram.org/bots/api#inlinequeryresult).
-* * Adicionada a função [ShellBot.InputMessageContent](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotinlinequeryresult) para criar um objeto [InputMessageContent](https://core.telegram.org/bots/api#inputmessagecontent).
+    * Adicionada a função [ShellBot.getConfig](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotgetconfig) que retorna as configurações do bot.
+    * Adicionada a função [ShellBot.InlineQueryResult](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotinlinequeryresult) para criar uma coleção de objetos [InlineQueryResult](https://core.telegram.org/bots/api#inlinequeryresult).
+    * Adicionada a função [ShellBot.InputMessageContent](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotinlinequeryresult) para criar um objeto [InputMessageContent](https://core.telegram.org/bots/api#inputmessagecontent).
 
     Veja o exemplo: [InlineYoutube.sh](https://github.com/shellscriptx/shellbot/blob/master/exemplos/InlineYoutube.sh)
 
