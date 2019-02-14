@@ -46,6 +46,7 @@
     * [ShellBot.TotalUpdates](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#shellbottotalupdates)
     * [ShellBot.OffsetEnd](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#shellbotoffsetend)
     * [ShellBot.OffsetNext](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#shellbotoffsetnext)
+	* [ShellBot.getConfig](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotgetconfig)
     * [ShellBot.regHandleFunction](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#shellbotreghandlefunction)
     * [ShellBot.watchHandle](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#shellbotwatchhandle)
     * [ShellBot.InlineKeyboardButton](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#shellbotkeyboardbutton)
@@ -57,6 +58,8 @@
     * [ShellBot.inputMedia](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#shellbotinputmedia)
     * [ShellBot.downloadFile](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#shellbotdownloadfile)
     * [ShellBot.stickerMaskPosition](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotstickermaskposition)
+	* [ShellBot.InlineQueryResult](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotinlinequeryresult)
+	* [ShellBot.InputMessageContent](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotinlinequeryresult)
     * [ShellBot.setMessageRules](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotsetmessagerules)
     * [ShellBot.manageRules](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotmanagerules)
 
@@ -115,4 +118,5 @@
     * [ShellBot.sendMediaGroup](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#sendMediaGroup)
     * [ShellBot.editMessageMedia](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#editMessageMedia)
     * [ShellBot.sendAnimation](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#sendAnimation)
+	* [ShellBot.answerInlineQuery](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#shellbotanswerInlineQuery)
     * [ShellBot.getUpdates](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#getUpdates)
