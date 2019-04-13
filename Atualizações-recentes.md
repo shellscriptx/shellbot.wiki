@@ -1,3 +1,16 @@
+#### 13 de Abril de 2019
+
+### Versão 6.2
+
+* Foram realizadas otimizações e correções menores.
+* Foram adicionadas novas flags `{OBJECT_ID}` e `{OBJECT_TYPE}` para expansão de objetos heterogêneos em log. Veja: [flags de expansão](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#flags-de-expans%C3%A3o)
+* Nova função [ShellBot.regHandleExec](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#regHandleExec) que associa uma lista de comandos a um valor de chamada.
+* Foram adicionados novos recursos a função [ShellBot.setMessageRules](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#setMessageRules):
+* * Suporte a regras em canais.
+* * Agora os parâmetros `-e, --time` e `-d, --date` suportam grupo negado e data/hora singular.
+* * Novo parâmetro `-A, --author_signature` para tratamento de assinaturas em mensagens enviadas no canal.
+* * Agora os parâmetros com suporte a grupo de captura tratam elementos delimitados por `\n` (nova linha).
+
 #### 14 de Fevereiro de 2019
 
 #### Versão 6.1

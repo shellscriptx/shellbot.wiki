@@ -99,8 +99,10 @@ A flag de expansão é um identificador único cujo valor dinâmico referente é
 |{METHOD}|Nome do método chamado.|
 |{RETURN}|Retorno do método.|
 |{BASENAME}|Nome base do script.|
-|%(FMT)T|Gera a string de data e hora resultante do uso do **FMT** como um formato string para **strftime**. ( "Hora atual: %(%H:%M)T"  =>  "Hora atual: 12:30" )|
-> Se o arquivo de log for especificado e o formato de saída for omitido, assume o padrão: `%(%d/%m/%Y %H:%M:%S)T: {BASENAME}: {BOT_USERNAME}: {UPDATE_ID}: {METHOD}: {FROM_USERNAME}: {MESSAGE_TEXT}`
+|{OBJECT_ID}|ID do objeto.|
+|{OBJECT_TYPE}|Tipo do objeto. Pode ser: `text`, `contact`, `sticker`, `animation`, `photo`, `audio`, `video`, `voice`, `document`, `venue`, `location`, `callback`, `inline`, `chosen`.|
+|%(FMT)T|Gera a string de data e hora resultante do uso do **FMT** como um formato string para **strftime**. ( "Hora atual: %(%H:%M)T"  =>  "Hora atual: 12:30" ).|
+> Padrão: `%(%d/%m/%Y %H:%M:%S)T: {BASENAME}: {BOT_USERNAME}: {UPDATE_ID}: {METHOD}: {CHAT_TYPE}: {FROM_USERNAME}: {OBJECT_TYPE}: {OBJECT_ID}: {MESSAGE_TEXT}`
 
 ## ShellBot.token
 
@@ -170,6 +172,21 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -f, --function <_identificador_>|String|Sim|Nome da função válida que será executada.|
 -d, --callback_data <_valor_>|String|Sim|Valor de chamada. Associa o valor a função especificada.|
 -a, --args <_argumentos_>|String|Não|Argumentos a serem passados na chamada da função.|
+
+## ShellBot.regHandleExec
+
+Registra uma lista de comandos associando-os a um valor de chamada.
+
+#### Uso:
+```
+ShellBot.regHandleExec --command <comandos> --callback_data <valor>
+```
+
+#### Parâmetros:
+Parâmetro|Tipo|Obrigatório|Descrição
+--------------|--------|-------|---------
+-c, --command <_comandos_>|String|Sim|Lista de comandos válidos a serem executados.|
+-d, --callback_data <_valor_>|String|Sim|Valor de chamada. Associa o valor a lista especificada.|
 
 ## ShellBot.watchHandle
 
@@ -582,8 +599,8 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -r, --query_id <_identificador_>|Integer|Não|ID exclusivo do teclado. Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#grupo-de-captura).|
 -g, --chat_member <_status_>|String|Não|Status do usuário em um grupo. (Status: `left` e `new`).|
 -o, --num_args <_nargs_>|Integer|Não|Número de argumentos contidos na mensagem, cuja sequência de caracteres é delimitada por `' '` (espaço). Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#grupo-de-captura).|
--e, --time <_hora_>|String|Não|Período entre hora inicial e final. (Formato: `HH:MM-HH:MM`)|
--d, --date <_data_>|String|Nâo|Período entre data inicial e final. (Formato: `%d/%m/%Y-%d/%m/%Y`)|
+-e, --time <_hora_>|String|Não|Período entre hora inicial e final. (Formato: `HH:MM-HH:MM` ou `HH:MM`)|
+-d, --date <_data_>|String|Nâo|Período entre data inicial e final. (Formato: `%d/%m/%Y-%d/%m/%Y` ou `%d/%m/%Y`)|
 -w, --weekday <_dia_>|Integer|Nâo|Dia da semana `(1..7)`. 1 é segunda-feira. Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#grupo-de-captura)|
 -j, --user_status <_status_>|String|Não|Status do usuário em um grupo ou super-grupo. (`creator`, `administrator`, `member`, `restricted`, `left` ou `kicked`). Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#grupo-de-captura).|
 -x, --message_status <_status_>|String|Não|Status da mensagem: `edited`, `pinned`, `forwarded`, `reply`, `callback`, `inline` e `chosen`|
@@ -593,17 +610,38 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -K, --bot_reply_markup <_teclado_>|ReplyKeyboardMarkup|Nâo|Interface do teclado personalizada. Veja: [ShellBot.ReplyKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#shellbotreplykeyboardmarkup)|
 -P, --bot_parse_mode <_modo_>|String|Nâo|Modo de formatação. Define a formatação do texto para ` --bot_reply_message` e `--bot_send_message'. Suporta somente formatação `markdown` e `html`|
 -E, --exec <_comandos_>|String|Nâo|Lista de comandos. Executa os comandos em um shell não interativo no host local e envia uma mensagem automática ao remetente contendo o retorno do comando (se presente). Se o retorno for superior a 4096 caracteres o mesmo será divido em blocos menores até que todo contéudo seja enviado. O PIPE `\|`  é suportado somente em declarações explícitas, caso contrário será interpretado como um caractere literal. Suporta [expansão de variáveis](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#expans%C3%A3o-de-vari%C3%A1veis) e [argumentos posicionais](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#argumentos-posicionais). **(ATENÇÃO: Utilize esse parâmetro com prudência vinculando-o somente à regras restritas.)**|
+-A, --author_signature <_autor_>|String|Não|Assinatura do autor da postagem para mensagens em canais.|
 -C, --continue|Nenhum|Não|Aplica a ação e continua a verificação das regras subsequentes.|
 
-> Nota: São suportados múltiplos parâmetros na mesma regra. (exceto: `-t, --text`, `-a, --action`, `--exec`, `--bot_reply_message`, `--bot_send_message`, `--bot_parse_mode` e `--bot_reply_markup`)
+> Nota: São suportados múltiplos parâmetros na mesma regra. (exceto: `-c, --command`, `-t, --text`, `-a, --action`, `--exec`, `--bot_reply_message`, `--bot_send_message`, `--bot_parse_mode` e `--bot_reply_markup`)
+> 
 
 > O parâmetro `-a, --action` possui precedência na execução em relação ao `--exec` caso ambos sejam especificados na mesma regra.
 
 > Utilize somente aspas simples (`'`) nos parâmetros `--bot_reply_message`, `--bot_send_message` e `--exec` para evitar a expansão prematura.
 
+#### Observação:
+
+A função oferece uma gama de variações na construção de regras nas quais são suportados padrões de lista e expressões regulares que permitem uma flexibilidade no tratamento e validação do padrão, contudo essa interface não realiza checagem de tipos/formato já que os mesmos podem estar em um conjunto finito e/ou infinito de combinações, ou seja, não estão explicitamente declarados.
+
+Na descrição a seguir, uma lista de padrões é uma lista de um ou mais padrões separados por um '|. Padrões compostos podem ser formados usando um ou mais dos seguintes sub-padrões:
+
+```
+	?(lista de padrões)
+		Corresponde a zero ou uma ocorrência dos padrões fornecidos.
+	*(lista de padrões)
+		Corresponde a zero ou mais ocorrências dos padrões fornecidos.
+    +(lista de padrões)
+		Corresponde a uma ou mais ocorrências dos padrões fornecidos.
+	@(lista de padrões)
+		Corresponde a um dos padrões fornecidos.
+    !(lista de padrões)
+		Corresponde a qualquer coisa, exceto um dos padrões fornecidos.
+```
+
 #### Grupo de captura
 
-O grupo de captura é um conjunto contendo uma lista de elementos a serem verificados e que retorna verdadeiro se um elemento for encontrado. Os elementos podem ser delimitados por uma vírgula `,` ou PIPE `|` e deve respeitar a seguinte sintaxe:
+O grupo de captura é um conjunto contendo uma lista de elementos a serem verificados e que retorna verdadeiro se um elemento for encontrado. Os elementos podem ser delimitados por uma vírgula `,`, PIPE `|` ou nova linha `\n` e deve respeitar a seguinte sintaxe:
 
 **Grupo**
 
@@ -613,6 +651,13 @@ item1,item2,item3,...
 ou 
 
 item1|item2|item3|...
+
+ou
+
+item1
+item2
+item3
+...
 ```
 
 **Grupo (negado)**
