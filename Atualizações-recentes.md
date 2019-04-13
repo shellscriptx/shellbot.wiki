@@ -4,7 +4,7 @@
 
 * Foram realizadas otimizações e correções menores.
 * Foram adicionadas novas flags `{OBJECT_ID}` e `{OBJECT_TYPE}` para expansão de objetos heterogêneos em log. Veja: [flags de expansão](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#flags-de-expans%C3%A3o)
-* Nova função [ShellBot.regHandleExec](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#regHandleExec) que associa uma lista de comandos a um valor de chamada.
+* Nova função [ShellBot.regHandleExec](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#shellbotreghandleexec) que associa uma lista de comandos a um valor de chamada.
 * Foram adicionados novos recursos a função [ShellBot.setMessageRules](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotsetmessagerules):
     * Suporte a regras em canais.
     * Agora os parâmetros `-e, --time` e `-d, --date` suportam grupo negado e data/hora singular.

@@ -48,6 +48,7 @@
     * [ShellBot.OffsetNext](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#shellbotoffsetnext)
 	* [ShellBot.getConfig](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotgetconfig)
     * [ShellBot.regHandleFunction](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#shellbotreghandlefunction)
+    * [ShellBot.regHandleExec](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#shellbotreghandleexec)
     * [ShellBot.watchHandle](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#shellbotwatchhandle)
     * [ShellBot.InlineKeyboardButton](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#shellbotkeyboardbutton)
     * [ShellBot.InlineKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#shellbotinlinekeyboardmarkup)
