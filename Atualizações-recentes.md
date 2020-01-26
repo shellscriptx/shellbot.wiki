@@ -1,3 +1,11 @@
+#### 26 de Janeiro de 2020
+
+### Versão 6.2.1
+
+* Atualizações na função [ShellBot.setMessageRules](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotsetmessagerules):
+	* Correção no tratamento de caracteres para o padrão UTF-8 no retorno do parâmetro `-E, --exec`.
+	* Adicionado o parâmetro `-B, --bot_action` para envio de ação em mensagens.
+
 #### 13 de Abril de 2019
 
 ### Versão 6.2
