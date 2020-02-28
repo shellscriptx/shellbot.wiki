@@ -16,6 +16,6 @@
 
 * [Blog](https://www.shellscriptx.blogspot.com.br)
 
-### Gostaria de contribuir com o projeto? [clique aqui](https://www.padrim.com.br/apoiar?projeto_id=4706)
+### Gostaria de contribuir com o projeto?
 
-![padrim](https://s3-sa-east-1.amazonaws.com/padrimbucketteste/padrim/Logotipo_colorido_horizontal.png)
+[![Doar](https://www.paypalobjects.com/pt_BR/BR/i/btn/btn_donateCC_LG.gif)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=7PMTW487XF68Y&source=url)
