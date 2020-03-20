@@ -1,3 +1,21 @@
+#### X de Março de 2020
+
+### Versão 6.3.0
+
+* Otimização e correção de erros menores.
+* Suporte a formatação de texto em captions de mídia. Especifique o `parse_mode` desejado (Markdown ou HTML) ao fornecer uma legenda.
+* Adicionado na função [ShellBot.setMessageRules](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotsetmessagerules) o novo parâmetro `-T, --auth_file` para autenticação dinâmica a partir de uma base de usuários.
+	* Veja exemplo: [MessageRules2.sh](https://github.com/shellscriptx/shellbot/blob/master/exemplos/MessageRules2.sh)
+* Adicionada a opção `poll` ao parâmetro `-x, --message_status` da função [ShellBot.setMessageRules](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotsetmessagerules) para validação de reposta em enquete.
+* O método [ShellBot.restringChatMember](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#restrictChatMember) agora aceita as novas permissões de usuário em um único argumento do tipo ChatPermissions.
+* Nova função [ShellBot.ChatPermissions](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotchatpermissions) para criação do objeto ChatPermissions.
+* Novo método [ShellBot.setChatPermissions](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#chatPermissions) que define as permissões de bate-papo padrão para todos os membros.
+* Novo método [ShellBot.setChatAdministratorCustomTitle](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#setChatAdministratorCustomTitle) para definir títulos personalizados para administradores em super-grupos promovidos pelo bot.
+* Novo método [ShellBot.sendPoll](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#sendPoll) para envio nativo de enquete.
+	* Veja exemplo: [sendPoll.sh](https://github.com/shellscriptx/shellbot/blob/master/exemplos/sendPoll.sh)
+* Nova função [ShellBot.KeyboardButtonPollType](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotkeyboardbuttonpolltype) que retorna um objeto do tipo KeyboardButtonPollType para solicitação de enquetes via interface.
+* Adicionado novo parâmetro `-r, --request_poll` na função [ShellBot.KeyboardButton](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#shellbotkeyboardbutton) para criação de enquete quando o botão for pressionado.
+
 #### 26 de Janeiro de 2020
 
 ### Versão 6.2.1

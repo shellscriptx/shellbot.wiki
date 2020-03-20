@@ -119,6 +119,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -c, --chat_id <_identificador_>|integer ou string|Sim|Identificador exclusivo para o chat de destino ou nome de usuário do canal de destino (no formato @channelusername)
 -p, --photo <_foto_>|string|Sim|Foto pode ser um _file_id_ caso o arquivo já exista nos servidores do Telegram. Para envio de arquivos locais, utilize o caractere `@` seguido do diretório do arquivo. Exemplo: `@/dir/foto.jpeg`.
 -t, --caption <_texto_>|string|Não|Insere texto abaixo da imagem enviada (Máx: 200 caracteres).
+-m, --parse_mode <_modo_>|String|Não|Modo de formatação aplicada ao texto enviado (markdown ou html).
 -n, --disable_notification <_status_>|boolean|Não|Envia a mensagem silenciosamente. Os usuários do iOS não receberão uma notificação, os usuários do Android receberão uma notificação sem som (_true_ ou _false_).
 -r, --reply_to_message_id <_identificador_>|integer|Não|Se a mensagem for uma resposta, informar o _identificador_ da mensagem original.
 -k, --reply_markup <_teclado_>|[InlineKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ReplyKeyboardMarkup) ou [ReplyKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ReplyKeyboardMarkup) ou [ReplyKeyboardRemove](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ReplyKeyboardRemove) ou [ForceReply](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ForceReply)|Nâo|Interface do teclado personalizada. Veja também: [ShellBot.InlineKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#shellbotinlinekeyboardmarkup), [ShellBot.ReplyKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#shellbotreplykeyboardmarkup), [ShellBot.ReplyKeyboardRemove](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#shellbotreplykeyboardremove) e [ShellBot.ForceReply](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#shellbotforcereply).|
@@ -143,6 +144,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -c, --chat_id <_identificador_>|Integer ou String|Sim|Identificador exclusivo para o chat de destino ou nome de usuário do canal de destino (no formato @channelusername)
 -a, --audio <_audio_>|String|Sim|Audio pode ser um _file_id_ caso o arquivo já exista nos servidores do Telegram. Para envio de arquivos locais, utilize o caractere `@` seguido do diretório do arquivo. Exemplo: `@/dir/audio.mp3`. 
 -t, --caption <_texto_>|String|Não|Insere texto abaixo do audio enviado (Máx: 200 caracteres).
+-m, --parse_mode <_modo_>|String|Não|Modo de formatação aplicada ao texto enviado (markdown ou html).
 -d, --duration <_tempo_>|Integer|Nâo|Duração do audio em segundos.
 -e, --performer <_texto_>|String|Não|Performace do áudio.
 -i, --title <_titulo_>|String|Não|Título do áudio.
@@ -172,6 +174,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -c, --chat_id <_identificador_>|Integer ou String|Sim|Identificador exclusivo para o chat de destino ou nome de usuário do canal de destino (no formato @channelusername)
 -d, --document <_arquivo_>|String|Sim|Arquivo pode ser um _file_id_ caso o arquivo já exista nos servidores do Telegram. Para envio de arquivos locais, utilize o caractere `@` seguido do diretório do arquivo. Exemplo: `@/dir/arquivo`. 
 -t, --caption <_texto_>|String|Não|Insere texto abaixo do documento enviado (Máx: 200 caracteres).
+-m, --parse_mode <_modo_>|String|Não|Modo de formatação aplicada ao texto enviado (markdown ou html).
 -n, --disable_notification <_status_>|Boolean|Não|Envia a mensagem silenciosamente. Os usuários do iOS não receberão uma notificação, os usuários do Android receberão uma notificação sem som (_true_ ou _false_).
 -r, --reply_to_message_id <_identificador_>|Integer|Não|Se a mensagem for uma resposta, informar o _identificador_ da mensagem original.
 -k, --reply_markup <_teclado_>|[InlineKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ReplyKeyboardMarkup) ou [ReplyKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ReplyKeyboardMarkup) ou [ReplyKeyboardRemove](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ReplyKeyboardRemove) ou [ForceReply](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ForceReply)|Nâo|Interface do teclado personalizada. Veja também: [ShellBot.InlineKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#shellbotinlinekeyboardmarkup), [ShellBot.ReplyKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#shellbotreplykeyboardmarkup), [ShellBot.ReplyKeyboardRemove](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#shellbotreplykeyboardremove) e [ShellBot.ForceReply](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#shellbotforcereply).|
@@ -222,6 +225,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -w, --width|Integer|Não|Largura do video.
 -h, --height|Integer|Não|Altura do video.
 -t, --caption <_texto_>|String|Não|Insere texto abaixo do video enviado (Máx: 200 caracteres).
+-m, --parse_mode <_modo_>|String|Não|Modo de formatação aplicada ao texto enviado (markdown ou html).
 -s, --supports_streaming|Boolean|Não|Se o video tem suporte a streaming.|
 -n, --disable_notification <_status_>|Boolean|Não|Envia a mensagem silenciosamente. Os usuários do iOS não receberão uma notificação, os usuários do Android receberão uma notificação sem som (_true_ ou _false_).
 -r, --reply_to_message_id <_identificador_>|Integer|Não|Se a mensagem for uma resposta, informar o _identificador_ da mensagem original.
@@ -268,6 +272,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -c, --chat_id <_identificador_>|Integer ou String|Sim|Identificador exclusivo para o chat de destino ou nome de usuário do canal de destino (no formato @channelusername)
 -v, --voice <_voz_>|String|Sim|Voz pode ser um _file_id_ caso o arquivo já exista nos servidores do Telegram. Para envio de arquivos locais, utilize o caractere `@` seguido do diretório do arquivo. Exemplo: `@/dir/voz.ogg`. 
 -t, --caption <_texto_>|String|Não|Insere texto abaixo do arquivo de voz enviado (Máx: 200 caracteres).
+-m, --parse_mode <_modo_>|String|Não|Modo de formatação aplicada ao texto enviado (markdown ou html).
 -d, --duration <_tempo_>|Integer|Nâo|Duração do audio em segundos.
 -n, --disable_notification <_status_>|Boolean|Não|Envia a mensagem silenciosamente. Os usuários do iOS não receberão uma notificação, os usuários do Android receberão uma notificação sem som (_true_ ou _false_).
 -r, --reply_to_message_id <_identificador_>|Integer|Não|Se a mensagem for uma resposta, informar o _identificador_ da mensagem original.
@@ -403,6 +408,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -c, --chat_id <_identificador_>|Integer ou String|Sim|Identificador exclusivo para o chat de destino ou nome de usuário do canal de destino (no formato @channelusername)
 -m, --message_id <_identificador_>|Integer|Sim|Identificador único da mensagem.
 -t, --caption <_texto_>|String|Não|Novo título da mensagem.
+-p, --parse_mode <_modo_>|String|Não|Modo de formatação aplicada ao texto enviado (markdown ou html).
 -i, --inline_message_id <_identificador_>|String|Não|Identificador da mensagem inline. (Função não suportada).
 -k, --reply_markup <_teclado_>|ReplyKeyboardMarkup|Não|Interface do teclado personalizada (Veja: <a href="Fun%C3%A7%C3%B5es#shellbotreplykeyboardmarkup">ShellBot.ReplyKeyboardMarkup</a>)
 
@@ -701,10 +707,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -c, --chat_id <_identificador_>|String ou Integer|Sim|Identificador exclusivo para o bate-papo de destino ou nome de usuário do supergrupo de destino (no formato @supergroupusername)
 -u, --user_id <_identificador_>|Integer|Sim|Identificador exclusivo do usuário alvo.
 -d, --until_date <_data_>|Integer|Não|Data em que as restrições serão levantadas para o usuário, tempo unix. Se o usuário estiver restrito por mais de 366 dias ou menos de 30 segundos do tempo atual, eles são considerados restritos para sempre.
--s, --can_send_messages <_true ou false_>|Boolean|Não|Passe true, se o usuário pode enviar mensagens de texto, contatos, locais e locais.
--m, --can_send_media_messages <_true ou false_>|Boolean|Não|Passe true, se o usuário pode enviar áudios, documentos, fotos, vídeos, notas de vídeo e notas de voz, implica can_send_messages.
--o, --can_send_other_messages <_true ou false_>|Boolean|Não|Passe true, se o usuário pode enviar animações, jogos, adesivos e usar inline bots, implica can_send_media_messages.
--w, --can_add_web_page_previews <_true ou false_>|Boolean|Nâo|Passe true, se o usuário pode adicionar visualizações de páginas da web para suas mensagens, implica can_send_media_messages.
+-p, --permissions <_Permissões_>|ChatPermissions|Sim|Permissões do usuário.
 
 ## <a name="promoteChatMember">ShellBot.promoteChatMember</a>
 
@@ -1108,3 +1111,60 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -m, --switch_pm_parameter|String|Não|Parâmetro de ligação profunda para a mensagem /start enviada ao bot quando o usuário pressiona o botão de mudança. 1-64 caracteres, apenas `A-Z`, `a-z`, `0-9`, `_` e `-` são permitidos.
 
 Exemplo: um bot em linha que envia vídeos do YouTube pode solicitar que o usuário conecte o bot a sua conta do YouTube para adaptar os resultados da pesquisa de acordo. Para fazer isso, ele exibe um botão "Conecte sua conta do YouTube" acima dos resultados ou até mesmo antes de exibir qualquer um deles. O usuário pressiona o botão, alterna para um bate-papo privado com o bot e, ao fazer isso, passa um parâmetro de início que instrui o bot a retornar um link oauth. Uma vez feito isso, o bot pode oferecer um botão switch_inline para que o usuário possa facilmente retornar ao bate-papo onde quer usar os recursos in-line do bot.|
+
+
+## ShellBot.setChatPermissions
+
+Use este método para definir permissões de bate-papo padrão para todos os membros. O bot deve ser um administrador no grupo ou um supergrupo para que isso funcione e deve ter os direitos de administrador can_restrict_members. Retorna True em caso de sucesso.
+
+#### Uso:
+
+```
+ShellBot.setChatPermissions --chat_id <identificador> --permissions <permissoes> ...
+```
+
+#### Parâmetros:
+Parâmetro|Tipo|Obrigatório|Descrição
+--------------|--------|-------|---------
+-c, --chat_id <_identificador_>|integer|Sim|Identificador exclusivo para o bate-papo de destino ou nome de usuário do canal de destino (no formato @channelusername)|
+-p, --permissions <_permissoes_>|ChatPermissions|Sim|Permissões do usuário.
+
+## ShellBot.setChatAdministratorCustomTitle
+
+Use este método para definir um título personalizado para um administrador em um supergrupo promovido pelo bot.
+
+#### Uso:
+```
+ShellBot.setChatAdministratorCustomTitle --chat_id <identificador> --user_id <identificador> --custom_tilte <titulo>
+```
+
+#### Parâmetros:
+Parâmetro|Tipo|Obrigatório|Descrição
+--------------|--------|-------|---------
+-c, --chat_id <_identificador_>|integer|Sim|Identificador exclusivo para o bate-papo de destino ou nome de usuário do canal de destino.
+-u, --user_id <_identificador_>|Integer|Sim|Identificador exclusivo do usuário.
+-t, --custom_title <_titulo_>|String|Sim|Novo título personalizado para o administrador; 0-16 caracteres, não são permitidos emojis.
+
+## ShellBot.sendPoll
+
+Use este método para enviar enquete nativa.
+
+#### Uso:
+```
+ShellBot.sendPoll --chat_id <identificador> --question <texto> --options <opcoes> ...
+```
+
+#### Parâmetros:
+Parâmetro|Tipo|Obrigatório|Descrição
+--------------|--------|-------|---------
+-c, --chat_id <_identificador_>|integer|Sim|Identificador exclusivo para o bate-papo de destino ou nome de usuário do canal de destino.
+-q, --question <_texto_>|String|Sim|Texto da enquete. 1-255 caracteres.
+-o, --options <_opcoes_>|Array de string|Sim|Json serializado com as opções da enquete. 2-10 opções com 1-100 caracteres cada.
+-a, --is_anonymous <_true ou false_>|Boolean|Não|Se a enquete precisa ser anônima. (Padrão: _true_)
+-t, --type <_tipo_>|String|Não|Tipo da enquete, "quiz" ou "regular". (Padrão: _regular_)
+-m, --allows_multiple_answers <_true ou false_>|Boolean|Não|Se a enquete permite multiplas respostas. Ignorado por enquete do tipo _"quiz"_.
+-i, --correct_option_id <_indice_>|Integer|Não|Identificador da opção correta. Requer enquete do tipo _"quiz"_.
+-l, --is_closed <_true ou false_>|Boolean|Não|Necessita que a enquete seja fechada imediatamente.
+-n, --disable_notification <_true ou false_>|Boolean|Não|Envia mensagem silenciosa. Usuários devem receber notificações sem som.
+-r, --reply_to_message_id <_identificador_>|Integer|Não|Se a mensagem é uma resposta. ID da mensagem original.
+-k, --reply_markup <_teclado_>|[InlineKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ReplyKeyboardMarkup) ou [ReplyKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ReplyKeyboardMarkup) ou [ReplyKeyboardRemove](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ReplyKeyboardRemove) ou [ForceReply](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ForceReply)|Nâo|Interface do teclado personalizada. Veja também: [ShellBot.InlineKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#shellbotinlinekeyboardmarkup), [ShellBot.ReplyKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#shellbotreplykeyboardmarkup), [ShellBot.ReplyKeyboardRemove](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#shellbotreplykeyboardremove) e [ShellBot.ForceReply](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#shellbotforcereply).|Não|Interface adicional de opções. Um objeto JSON serializado para inline keyboard, resposta personalizada.

@@ -517,3 +517,19 @@ Campo|Tipo|Descrição
 -----|----|---------
 migrate_to_chat_id|Integer|Opcional. O grupo foi migrado para um supergrupo com o identificador especificado. Este número pode ser superior a 32 bits e algumas linguagens de programação podem ter dificuldade/defeitos silenciosos na interpretação. Mas é menor do que 52 bits, então um tipo de flutuador inteiro ou de precisão dupla de 64 bits assinado é seguro para armazenar esse identificador.
 retry_after|Integer|Opcional. Em caso de excesso de controle de inundação, o número de segundos restantes para aguardar antes da solicitação pode ser repetido.
+
+#### <a name="ChatPermissions">ChatPermissions</a>
+
+Descreve as ações que um usuário não administrador tem permissão para realizar em um bate-papo.
+
+Campo|Tipo|Descrição
+-----|----|---------
+can_send_messages|Boolean|Opcional. True, se o usuário tiver permissão para enviar mensagens de texto, contatos, locais e locais.
+can_send_media_messages|Boolean|Opcional. True, se o usuário tiver permissão para enviar áudios, documentos, fotos, vídeos, anotações em vídeo e anotações de voz, isso implica em can_send_messages.
+can_send_polls|Boolean|Opcional. True, se o usuário tiver permissão para enviar pesquisas, isso implica em can_send_messages.
+can_send_other_messages|Boolean|Opcional. True, se o usuário tiver permissão para enviar animações, jogos, adesivos e usar bots em linha, isso significa can_send_media_messages.
+can_add_web_page_previews|Boolean|Optional. Opcional. True, se o usuário tiver permissão para adicionar visualizações de páginas da Web às suas mensagens, isso significa que can_send_media_messages.
+can_change_info|Boolean|Opcional. True, se o usuário tiver permissão para alterar o título do bate-papo, a foto e outras configurações. Ignorado em supergrupos públicos.
+can_invite_users|Boolean|Opcional. True, se o usuário tiver permissão para convidar novos usuários para o bate-papo.
+can_pin_messages|Boolean|Opcional. True, se o usuário tiver permissão para fixar mensagens. Ignorado em supergrupos públicos.
+

@@ -34,6 +34,7 @@
     * [MaskPosition](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#MaskPosition)
     * [ResponseParameters](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ResponseParameters)
     * [WebhookInfo](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#WebhookInfo)
+    * [ChatPermissions](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ChatPermissions)
 
 * Funções
 
@@ -61,6 +62,8 @@
     * [ShellBot.stickerMaskPosition](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotstickermaskposition)
 	* [ShellBot.InlineQueryResult](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotinlinequeryresult)
 	* [ShellBot.InputMessageContent](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotinlinequeryresult)
+	* [ShellBot.ChatPermissions](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotchatpermissions)
+	* [ShellBot.KeyboardButtonPollType](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotkeyboardbuttonpolltype)
     * [ShellBot.setMessageRules](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotsetmessagerules)
     * [ShellBot.manageRules](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotmanagerules)
 
@@ -120,4 +123,7 @@
     * [ShellBot.editMessageMedia](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#editMessageMedia)
     * [ShellBot.sendAnimation](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#sendAnimation)
 	* [ShellBot.answerInlineQuery](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#shellbotanswerInlineQuery)
+	* [ShellBot.setChatPermissions](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#shellbotsetChatPermissions)
+	* [ShellBot.setChatAdministratorCustomTitle](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#ShellBotsetChatAdministratorCustomTitle)
+	* [ShellBot.sendPoll](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#ShellBotsendPoll)
     * [ShellBot.getUpdates](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#getUpdates)

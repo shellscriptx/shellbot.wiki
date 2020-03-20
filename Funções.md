@@ -335,6 +335,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -t, --text <_texto_>|String|Sim|Texto do botão.|
 -c, --request_contact <_status_>|Boolean|Não|Opcional. Se for true, o número de telefone do usuário será enviado como contato quando o botão for pressionado. Disponível apenas em bate-papo privado.|
 -o, --request_location <_status_>|Boolean|Não|Opcional. Se for true, a localização atual do usuário será enviada quando o botão for pressionado. Disponível apenas em bate-papo privado.|
+-r, --request_poll <_enquete_>|KeyboardButtonPollType|Não|Se especificado, o usuário será solicitado a criar uma enquete e enviá-la ao bot quando o botão for pressionado. Disponível apenas em bate-papos particulares.
 
 ## ShellBot.InlineKeyboardButton
 
@@ -567,6 +568,44 @@ Parâmetro|Tipo|Obrigatório|Descrição
 
 > Obs: Os campos assinados com `?` são requeridos pelo tipo do objeto. Para mais informações consulte: [InputMessageContent](https://core.telegram.org/bots/api#inputmessagecontent)
 
+## ShellBot.ChatPermissions
+
+#### Uso:
+
+```
+ShellBot.ChatPermissions ...
+```
+
+Retorna um objeto do tipo ChatPermissions que define as ações que um usuário não administrador tem permissão para realizar em um bate-papo.
+
+#### Parâmetros:
+
+Parâmetro|Tipo|Obrigatório|Descrição
+---------|----|-----------|---------
+-m, --can_send_messages|Boolean|Não|True, se o usuário tiver permissão para enviar mensagens de texto, contatos, locais e locais.
+-d, --can_send_media_messages|Boolean|Não|True, se o usuário tiver permissão para enviar áudios, documentos, fotos, vídeos, anotações em vídeo e anotações de voz, isso implica em can_send_messages.
+-l, --can_send_polls|Boolean|Não|True, se o usuário tiver permissão para enviar pesquisas, isso implica em can_send_messages.
+-o, --can_send_other_messages|Boolean|Nâo|True, se o usuário tiver permissão para enviar animações, jogos, adesivos e usar bots em linha, isso significa can_send_media_messages.
+-w, --can_add_web_page_previews|Boolean|Nâo|True, se o usuário tiver permissão para adicionar visualizações de páginas da Web às suas mensagens, isso significa que can_send_media_messages.
+-c, --can_change_info|Boolean|Não|True, se o usuário tiver permissão para alterar o título do bate-papo, a foto e outras configurações. Ignorado em supergrupos públicos.
+-i, --can_invite_users|Boolean|Não|True, se o usuário tiver permissão para convidar novos usuários para o bate-papo.
+-p, --can_pin_messages|Boolean|Não|True, se o usuário tiver permissão para fixar mensagens. Ignorado em supergrupos públicos.
+
+## ShellBot.KeyboardButtonPollType
+
+#### Uso:
+```
+ShellBot.KeyboardButtonPollType --type <tipo>
+```
+
+Retorna um objeto que representa o tipo de pesquisa que pode ser criado e enviado quando o botão correspondente é pressionado.
+
+#### Parâmetros:
+
+Parâmetro|Tipo|Obrigatório|Descrição
+---------|----|-----------|---------
+-t, --type <_tipo_>|String|Sim|Cria pesquisa com o tipo especificado. (Suportados: _quiz_ ou _regular_).
+
 ## ShellBot.setMessageRules
 
 Use essa função para definir um conjunto de regras de ação em mensagens enviadas pelo usuário em um grupo, super-grupo ou bate-papo privado. Veja também: [ShellBot.manageRules](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotmanagerules).
@@ -603,7 +642,8 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -d, --date <_data_>|String|Nâo|Período entre data inicial e final. (Formato: `%d/%m/%Y-%d/%m/%Y` ou `%d/%m/%Y`)|
 -w, --weekday <_dia_>|Integer|Nâo|Dia da semana `(1..7)`. 1 é segunda-feira. Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#grupo-de-captura)|
 -j, --user_status <_status_>|String|Não|Status do usuário em um grupo ou super-grupo. (`creator`, `administrator`, `member`, `restricted`, `left` ou `kicked`). Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#grupo-de-captura).|
--x, --message_status <_status_>|String|Não|Status da mensagem: `edited`, `pinned`, `forwarded`, `reply`, `callback`, `inline` e `chosen`|
+-x, --message_status <_status_>|String|Não|Status da mensagem: `edited`, `pinned`, `forwarded`, `reply`, `callback`, `inline`, `chosen` e `poll`|
+-T, --auth_users <_arquivo_, _..._>|String|Não|Base de usuários para autenticação. O arquivo deve conter apenas um usuário por linha; comentários ou linhas comentadas são ignoradas. O arquivo é lido dinâmicamente, ou seja, o usuário pode ser adicionado em tempo de execução sem requerer a reinicialização do bot para atualização da autenticação da regra. É possivel especificar mais de um arquivo delimitado-os por vírgula (,). Suporta [grupo de captura](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#grupo-de-captura)|
 -R, --bot_reply_message <_texto_>|String|Não|Envia automaticamente uma mensagem de resposta ao usuário. Suporta [expansão de variáveis](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#expans%C3%A3o-de-vari%C3%A1veis).|
 -S, --bot_send_message <_texto_>|String|Nâo|Envia automaticamente uma mensagem ao usuário. Suporta somente [expansão de variáveis](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#expans%C3%A3o-de-vari%C3%A1veis).|
 -F, --bot_forward_message <_identificador_>|Integer|Não|Encaminha a mensagem para o identificador do bate-papo especificado.|
