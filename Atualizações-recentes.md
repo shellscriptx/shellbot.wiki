@@ -9,7 +9,7 @@
 * Adicionada a opção `poll` ao parâmetro `-x, --message_status` da função [ShellBot.setMessageRules](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotsetmessagerules) para validação de reposta em enquete.
 * O método [ShellBot.restringChatMember](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#restrictChatMember) agora aceita as novas permissões de usuário em um único argumento do tipo ChatPermissions.
 * Nova função [ShellBot.ChatPermissions](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotchatpermissions) para criação do objeto ChatPermissions.
-* Novo método [ShellBot.setChatPermissions](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotsetchatpermissions) que define as permissões de bate-papo padrão para todos os membros.
+* Novo método [ShellBot.setChatPermissions](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#shellbotsetChatPermissions) que define as permissões de bate-papo padrão para todos os membros.
 * Novo método [ShellBot.setChatAdministratorCustomTitle](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#shellbotsetchatadministratorcustomtitle) para definir títulos personalizados para administradores em super-grupos promovidos pelo bot.
 * Novo método [ShellBot.sendPoll](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#shellbotsendpoll) para envio nativo de enquete.
 	* Veja exemplo: [sendPoll.sh](https://github.com/shellscriptx/shellbot/blob/master/exemplos/sendPoll.sh)
