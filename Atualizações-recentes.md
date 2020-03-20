@@ -1,4 +1,4 @@
-#### X de Março de 2020
+#### 20 de Março de 2020
 
 ### Versão 6.3.0
 
