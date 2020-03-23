@@ -809,14 +809,10 @@ Ignorando a requisição do comando `/botcmd` para um determinado grupo de usuá
 
 ```bash
 # Negar
-ShellBot.setMessageRules	--name 'negar_commando_usuarios' 	\
-				--command '/botcmd' 			\
-				--chat_type supergroup 			\
-				--chat_type private 			\
-				--username 'usuario1'			\
-				--username 'usuario2'			\
-				--username 'usuario3'			\
-				--username 'usuario4'
+ShellBot.setMessageRules	--name 'negar_commando_usuarios' 		\
+				--command '/botcmd' 								\
+				--chat_type 'supergroup,private'					\
+				--username 'usuario1,usuario2,usuario3,usuario4'
 
 # Permitir (executa a ação em: "funcao_cmd")
 ShellBot.setMessageRules	--name 'executar_comando'	\
