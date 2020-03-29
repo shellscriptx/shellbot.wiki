@@ -653,7 +653,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -u, --url <_url_>|String|Sim|HTTPS url para enviar atualizações para. Use uma string vazia para remover a integração do webhook.
 -c, --certificate <_ceritificado_>|File|Não|Carregue seu certificado de chave pública para que o certificado raiz em uso possa ser verificado.
 -m, --max_connections <_valor_>|Integer|Não|Número máximo permitido de conexões HTTPS simultâneas para o webhook para entrega de atualização, 1-100. Padrão para 40. Use valores mais baixos para limitar a carga no servidor do seu bot e valores mais altos para aumentar a taxa de transferência.
--a, --allowed_updates <_array_>|Array|Não|Liste os tipos de atualizações que deseja que seu bot receba. Por exemplo, especifique ["mensagem", "edited_channel_post", "callback_query"] para receber apenas atualizações desses tipos. Consulte Atualização para obter uma lista completa dos tipos de atualização disponíveis. Especifique uma lista vazia para receber todas as atualizações, independentemente do tipo (padrão). Se não for especificado, a configuração anterior será usada.
+-a, --allowed_updates <_array_>|Array|Não|Liste os tipos de atualizações que deseja que seu bot receba. Por exemplo, especifique ["message", "edited_channel_post", "callback_query"] para receber apenas atualizações desses tipos. Consulte Atualização para obter uma lista completa dos tipos de atualização disponíveis. Especifique uma lista vazia para receber todas as atualizações, independentemente do tipo (padrão). Se não for especificado, a configuração anterior será usada.
 
 > *Notas*
 > 1. Você não poderá receber atualizações usando getUpdates enquanto estiver configurado um webhook de saída.
