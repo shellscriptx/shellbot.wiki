@@ -352,7 +352,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 --------------|--------|-------|---------
 -b, --button <_variavel_>|string|Sim|Varíavel onde será anexado a estrutura do objeto.
 -t, --text <_texto_>|string|Sim|Texto do botão.
--c, --calback_data <_dados_>|String|Sim|Dados a serem enviados em uma consulta de retorno ao bot quando o botão é pressionado, 1-64 bytes
+-c, --callback_data <_dados_>|String|Sim|Dados a serem enviados em uma consulta de retorno ao bot quando o botão é pressionado, 1-64 bytes
 -l, --line <_numero_>|integer|Sim|Número da linha onde o botão será inserido. Esse valor determina sua posição no array da estrutura. É possível adicionar mais botões a mesma linha; Neste caso a sua posição será determinada pela ordem de declaração.
 -u, --url <_url_>|String|Nâo|Url HTTP a ser aberta quando o botão é pressionado.
 -q, --switch_inline_query <_texto_>|String|Nâo|Se configurado, pressionar o botão solicitará ao usuário selecionar um dos seus bate-papos, abrir esse bate-papo e inserir o nome de usuário do bot e a consulta inline especificada no campo de entrada. Pode estar vazio, caso em que apenas o nome de usuário do bot será inserido.
