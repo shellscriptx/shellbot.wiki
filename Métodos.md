@@ -1185,7 +1185,7 @@ Parâmetro|Tipo|Obrigatório|Descrição
 
 ## ShellBot.getMyCommands
 
-Use este método para obter a lista atual dos comandos do bot. Não requer parâmetros. Retorna Array de BotCommand em caso de sucesso.
+Use este método para obter a lista atual dos comandos do bot. Não requer parâmetros.
 
 #### Uso:
 ```
