@@ -606,6 +606,22 @@ Parâmetro|Tipo|Obrigatório|Descrição
 ---------|----|-----------|---------
 -t, --type <_tipo_>|String|Sim|Cria pesquisa com o tipo especificado. (Suportados: _quiz_ ou _regular_).
 
+## ShellBot.BotCommand
+
+Use essa função para definir um array de BotCommands.
+
+#### Uso:
+```
+ShellBot.BotCommand --command <comando> --description <descricao>
+```
+
+#### Parâmetros:
+
+Parâmetro|Tipo|Obrigatório|Descrição
+---------|----|-----------|---------
+-c, --command <_comando_>|String|Sim|Texto do comando, 1-32 caracteres. Pode conter apenas letras minúsculas, dígitos e sublinhados em inglês.
+-d, --description <_descricao_>|String|Sim|Descrição do comando, 3-256 caracteres.
+
 ## ShellBot.setMessageRules
 
 Use essa função para definir um conjunto de regras de ação em mensagens enviadas pelo usuário em um grupo, super-grupo ou bate-papo privado. Veja também: [ShellBot.manageRules](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotmanagerules).

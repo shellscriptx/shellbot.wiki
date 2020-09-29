@@ -65,6 +65,7 @@
 	* [ShellBot.ChatPermissions](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotchatpermissions)
 	* [ShellBot.KeyboardButtonPollType](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotkeyboardbuttonpolltype)
     * [ShellBot.setMessageRules](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotsetmessagerules)
+    * [ShellBot.BotCommand](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotbotcommand)
     * [ShellBot.manageRules](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotmanagerules)
 
 * Mètodos
@@ -126,4 +127,7 @@
 	* [ShellBot.setChatPermissions](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#shellbotsetChatPermissions)
 	* [ShellBot.setChatAdministratorCustomTitle](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#ShellBotsetChatAdministratorCustomTitle)
 	* [ShellBot.sendPoll](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#ShellBotsendPoll)
+	* [ShellBot.setMyCommands](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#ShellBotsetMyCommands)
+	* [ShellBot.getMyCommands](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#ShellBotgetMyCommands)
+	* [ShellBot.sendDice](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#shellbotsendDice)
     * [ShellBot.getUpdates](https://github.com/shellscriptx/ShellBot/wiki/M%C3%A9todos#getUpdates)

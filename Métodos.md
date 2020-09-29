@@ -1168,3 +1168,44 @@ Parâmetro|Tipo|Obrigatório|Descrição
 -n, --disable_notification <_true ou false_>|Boolean|Não|Envia mensagem silenciosa. Usuários devem receber notificações sem som.
 -r, --reply_to_message_id <_identificador_>|Integer|Não|Se a mensagem é uma resposta. ID da mensagem original.
 -k, --reply_markup <_teclado_>|[InlineKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ReplyKeyboardMarkup) ou [ReplyKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ReplyKeyboardMarkup) ou [ReplyKeyboardRemove](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ReplyKeyboardRemove) ou [ForceReply](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ForceReply)|Nâo|Interface do teclado personalizada. Veja também: [ShellBot.InlineKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#shellbotinlinekeyboardmarkup), [ShellBot.ReplyKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#shellbotreplykeyboardmarkup), [ShellBot.ReplyKeyboardRemove](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#shellbotreplykeyboardremove) e [ShellBot.ForceReply](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#shellbotforcereply).|Não|Interface adicional de opções. Um objeto JSON serializado para inline keyboard, resposta personalizada.
+
+## ShellBot.setMyCommands
+
+Use este método para alterar a lista de comandos do bot. Returna _true_ para sucesso.
+
+#### Uso:
+```
+ShellBot.setMyCommands --commands <BotCommand>
+```
+
+#### Parâmetros:
+Parâmetro|Tipo|Obrigatório|Descrição
+--------------|--------|-------|---------
+-c, --commands <_BotCommands_>|Array de string|Sim|Uma lista serializada de JSON de comandos de bot a ser definida como a lista de comandos do bot. No máximo 100 comandos podem ser especificados.
+
+## ShellBot.getMyCommands
+
+Use este método para obter a lista atual dos comandos do bot. Não requer parâmetros. Retorna Array de BotCommand em caso de sucesso.
+
+#### Uso:
+```
+ShellBot.getMyCommands
+```
+
+## ShellBot.sendDice
+
+Use este método para enviar um emoji animado que exibirá um valor aleatório. Em caso de sucesso, a mensagem enviada é retornada.
+
+#### Uso:
+```
+ShellBot.sendDice --chat_id <identificador> ...
+```
+
+#### Parâmetros:
+Parâmetro|Tipo|Obrigatório|Descrição
+--------------|--------|-------|---------
+-c, --chat_id <_identificador_>|integer|Sim|Identificador único para o chat de destino ou nome de usuário do canal de destino.|
+-e, --emoji <_emoji_>|string|Não|Emoji no qual a animação de lançamento de dados é baseada. Atualmente, deve ser “🎲”, “🎯” ou “🏀”. Os dados podem ter valores de 1 a 6 para “🎲” e “🎯”, e valores de 1 a 5 para “🏀”. O padrão é “🎲”.|
+-n, --disable_notification <_true ou false_>|boolean|Não|Envia a mensagem silenciosamente. Os usuários receberão uma notificação sem som.|
+-r, reply_to_message_id <_identificador_>|integer|Não|Se a mensagem for uma resposta, ID da mensagem original.|
+-k, --reply_markup <_teclado_>|[InlineKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ReplyKeyboardMarkup) ou [ReplyKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ReplyKeyboardMarkup) ou [ReplyKeyboardRemove](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ReplyKeyboardRemove) ou [ForceReply](https://github.com/shellscriptx/ShellBot/wiki/Vari%C3%A1veis#ForceReply)|Nâo|Interface do teclado personalizada. Veja também: [ShellBot.InlineKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#shellbotinlinekeyboardmarkup), [ShellBot.ReplyKeyboardMarkup](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#shellbotreplykeyboardmarkup), [ShellBot.ReplyKeyboardRemove](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#shellbotreplykeyboardremove) e [ShellBot.ForceReply](https://github.com/shellscriptx/ShellBot/wiki/Fun%C3%A7%C3%B5es#shellbotforcereply).|
