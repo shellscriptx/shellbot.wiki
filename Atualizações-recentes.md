@@ -7,7 +7,7 @@
 * Aprimoramento na serialização e inicialização de variáveis no processo de requisição.
 * Novo método [ShellBot.setMyCommands](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#shellbotsetMyCommands) para definicação de lista de comandos do bot.
 * Novo método [ShellBot.getMyCommands](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#shellbotgetMyCommands) para obter a lista de comandos do bot.
-* Nova função [ShellBot.BotCommand](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotBotCommand) para criação de um array do tipo BotCommands.
+* Nova função [ShellBot.BotCommand](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotBotCommand) para criação de um array do tipo [ShellBot.BotCommand](https://github.com/shellscriptx/shellbot/wiki/Fun%C3%A7%C3%B5es#shellbotbotcommand).
 * Novo método [ShellBot.sendDice](https://github.com/shellscriptx/shellbot/wiki/M%C3%A9todos#shellbotsendDice) para enviar uma mensagem de dados, que terá um valor aleatório de 1 a 6.
  
 #### 20 de Março de 2020
