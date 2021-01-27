@@ -18,4 +18,4 @@
 
 ### Gostaria de contribuir com o projeto?
 
-[![Doar](https://www.paypalobjects.com/pt_BR/BR/i/btn/btn_donateCC_LG.gif)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=7PMTW487XF68Y&source=url)
+[![Apoia-se](https://1.bp.blogspot.com/-tTGuT8BaEPs/X3jQhIyqjKI/AAAAAAAAKDY/k6F8PaVGQMMZw5YAXo3TYlevXNXDptpDACK4BGAYYCw/s1600/logoRed.png)](https://apoia.se/shellscriptx)
